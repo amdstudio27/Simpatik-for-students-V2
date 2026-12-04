@@ -38,7 +38,7 @@ export default function App() {
 
   let body;
   if (view === 'home') body = <Home student={student} go={go} />;
-  else if (view === 'ujian') body = <Ujian />;
+  else if (view === 'ujian') body = <Ujian student={student} />;
   else if (view === 'profil') body = <Profil />;
   else if (view === 'pengaduan') body = <Pengaduan />;
   else if (view === 'akun') body = <Akun student={student} onLogout={() => void exit()} />;
