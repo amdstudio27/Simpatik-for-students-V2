@@ -39,3 +39,8 @@
 .profile-field input:focus,.profile-field select:focus{border-color:var(--b);box-shadow:0 0 0 3px #1a56db18}
 .profile-note{font-size:11px}.profile-loading{display:flex;align-items:center;justify-content:center;min-height:120px;color:var(--b)}
 @media(max-width:480px){.profile-fields{grid-template-columns:1fr}.profile-readonly{font-size:13px}}
+
+.complaint-intro{grid-template-columns:auto 1fr;align-items:center;gap:16px}.complaint-intro h2{margin:0 0 5px;font-size:18px}
+.complaint-form{display:grid;gap:16px}.complaint-form textarea{width:100%;min-height:130px;resize:vertical;border:1px solid var(--line);border-radius:14px;padding:12px;background:#fff;color:var(--ink);font:inherit;font-size:13px;line-height:1.5;outline:none}
+.complaint-form textarea:focus{border-color:var(--b);box-shadow:0 0 0 3px #1a56db18}.complaint-form .profile-field small{font-size:11px;color:var(--mut);text-align:right}
+.complaint-note{border-radius:16px;background:var(--b-tint);padding:12px 14px;color:#25477f;font-size:12px;line-height:1.6}
