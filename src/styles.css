@@ -61,3 +61,25 @@
 .google-code-row{display:flex;align-items:center;justify-content:space-between;gap:10px}.google-code-row>div{display:grid;gap:4px;min-width:0}.google-code-row small{font-size:10px;color:var(--mut)}.google-code-row b{font-size:17px;letter-spacing:1px;overflow-wrap:anywhere}.google-frame-wrap{height:calc(100dvh - 300px);min-height:440px;overflow:hidden;border:1px solid var(--line);border-radius:18px;background:#fff}.google-frame{width:100%;height:100%;border:0;background:#fff}
 .exam-confirm-overlay{position:fixed;inset:0;z-index:100;display:grid;place-items:center;padding:20px;background:#0009}.exam-confirm-overlay .card{width:min(100%,420px)}
 @media(max-width:480px){.exam-facts{display:grid;grid-template-columns:1fr 1fr}.google-frame-wrap{height:calc(100dvh - 330px)}}
+
+/* Presensi dan informasi akademik siswa */
+.academic-banner{display:flex;align-items:center;gap:14px;padding:20px;border-radius:26px;background:linear-gradient(135deg,#2563eb,#123f9e);color:#fff}
+.academic-banner h2{margin:0 0 4px;font-size:19px;font-weight:800}.academic-banner p{margin:0;color:#dbeafe;font-size:12px;line-height:1.5}
+.academic-icon{width:52px;height:52px;display:grid;place-items:center;flex:none;border-radius:17px;background:#ffffff24}
+.academic-loading{min-height:120px;display:flex;align-items:center;justify-content:center;gap:12px;color:var(--b)}
+.attendance-summary,.grade-summary{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.attendance-summary article,.grade-summary article{display:grid;gap:5px;padding:14px 10px;border:1px solid #bfd3f6;border-radius:20px;background:#eaf1ff;text-align:center}
+.attendance-summary span,.grade-summary span{font-size:10px;color:#37558b;font-weight:700}.attendance-summary b,.grade-summary b{font-size:22px;color:#123f9e}
+.attendance-counts{grid-template-columns:repeat(2,1fr);gap:12px}
+.attendance-counts>div{display:flex;align-items:center;gap:8px;font-size:12px;color:#475569}.attendance-counts b{margin-left:auto;color:var(--ink)}
+.attendance-dot{width:9px;height:9px;border-radius:50%;background:#94a3b8}.attendance-dot.present{background:#16a34a}.attendance-dot.permission{background:#d97706}.attendance-dot.sick{background:#2563eb}.attendance-dot.absent{background:#dc2626}.attendance-dot.late{background:#9333ea}.attendance-dot.tahfiz{background:#0d9488}
+.academic-section-head{display:flex;align-items:center;justify-content:space-between;gap:10px}.academic-section-head b{font-size:15px}.academic-section-head span{font-size:11px;color:var(--mut)}
+.attendance-list,.grade-list{display:grid}.attendance-row,.grade-row{display:flex;align-items:center;gap:12px;padding:14px 0;border-top:1px solid var(--line)}.attendance-row:first-child,.grade-row:first-child{border-top:0}
+.attendance-row>div,.grade-row>div{display:grid;gap:4px;min-width:0;flex:1}.attendance-row>div b,.grade-row>div b{font-size:13px}.attendance-row>div small,.grade-row>div small{font-size:11px;color:var(--mut);line-height:1.4}
+.attendance-year{font-size:10px;color:var(--mut);text-align:right}.attendance-status{font-size:10px;font-weight:800;padding:6px 8px;border-radius:99px;background:#f1f5f9;color:#475569;white-space:nowrap}
+.attendance-status.present{background:#dcfce7;color:#166534}.attendance-status.permission{background:#fef3c7;color:#92400e}.attendance-status.sick{background:#dbeafe;color:#1d4ed8}.attendance-status.absent{background:#fee2e2;color:#991b1b}.attendance-status.late{background:#f3e8ff;color:#7e22ce}.attendance-status.tahfiz{background:#ccfbf1;color:#0f766e}
+.empty-state{justify-items:center;text-align:center;padding:30px 22px}.empty-state h3{margin:0;font-size:17px}.empty-state p,.empty-inline p{margin:0;color:var(--mut);font-size:12px;line-height:1.6}.empty-state>small{display:flex;align-items:center;gap:6px;color:#2563eb;font-size:11px;font-weight:700}.empty-icon{width:58px;height:58px;border-radius:20px;background:var(--b-tint);color:var(--b);display:grid;place-items:center}
+.academic-student{grid-template-columns:1fr 1fr;gap:14px}.academic-student>div{display:grid;gap:5px}.academic-student small{font-size:10px;color:var(--mut)}.academic-student b{font-size:13px}
+.grade-summary{grid-template-columns:1fr 1fr}.grade-icon{width:40px;height:40px;display:grid;place-items:center;flex:none;border-radius:14px;background:var(--b-tint);color:var(--b)}.grade-row strong{font-size:18px;color:#123f9e;font-variant-numeric:tabular-nums}
+.empty-inline{display:grid;justify-items:center;text-align:center;gap:8px;padding:28px 10px;color:var(--b)}.empty-inline b{font-size:14px;color:var(--ink)}
+@media(max-width:380px){.attendance-summary{gap:6px}.attendance-summary article{padding:12px 5px}.attendance-summary b{font-size:19px}.attendance-row{gap:7px}.attendance-status{font-size:9px;padding:5px 6px}.attendance-year{font-size:9px}}
