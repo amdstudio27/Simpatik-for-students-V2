@@ -6,6 +6,7 @@ import type { Student } from './lib/supabase';
 import Login from './pages/Login';
 import Home from './pages/Home';
 import Ujian from './pages/Ujian';
+import Profil from './pages/Profil';
 import Akun from './pages/Akun';
 
 export type View = 'home' | 'ujian' | 'profil' | 'akun' | 'pengaduan';
@@ -37,6 +38,7 @@ export default function App() {
   let body;
   if (view === 'home') body = <Home student={student} go={go} />;
   else if (view === 'ujian') body = <Ujian />;
+  else if (view === 'profil') body = <Profil />;
   else if (view === 'akun') body = <Akun student={student} onLogout={() => void exit()} />;
   else body = (
     <section className="card center-card">
