@@ -9,7 +9,7 @@ const statusLabels: Record<string, string> = {
 };
 const statusClass: Record<string, string> = {
   hadir: 'present', izin: 'permission', sakit: 'sick', alpa: 'absent',
-  terlambat: 'late', tahfiz: ' tahfiz',
+  terlambat: 'late', tahfiz: 'tahfiz',
 };
 function dateLabel(value: string) {
   const date = new Date(value + 'T00:00:00');
