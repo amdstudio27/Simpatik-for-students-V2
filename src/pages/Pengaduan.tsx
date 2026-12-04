@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import type { FormEvent } from 'react';
 import { AlertCircle, CheckCircle2, LoaderCircle, MessageSquareWarning, Send } from 'lucide-react';
 import { callFn, errMessage } from '../lib/supabase';
 
@@ -28,7 +29,7 @@ export default function Pengaduan() {
   const [error, setError] = useState('');
   const [success, setSuccess] = useState('');
 
-  async function submit(e: React.FormEvent<HTMLFormElement>) {
+  async function submit(e: FormEvent<HTMLFormElement>) {
     e.preventDefault();
     setSending(true);
     setError('');
