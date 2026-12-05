@@ -493,3 +493,14 @@ button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible
     height: 132px;
   }
 }
+
+
+/* Keep the SIMPATIK for Students hero title on one line */
+.shell:has(.home-page) .home-welcome-copy h2 {
+  max-width: none;
+  overflow: visible;
+}
+.shell:has(.home-page) .home-welcome-copy h2 strong {
+  display: inline;
+  white-space: nowrap;
+}
