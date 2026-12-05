@@ -486,7 +486,7 @@ button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible
   position: absolute;
   z-index: 2;
   top: 50%;
-  right: 0;
+  right: -6px;
   transform: translateY(-50%);
   width: min(43vw, 184px);
   height: 158px;
