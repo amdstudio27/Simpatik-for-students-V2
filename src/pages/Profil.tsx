@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import { AlertCircle, CheckCircle2, LoaderCircle, Pencil, Save, UserRound, X } from 'lucide-react';
 import { callFn, errMessage } from '../lib/supabase';
+import './Profil.css';
 
 type ProfileData = {
   id: number;
