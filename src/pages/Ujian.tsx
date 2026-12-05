@@ -5,7 +5,7 @@ import type { Student } from '../lib/supabase';
 
 type Attempt = { status?: string; skor?: number | null; total?: number | null; percent?: number | null; grading_issue?: string | null; reset_version?: number };
 type InternalExam = { id: string; title: string; examType: string; subject: string; classLevel: string; duration: number; startAt: string | null; endAt: string | null; instructions: string; status: string; questionCount: number; attempt: Attempt | null };
-type Question = { id: string; order: number; prompt: string; options: unknown[]; type: string; Points: number };
+type Question = { id: string; order: number; prompt: string; options: unknown[]; type: string; points: number };
 type InternalStart = { participantId: string; exam: InternalExam; questions: Question[]; answers: Record<string, number>; startedAt: string; deadlineAt: string };
 type GoogleExam = { id: string; title: string; examType: string; subject: string; className: string; classLevel: string; formUrl: string; enableCountdown: boolean; duration: number; startAt: string | null; endAt: string | null; enablePenalty: boolean; penaltyMinutes: number; status: string; control: { blocked: boolean; reset_version: number; started_at: string | null; completed_at: string | null } | null; result: { score: number; total: number; submitted_at: string } | null };
 type GoogleLaunch = { participantCode: string; formUrl: string; exam: GoogleExam; startedAt: string; expiresAt: string; resetVersion: number };
@@ -173,7 +173,7 @@ export default function Ujian({ student, onTitleChange }: { student: Student; on
       {active.exam.instructions && <section className="card"><b>Petunjuk Ujian</b><p className="muted">{active.exam.instructions}</p></section>}
       {error && <p className="msg err"><AlertCircle size={18}/>{error}</p>}
       {active.questions.map((q, i) => <section className="card exam-question" key={q.id}>
-        <div className="exam-question-meta"><b>Soal {i + 1}</b><span>{q.Points} Poin</span></div><p className="exam-prompt">{q.prompt}</p>
+        <div className="exam-question-meta"><b>Soal {i + 1}</b><span>{q.points} Poin</span></div><p className="exam-prompt">{q.prompt}</p>
         {q.options.length ? <div className="exam-options">{q.options.map((item, n) => {
           const label = typeof item === 'string' ? item : String((item as { label?: unknown; text?: unknown }).label ?? (item as { text?: unknown }).text ?? item);
           return <button type="button" key={n} className={'exam-option ' + (answers[q.id] === n ? 'selected' : '')} onClick={() => setAnswers(a => ({ ...a, [q.id]: n }))}><span>{String.fromCharCode(65 + n)}</span>{label}</button>;
