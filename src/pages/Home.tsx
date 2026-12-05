@@ -50,22 +50,30 @@ export default function Home({ student, go }: { student: Student; go: (v: View) 
       </section>
 
       <section className="home-learning-section" aria-label="Akses cepat">
-        <button className="home-learning-button" onClick={() => go('akademik')}>
+        <button className="home-learning-button" onClick={() => go('ujian')}>
           <span>Kerjakan Ujian</span><ArrowRight size={18} strokeWidth={2.4} aria-hidden="true" />
         </button>
-        <button className="home-quiz-button" onClick={() => go('ujian')}>
-          Quiz
+        <button className="home-quiz-button" onClick={() => setInfoIndex(1)}>
+          ILS
         </button>
+      </section>
+
+      <section className="home-announcement" aria-label="Pengumuman sekolah">
+        <div className="home-announcement-heading">
+          <span className="home-announcement-icon"><BookOpen size={18} /></span>
+          <h3>Pengumuman</h3>
+        </div>
+        <p>Belum ada pengumuman dari sekolah.</p>
       </section>
 
       <section
         className="home-info-panel"
-        aria-label="Informasiku"
+        aria-label="Informasi Akademik"
         onTouchStart={handleTouchStart}
         onTouchEnd={handleTouchEnd}
       >
         <div className="home-info-heading">
-          <h3>Informasiku</h3>
+          <h3>Informasi Akademik</h3>
           <div className="home-info-controls">
             <button onClick={() => changeInfo(-1)} aria-label="Informasi sebelumnya"><ChevronLeft size={17} /></button>
             <button onClick={() => changeInfo(1)} aria-label="Informasi berikutnya"><ChevronRight size={17} /></button>
@@ -77,14 +85,6 @@ export default function Home({ student, go }: { student: Student; go: (v: View) 
           <span className="home-info-status" aria-label="Belum ada nilai">—</span>
         </article>
         <p className="home-info-pagination">{infoIndex + 1} / {info.length} · Geser untuk melihat lainnya</p>
-      </section>
-
-      <section className="home-schedule card">
-        <div className="home-schedule-heading">
-          <h3>Jadwal pelajaran</h3>
-          <p>Informasi jadwal kelas</p>
-        </div>
-        <p className="home-schedule-empty">Jadwal pelajaran belum tersedia.</p>
       </section>
     </div>
   );
