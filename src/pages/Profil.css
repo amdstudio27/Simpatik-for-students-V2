@@ -12,6 +12,10 @@
   margin: 0;
   overflow-wrap: anywhere;
 }
+.profile-detail-card > span::after,
+.profile-detail-card > label::after {
+  content: " :";
+}
 .profile-detail-card > b {
   min-width: 0;
   overflow-wrap: anywhere;
