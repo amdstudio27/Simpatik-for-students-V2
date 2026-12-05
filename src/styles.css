@@ -507,3 +507,25 @@ button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible
   display: inline;
   white-space: nowrap;
 }
+
+
+/* Home dashboard: compact spacing and honest empty states */
+.shell:has(.home-page) .home-learning-section { margin:6px 0 8px; }
+.shell:has(.home-page) .home-info-status {
+  flex:none;
+  color:#2458C6;
+  font-size:18px;
+  line-height:1;
+  font-weight:700;
+}
+.shell:has(.home-page) .home-schedule-empty {
+  margin:0;
+  padding:16px 12px;
+  border:1px dashed #D8E1F1;
+  border-radius:13px;
+  background:#F8FAFE;
+  color:#71809A;
+  font-size:13px;
+  line-height:1.5;
+  text-align:center;
+}
