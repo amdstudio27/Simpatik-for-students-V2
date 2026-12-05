@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
-import { ArrowLeft, Bell, Camera, ClipboardCheck, GraduationCap, LoaderCircle, ShieldCheck, UserRound } from 'lucide-react';
+import { ArrowLeft, Bell, Camera, ClipboardCheck, GraduationCap, LoaderCircle, MessageSquareText, ShieldCheck, UserRound } from 'lucide-react';
 import type { ChangeEvent } from 'react';
 import type { LucideIcon } from 'lucide-react';
 import { logout, restoreSession } from './lib/supabase';
@@ -18,7 +18,7 @@ const titles: Record<View, string> = { home: 'Home', ujian: 'Ujian', profil: 'Pr
 const nav: { id: View; label: string; icon: LucideIcon }[] = [
   { id: 'home', label: 'Home', icon: GraduationCap },
   { id: 'ujian', label: 'Ujian', icon: ClipboardCheck },
-  { id: 'profil', label: 'Profil', icon: UserRound },
+  { id: 'pengaduan', label: 'Pengaduan', icon: MessageSquareText },
   { id: 'akun', label: 'Akun', icon: ShieldCheck },
 ];
 
