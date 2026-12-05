@@ -662,3 +662,28 @@ button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible
 .schedule-empty>svg { color:#2458C6; }
 .schedule-empty b { color:#17233B; font-size:15px; }
 .schedule-empty p { margin:0; max-width:280px; font-size:13px; line-height:1.5; }
+
+/* Bottom navigation tetap biru penuh pada seluruh halaman siswa. */
+.shell .bottomnav {
+  left:0;
+  right:0;
+  bottom:0;
+  width:100%;
+  max-width:none;
+  margin:0;
+  padding:7px 8px max(8px,env(safe-area-inset-bottom));
+  border:0;
+  border-radius:0;
+  background:#2458C6;
+  box-shadow:0 -4px 18px rgba(23,35,59,.10);
+}
+.shell .bottomnav button {
+  min-height:46px;
+  border-radius:12px;
+  color:#DCE8FF;
+}
+.shell .bottomnav button.on {
+  background:rgba(255,255,255,.18);
+  color:#fff;
+}
+.shell::after { background:#2458C6; }
