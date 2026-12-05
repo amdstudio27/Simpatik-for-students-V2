@@ -330,3 +330,109 @@ button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible
   .shell:has(.home-page) .home-schedule-list span { font-size:12px; }
   .shell:has(.home-page) .bottomnav button { font-size:11px; }
 }
+
+/* Top bar identitas siswa — satu header konsisten untuk seluruh halaman */
+.student-topbar .topcard {
+  min-height: 70px;
+  gap: 10px;
+  padding: 9px 12px;
+  border: 1px solid rgba(255,255,255,.18);
+  background: linear-gradient(115deg,#19499f 0%,#2458c6 58%,#3475d5 100%);
+  box-shadow: 0 9px 24px rgba(31,79,166,.18);
+}
+.student-topbar .round-btn.soft,
+.student-topbar .round-btn.bell {
+  flex:none;
+  width:38px;
+  height:38px;
+  color:#fff;
+  border:1px solid rgba(255,255,255,.2);
+  background:rgba(255,255,255,.13);
+}
+.student-topbar .round-btn.bell { margin-left:0; }
+.student-avatar {
+  position:relative;
+  display:grid;
+  place-items:center;
+  flex:none;
+  width:48px;
+  height:48px;
+  padding:0;
+  overflow:visible;
+  border:2px solid rgba(255,255,255,.82);
+  border-radius:50%;
+  background:#e8efff;
+  color:#2458c6;
+}
+.student-avatar>img {
+  display:block;
+  width:100%;
+  height:100%;
+  border-radius:50%;
+  object-fit:cover;
+}
+.student-avatar-camera {
+  position:absolute;
+  right:-3px;
+  bottom:-3px;
+  display:grid;
+  place-items:center;
+  width:19px;
+  height:19px;
+  border:2px solid #2458c6;
+  border-radius:50%;
+  background:#fff;
+  color:#2458c6;
+}
+.student-avatar-input {
+  position:absolute;
+  width:1px;
+  height:1px;
+  padding:0;
+  overflow:hidden;
+  clip:rect(0,0,0,0);
+  white-space:nowrap;
+  clip-path:inset(50%);
+}
+.topbar-identity {
+  display:grid;
+  flex:1;
+  min-width:0;
+  gap:4px;
+  color:#fff;
+}
+.topbar-identity h1 {
+  overflow:hidden;
+  margin:0;
+  color:#fff;
+  font-size:15px;
+  line-height:1.25;
+  font-weight:800;
+  letter-spacing:-.25px;
+  text-overflow:ellipsis;
+  white-space:nowrap;
+}
+.topbar-identity span {
+  overflow:hidden;
+  color:#dce8ff;
+  font-size:10px;
+  line-height:1.25;
+  font-weight:600;
+  letter-spacing:.15px;
+  text-overflow:ellipsis;
+  white-space:nowrap;
+}
+.shell:has(.home-page) .topwrap {
+  display:block;
+  padding: max(12px,env(safe-area-inset-top)) 12px 7px;
+  background:linear-gradient(var(--bg) 75%,rgba(245,247,252,0));
+}
+.shell:has(.home-page) .student-topbar .topcard { max-width:720px; }
+@media (max-width:360px) {
+  .student-topbar .topcard { gap:7px; padding:8px; }
+  .student-avatar { width:43px; height:43px; }
+  .student-topbar .round-btn.soft,
+  .student-topbar .round-btn.bell { width:34px; height:34px; }
+  .topbar-identity h1 { font-size:13px; }
+  .topbar-identity span { font-size:9px; }
+}
