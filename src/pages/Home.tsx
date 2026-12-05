@@ -1,46 +1,79 @@
-import { ArrowRight, ChartNoAxesCombined, ClipboardCheck, MessageSquareWarning, NotebookPen, Sparkles, Wallet, CalendarCheck2, BookOpenCheck } from 'lucide-react';
+import { useState } from 'react';
+import { BookOpen, CalendarDays, ChartNoAxesCombined, ChevronLeft, ChevronRight, ClipboardCheck, GraduationCap, MessageSquareText, Minus } from 'lucide-react';
 import type { Student } from '../lib/supabase';
 import type { View } from '../App';
 
 const info = [
-  { label: 'Islamic Life Skill', icon: Sparkles },
-  { label: 'Jurnal', icon: NotebookPen },
-  { label: 'Pembayaran', icon: Wallet },
+  { label: 'Persentase Kehadiran', detail: 'Data belum tersedia', icon: ChartNoAxesCombined },
+  { label: 'Islamic Life Skill', detail: 'Data belum tersedia', icon: GraduationCap },
+  { label: 'Jurnal', detail: 'Data belum tersedia', icon: BookOpen },
+  { label: 'Pembayaran', detail: 'Data belum tersedia', icon: CalendarDays },
+];
+const days = ['Senin', 'Selasa', 'Rabu', 'Kamis', 'Jumat'];
+const sampleSchedule = [
+  { subject: 'Matematika', time: '07.30–08.50' },
+  { subject: 'Bahasa Indonesia', time: '09.10–10.30' },
+  { subject: 'IPA', time: '10.40–12.00' },
 ];
 
 export default function Home({ student, go }: { student: Student; go: (v: View) => void }) {
+  const [infoIndex, setInfoIndex] = useState(0);
+  const [selectedDay, setSelectedDay] = useState('Senin');
+  const currentInfo = info[infoIndex];
+  const InfoIcon = currentInfo.icon;
+
   return (
-    <div className="stack">
-      <section className="greet">
-        <p>Assalamu’alaikum</p>
-        <h2>{student.name}</h2>
-        <span>Kelas {student.className}</span>
-      </section>
-      <section className="hero">
-        <p>Welcome!</p>
-        <h2>SIMPATIK FOR STUDENTS</h2>
-        <span>Sistem Informasi Akademik dan Asesmen<br />SMP Islam Al-Wasi’</span>
-      </section>
-      <button className="action" onClick={() => go('presensi')}>
-        <CalendarCheck2 size={28} /><span><b>Presensi Kehadiran</b><small>Lihat riwayat kehadiranmu</small></span><ArrowRight size={24} />
-      </button>
-      <button className="action" onClick={() => go('akademik')}>
-        <BookOpenCheck size={28} /><span><b>Informasi Akademik</b><small>Lihat nilai dan hasil belajarmu</small></span><ArrowRight size={24} />
-      </button>
-      <button className="action" onClick={() => go('ujian')}>
-        <ClipboardCheck size={28} /><span><b>Lihat dan kerjakan Ujian</b></span><ArrowRight size={24} />
-      </button>
-      <button className="action" onClick={() => go('pengaduan')}>
-        <MessageSquareWarning size={28} /><span><b>Pengaduan</b><small>Sampaikan laporan secara rahasia</small></span><ArrowRight size={24} />
-      </button>
-      <section aria-label="Informasiku">
-        <h3 className="section-title">Informasiku</h3>
-        <div className="info-grid">
-          <article><span className="info-ico"><ChartNoAxesCombined size={20} /></span><h4>Persentase Kehadiran</h4><strong>—</strong><small>Buka menu Presensi</small></article>
-          {info.map(({ label, icon: Icon }) => (
-            <article key={label}><span className="info-ico"><Icon size={20} /></span><h4>{label}</h4><strong>—</strong><small>Data belum tersedia</small></article>
-          ))}
+    <div className="home-page">
+      <header className="home-brand">
+        <div className="home-brand-mark"><GraduationCap size={21} /></div>
+        <div className="home-brand-copy"><b>SIMPATIK</b><span>SMP Islam Al-Wasi’</span></div>
+        <span className="home-brand-spacer" />
+        <div className="home-brand-bell" aria-label="Notifikasi"><span /></div>
+      </header>
+
+      <section className="home-welcome">
+        <div className="home-welcome-copy">
+          <p>Assalamu’alaikum, {student.name}</p>
+          <h2>Selamat datang di <strong>SIMPATIK for Students</strong></h2>
+          <span>Portal siswa SMP Islam Al-Wasi’</span>
+          <small>Kelas {student.className}</small>
         </div>
+        <img className="home-school-logo" src="https://raw.githubusercontent.com/amdstudio27/Simpatik-SMP-Islam-Al-Wasi-/main/public/logo-alwasi.png" alt="Logo SMP Islam Al-Wasi’" />
+      </section>
+
+      <section className="home-quick-section" aria-label="Akses cepat">
+        <h3 className="home-section-heading">Akses cepat</h3>
+        <div className="home-quick-grid">
+          <button className="home-quick-card" onClick={() => go('ujian')}><span><ClipboardCheck size={20} /></span><b>Ujian</b></button>
+          <button className="home-quick-card" onClick={() => go('akademik')}><span><BookOpen size={20} /></span><b>Ruang Belajar</b></button>
+          <button className="home-quick-card" onClick={() => go('pengaduan')}><span><MessageSquareText size={20} /></span><b>Pengaduan</b></button>
+        </div>
+      </section>
+
+      <section className="home-info-panel" aria-label="Informasiku">
+        <div className="home-info-heading">
+          <h3>Informasiku</h3>
+          <div className="home-info-controls">
+            <button onClick={() => setInfoIndex((infoIndex + info.length - 1) % info.length)} aria-label="Informasi sebelumnya"><ChevronLeft size={17} /></button>
+            <button onClick={() => setInfoIndex((infoIndex + 1) % info.length)} aria-label="Informasi berikutnya"><ChevronRight size={17} /></button>
+          </div>
+        </div>
+        <article className="home-info-card">
+          <span className="home-info-icon"><InfoIcon size={19} /></span>
+          <div><b>{currentInfo.label}</b><small>{currentInfo.detail}</small></div>
+          <strong><Minus size={19} /></strong>
+        </article>
+        <p className="home-info-pagination">{infoIndex + 1} / {info.length} · Geser untuk melihat lainnya</p>
+        <div className="home-info-dots" aria-hidden="true">{info.map((item, index) => <span key={item.label} className={index === infoIndex ? 'active' : ''} />)}</div>
+      </section>
+
+      <section className="home-schedule card">
+        <div className="home-schedule-heading"><h3>Jadwal pelajaran</h3><p>Contoh jadwal Senin–Jumat</p></div>
+        <div className="home-day-tabs" role="group" aria-label="Pilih hari">
+          {days.map(day => <button key={day} className={selectedDay === day ? 'active' : ''} onClick={() => setSelectedDay(day)}>{day}</button>)}
+        </div>
+        <div className="home-schedule-list">{sampleSchedule.map(item => <div key={item.subject}><b>{item.subject}</b><span>{item.time}</span></div>)}</div>
+        <p className="home-schedule-note">Jadwal pada bagian ini masih contoh tampilan.</p>
       </section>
     </div>
   );
