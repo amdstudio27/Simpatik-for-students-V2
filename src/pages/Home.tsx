@@ -50,7 +50,7 @@ export default function Home({ student, go }: { student: Student; go: (v: View) 
         </div>
         <img
           className="home-school-logo"
-          src={`${import.meta.env.BASE_URL}file_00000000a10c8207bc1b9807009b21de.png`}
+          src={`${import.meta.env.BASE_URL}Desain%20tanpa%20judul_20261205_144752_0000.png`}
           alt="Ilustrasi siswa SIMPATIK for Students"
         />
       </section>
