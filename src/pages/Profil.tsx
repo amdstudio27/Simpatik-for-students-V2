@@ -79,6 +79,7 @@ export default function Profil() {
   const [loading, setLoading] = useState(true);
   const [saving, setSaving] = useState(false);
   const [editing, setEditing] = useState(false);
+  const [confirming, setConfirming] = useState(false);
   const [error, setError] = useState('');
   const [notice, setNotice] = useState('');
 
@@ -109,6 +110,7 @@ export default function Profil() {
   function cancelEditing() {
     if (student) setForm(toForm(student));
     setEditing(false);
+    setConfirming(false);
     setError('');
   }
 
@@ -205,7 +207,7 @@ export default function Profil() {
         {editing ? (
           <>
             <button className="btn-outline" type="button" onClick={cancelEditing} disabled={saving}><X size={18} />Batal</button>
-            <button className="btn-primary" type="button" onClick={() => void saveProfile()} disabled={saving}>
+            <button className="btn-primary" type="button" onClick={() => setConfirming(true)} disabled={saving}>
               {saving ? <LoaderCircle className="spin" size={19} /> : <Save size={19} />}
               {saving ? 'Menyimpan…' : 'Simpan Perubahan'}
             </button>
@@ -214,6 +216,18 @@ export default function Profil() {
           <button className="btn-primary block" type="button" onClick={startEditing}><Pencil size={18} />Edit Profil</button>
         )}
       </div>
+      {confirming && (
+        <div className="exam-confirm-overlay">
+          <section className="card exam-confirm" role="dialog" aria-modal="true" aria-labelledby="profile-save-confirm-title">
+            <h2 id="profile-save-confirm-title">Apakah Data Anda Sudah Benar?</h2>
+            <p>Pastikan Seluruh Biodata Yang Anda Ubah Sudah Sesuai. Jika Sudah Benar, Lanjutkan Penyimpanan.</p>
+            <div>
+              <button className="btn-outline" type="button" onClick={() => setConfirming(false)} disabled={saving}>Periksa Kembali</button>
+              <button className="btn-primary" type="button" onClick={() => { setConfirming(false); void saveProfile(); }} disabled={saving}>Ya, Lanjut Simpan</button>
+            </div>
+          </section>
+        </div>
+      )}
       <p className="muted profile-note">Nama, NIS, NISN, Dan Kelas Mengikuti Data Resmi Sekolah. Jika Ada Yang Keliru, Hubungi Admin Sekolah.</p>
     </div>
   );
