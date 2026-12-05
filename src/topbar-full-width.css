@@ -1,6 +1,6 @@
 /* Top bar siswa membentang penuh mengikuti lebar viewport perangkat. */
 .student-topbar {
-  width: 100vw;
+  width: 100%;
   max-width: none;
   margin-left: 0;
   margin-right: 0;
@@ -28,6 +28,8 @@
 }
 
 .shell:has(.home-page) .student-topbar {
+  width: 100%;
+  box-sizing: border-box;
   padding-top: 0;
   padding-left: 0;
   padding-right: 0;
@@ -35,6 +37,7 @@
 }
 
 .shell:has(.home-page) .student-topbar .topcard {
+  width: 100%;
   max-width: none;
 }
 
