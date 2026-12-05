@@ -37,15 +37,15 @@
   background: #19499f;
 }
 
-/* Perbesar logo sekolah pada sambutan Home tanpa mengubah proporsinya. */
+/* Logo diperbesar agar terlihat jelas pada layar ponsel. */
 .home-school-logo {
-  width: 76px;
-  height: 86px;
+  width: 96px;
+  height: 108px;
 }
 
 @media (max-width: 360px) {
   .home-school-logo {
-    width: 64px;
-    height: 74px;
+    width: 84px;
+    height: 96px;
   }
 }
