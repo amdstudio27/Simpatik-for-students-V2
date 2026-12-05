@@ -7,9 +7,9 @@ const categories = [
   { value: 'bullying', label: 'Perundungan (Bullying)' },
   { value: 'kekerasan', label: 'Kekerasan' },
   { value: 'pelecehan', label: 'Pelecehan' },
-  { value: 'sosial', label: 'Masalah sosial' },
+  { value: 'sosial', label: 'Masalah Sosial' },
   { value: 'pungutan', label: 'Pungutan' },
-  { value: 'fasilitas', label: 'Fasilitas sekolah' },
+  { value: 'fasilitas', label: 'Fasilitas Sekolah' },
   { value: 'lainnya', label: 'Lainnya' },
 ];
 
@@ -40,7 +40,7 @@ export default function Pengaduan() {
         'student-complaint',
         { action: 'submit', category, title, description, eventDate: eventDate || null, location, rahasia },
       );
-      setSuccess(`Pengaduan berhasil dikirim. Nomor laporan: #${result.complaintId}.`);
+      setSuccess(`Pengaduan Berhasil Dikirim. Nomor Laporan: #${result.complaintId}.`);
       setCategory('');
       setTitle('');
       setDescription('');
@@ -48,7 +48,7 @@ export default function Pengaduan() {
       setLocation('');
       setRahasia(false);
     } catch (err) {
-      setError(errMessage(err, 'Pengaduan belum berhasil dikirim. Silakan coba kembali.'));
+      setError(errMessage(err, 'Pengaduan Belum Berhasil Dikirim. Silakan Coba Kembali.'));
     } finally {
       setSending(false);
     }
@@ -60,49 +60,49 @@ export default function Pengaduan() {
         <span className="avatar-lg"><MessageSquareWarning size={34} /></span>
         <div>
           <h2>Sampaikan Pengaduan</h2>
-          <p className="muted">Laporkan kejadian atau masalah yang perlu mendapat perhatian pihak sekolah.</p>
+          <p className="muted">Laporkan Kejadian Atau Masalah Yang Perlu Mendapat Perhatian Pihak Sekolah.</p>
         </div>
       </section>
 
       <section className="card">
         <div className="profile-section-title">
-          <b>Buat laporan</b>
-          <span>Pilih kategori, lalu ceritakan kejadian dengan jelas.</span>
+          <b>Buat Laporan</b>
+          <span>Pilih Kategori, Lalu Ceritakan Kejadian Dengan Jelas.</span>
         </div>
         {error && <p className="msg err"><AlertCircle size={18} />{error}</p>}
         {success && <p className="msg ok"><CheckCircle2 size={18} />{success}</p>}
         <form className="complaint-form" onSubmit={submit}>
           <label className="profile-field">
-            <span>Kategori pengaduan</span>
+            <span>Kategori Pengaduan</span>
             <select value={category} onChange={e => setCategory(e.target.value)} required>
-              <option value="">Pilih kategori pengaduan</option>
+              <option value="">Pilih Kategori Pengaduan</option>
               {categories.map(item => <option key={item.value} value={item.value}>{item.label}</option>)}
             </select>
           </label>
-          <fieldset className="complaint-privacy"><legend>Sifat laporan</legend><label><input type="radio" name="sifat-pengaduan" checked={!rahasia} onChange={() => setRahasia(false)} /> Biasa</label><label><input type="radio" name="sifat-pengaduan" checked={rahasia} onChange={() => setRahasia(true)} /> Rahasia <small>Nama pelapor tidak dicantumkan pada daftar laporan admin.</small></label></fieldset>
+          <fieldset className="complaint-privacy"><legend>Sifat Laporan</legend><label><input type="radio" name="sifat-pengaduan" checked={!rahasia} onChange={() => setRahasia(false)} /> Biasa</label><label><input type="radio" name="sifat-pengaduan" checked={rahasia} onChange={() => setRahasia(true)} /> Rahasia <small>Nama Pelapor Tidak Dicantumkan Pada Daftar Laporan Admin.</small></label></fieldset>
           <label className="profile-field">
-            <span>Judul laporan</span>
-            <input value={title} onChange={e => setTitle(e.target.value)} minLength={4} maxLength={120} required placeholder="Ringkas pokok pengaduan" />
+            <span>Judul Laporan</span>
+            <input value={title} onChange={e => setTitle(e.target.value)} minLength={4} maxLength={120} required placeholder="Ringkas Pokok Pengaduan" />
           </label>
           <label className="profile-field">
-            <span>Uraian kejadian</span>
-            <textarea value={description} onChange={e => setDescription(e.target.value)} minLength={10} maxLength={5000} required rows={6} placeholder="Ceritakan apa yang terjadi. Hindari menuliskan informasi yang tidak berkaitan." />
+            <span>Uraian Kejadian</span>
+            <textarea value={description} onChange={e => setDescription(e.target.value)} minLength={10} maxLength={5000} required rows={6} placeholder="Ceritakan Apa Yang Terjadi. Hindari Menuliskan Informasi Yang Tidak Berkaitan." />
             <small>{description.length}/5000 karakter</small>
           </label>
           <div className="profile-fields">
             <label className="profile-field">
-              <span>Tanggal kejadian (opsional)</span>
+              <span>Tanggal Kejadian (Opsional)</span>
               <input type="date" value={eventDate} max={todayLocal()} onChange={e => setEventDate(e.target.value)} />
             </label>
             <label className="profile-field">
-              <span>Lokasi kejadian (opsional)</span>
-              <input value={location} onChange={e => setLocation(e.target.value)} maxLength={200} placeholder="Contoh: ruang kelas" />
+              <span>Lokasi Kejadian (Opsional)</span>
+              <input value={location} onChange={e => setLocation(e.target.value)} maxLength={200} placeholder="Contoh: Ruang Kelas" />
             </label>
           </div>
-          <div className="complaint-note">Laporan dikirim kepada petugas sekolah yang berwenang. {rahasia ? 'Identitas Anda disembunyikan pada tampilan daftar laporan.' : 'Identitas Anda dapat dilihat petugas yang berwenang.'}</div>
+          <div className="complaint-note">Laporan Dikirim Kepada Petugas Sekolah Yang Berwenang. {rahasia ? 'Identitas Anda Disembunyikan Pada Tampilan Daftar Laporan.' : 'Identitas Anda Dapat Dilihat Petugas Yang Berwenang.'}</div>
           <button className="btn-primary block" type="submit" disabled={sending || !category || title.trim().length < 4 || description.trim().length < 10}>
             {sending ? <LoaderCircle className="spin" size={20} /> : <Send size={20} />}
-            {sending ? 'Mengirim laporan…' : 'Kirim pengaduan'}
+            {sending ? 'Mengirim Laporan…' : 'Kirim Pengaduan'}
           </button>
         </form>
       </section>
