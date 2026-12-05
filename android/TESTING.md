@@ -1,5 +1,7 @@
 # Android wrapper test checklist
 
+The Android APK workflow builds a debug APK and uploads it as a 14-day GitHub Actions artifact.
+
 Before considering an APK release, verify on a real Android device:
 
 - [ ] SIMPATIK opens at the deployed PWA URL without browser chrome.
