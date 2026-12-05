@@ -1,6 +1,6 @@
 import { useRef, useState } from 'react';
 import {
-  BookOpen, CalendarDays, ChartNoAxesCombined, ChevronLeft, ChevronRight,
+  ArrowRight, BookOpen, CalendarDays, ChartNoAxesCombined, ChevronLeft, ChevronRight,
   GraduationCap, Minus
 } from 'lucide-react';
 import type { TouchEvent } from 'react';
@@ -57,7 +57,7 @@ export default function Home({ student, go }: { student: Student; go: (v: View) 
 
       <section className="home-learning-section" aria-label="Akses cepat">
         <button className="home-learning-button" onClick={() => go('akademik')}>
-          <span>Ruang Belajar</span><ChevronRight size={16} strokeWidth={2} aria-hidden="true" />
+          <span>Ruang Belajar</span><ArrowRight size={18} strokeWidth={2.4} aria-hidden="true" />
         </button>
       </section>
 
