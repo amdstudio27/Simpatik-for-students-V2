@@ -687,3 +687,37 @@ button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible
   color:#fff;
 }
 .shell::after { background:#2458C6; }
+
+
+/* Fix: paksa navigasi bawah memakai lebar viewport, bukan lebar containing block. */
+.shell > .bottomnav {
+  position: fixed !important;
+  left: 0 !important;
+  right: auto !important;
+  bottom: 0 !important;
+  width: 100vw !important;
+  min-width: 100vw !important;
+  max-width: none !important;
+  margin: 0 !important;
+  transform: none !important;
+  box-sizing: border-box !important;
+  display: grid !important;
+  grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
+  gap: 2px;
+  border: 0 !important;
+  border-radius: 0 !important;
+  padding: 7px 8px max(8px, env(safe-area-inset-bottom)) !important;
+  background: #2458C6 !important;
+  box-shadow: 0 -4px 18px rgba(23,35,59,.10);
+}
+.shell > .bottomnav button {
+  min-width: 0;
+  width: 100%;
+  min-height: 46px;
+  color: #DCE8FF;
+}
+.shell > .bottomnav button.on {
+  background: rgba(255,255,255,.18);
+  color: #fff;
+}
+.shell::after { background: #2458C6; }
