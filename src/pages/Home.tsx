@@ -57,7 +57,7 @@ export default function Home({ student, go }: { student: Student; go: (v: View) 
 
       <section className="home-learning-section" aria-label="Akses cepat">
         <button className="home-learning-button" onClick={() => go('akademik')}>
-          <span>Belajar</span><span aria-hidden="true">➡</span>
+          <span>Mulai Belajar</span><ChevronRight size={16} strokeWidth={2} aria-hidden="true" />
         </button>
       </section>
 
