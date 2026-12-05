@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { AlertCircle, CheckCircle2, LoaderCircle, Save, UserRound } from 'lucide-react';
+import { AlertCircle, CheckCircle2, LoaderCircle, Pencil, Save, UserRound, X } from 'lucide-react';
 import { callFn, errMessage } from '../lib/supabase';
 
 type ProfileData = {
@@ -60,11 +60,24 @@ const toForm = (student: ProfileData): FormData => Object.fromEntries(
   editableKeys.map(key => [key, student[key] == null ? '' : String(student[key])]),
 ) as FormData;
 
+function displayValue(value: string | number | null | undefined, key?: EditableKey) {
+  if (value == null || value === '') return 'Belum diisi';
+  if (key === 'jenis_kelamin') return value === 'L' ? 'Laki-laki' : value === 'P' ? 'Perempuan' : String(value);
+  if (key === 'tanggal_lahir' || key === 'tanggal_diterima') {
+    const date = new Date(`${value}T00:00:00`);
+    if (!Number.isNaN(date.getTime())) {
+      return new Intl.DateTimeFormat('id-ID', { day: 'numeric', month: 'long', year: 'numeric' }).format(date);
+    }
+  }
+  return String(value);
+}
+
 export default function Profil() {
   const [student, setStudent] = useState<ProfileData | null>(null);
   const [form, setForm] = useState<FormData>(emptyForm);
   const [loading, setLoading] = useState(true);
   const [saving, setSaving] = useState(false);
+  const [editing, setEditing] = useState(false);
   const [error, setError] = useState('');
   const [notice, setNotice] = useState('');
 
@@ -84,6 +97,20 @@ export default function Profil() {
 
   useEffect(() => { void loadProfile(); }, []);
 
+  function startEditing() {
+    if (!student) return;
+    setForm(toForm(student));
+    setError('');
+    setNotice('');
+    setEditing(true);
+  }
+
+  function cancelEditing() {
+    if (student) setForm(toForm(student));
+    setEditing(false);
+    setError('');
+  }
+
   async function saveProfile() {
     setSaving(true);
     setError('');
@@ -98,6 +125,7 @@ export default function Profil() {
       );
       setStudent(result.student);
       setForm(toForm(result.student));
+      setEditing(false);
       setNotice('Biodata berhasil disimpan.');
     } catch (err) {
       setError(errMessage(err, 'Biodata belum berhasil disimpan. Silakan coba kembali.'));
@@ -118,52 +146,74 @@ export default function Profil() {
   );
 
   return (
-    <div className="stack">
+    <div className="stack profile-page">
       <section className="card profile-heading">
         <span className="avatar-lg"><UserRound size={34} /></span>
         <div><h2>{student.nama}</h2><p className="muted">Kelas {classInfo?.nama || '—'}</p></div>
       </section>
 
-      <section className="card">
-        <div className="profile-section-title"><b>Identitas siswa</b><span>Data utama dari sekolah</span></div>
-        <div className="profile-readonly"><span>NIS</span><b>{student.nis || '—'}</b></div>
-        <div className="profile-readonly"><span>NISN</span><b>{student.nisn || '—'}</b></div>
-        <div className="profile-readonly"><span>Kelas</span><b>{classInfo?.nama || '—'}</b></div>
+      {notice && <p className="msg ok profile-feedback"><CheckCircle2 size={18} />{notice}</p>}
+      {error && <p className="msg err profile-feedback"><AlertCircle size={18} />{error}</p>}
+
+      <section className="profile-group">
+        <div className="profile-section-title"><b>Identitas siswa</b><span>Data resmi dari sekolah</span></div>
+        <div className="profile-detail-grid">
+          <article className="profile-detail-card"><span>NIS</span><b>{student.nis || '—'}</b></article>
+          <article className="profile-detail-card"><span>NISN</span><b>{student.nisn || '—'}</b></article>
+          <article className="profile-detail-card"><span>Kelas</span><b>{classInfo?.nama || '—'}</b></article>
+        </div>
       </section>
 
-      <section className="card">
-        <div className="profile-section-title"><b>Biodata dan keluarga</b><span>Periksa dan lengkapi data yang masih kosong</span></div>
-        {error && <p className="msg err"><AlertCircle size={18} />{error}</p>}
-        {notice && <p className="msg ok"><CheckCircle2 size={18} />{notice}</p>}
-        <div className="profile-fields">
+      <section className="profile-group">
+        <div className="profile-section-title"><b>Biodata dan keluarga</b><span>{editing ? 'Ubah informasi yang diperlukan' : 'Informasi pribadi dan keluarga siswa'}</span></div>
+        <div className="profile-detail-grid">
           {fields.map(field => (
-            <label className="profile-field" key={field.key}>
-              <span>{field.label}</span>
-              {field.type === 'select' ? (
-                <select value={form[field.key]} onChange={e => setForm(current => ({ ...current, [field.key]: e.target.value }))}>
-                  <option value="">Pilih</option>
-                  {field.options?.map(option => <option key={option} value={option}>{option === 'L' ? 'Laki-laki' : 'Perempuan'}</option>)}
-                </select>
+            <article className="profile-detail-card" key={field.key}>
+              <label htmlFor={`profile-${field.key}`}>{field.label}</label>
+              {editing ? (
+                field.type === 'select' ? (
+                  <select
+                    id={`profile-${field.key}`}
+                    value={form[field.key]}
+                    onChange={e => setForm(current => ({ ...current, [field.key]: e.target.value }))}
+                  >
+                    <option value="">Pilih</option>
+                    {field.options?.map(option => <option key={option} value={option}>{option === 'L' ? 'Laki-laki' : 'Perempuan'}</option>)}
+                  </select>
+                ) : (
+                  <input
+                    id={`profile-${field.key}`}
+                    type={field.type || 'text'}
+                    inputMode={field.type === 'number' ? 'numeric' : undefined}
+                    min={field.type === 'number' ? 1 : undefined}
+                    max={field.type === 'number' ? 99 : undefined}
+                    value={form[field.key]}
+                    onChange={e => setForm(current => ({ ...current, [field.key]: e.target.value }))}
+                    placeholder={field.type === 'date' ? 'Pilih tanggal' : 'Belum diisi'}
+                  />
+                )
               ) : (
-                <input
-                  type={field.type || 'text'}
-                  inputMode={field.type === 'number' ? 'numeric' : undefined}
-                  min={field.type === 'number' ? 1 : undefined}
-                  max={field.type === 'number' ? 99 : undefined}
-                  value={form[field.key]}
-                  onChange={e => setForm(current => ({ ...current, [field.key]: e.target.value }))}
-                  placeholder={field.type === 'date' ? 'Pilih tanggal' : 'Belum diisi'}
-                />
+                <b className={form[field.key] ? '' : 'profile-empty-value'}>{displayValue(student[field.key], field.key)}</b>
               )}
-            </label>
+            </article>
           ))}
         </div>
-        <button className="btn-primary block" onClick={() => void saveProfile()} disabled={saving}>
-          {saving ? <LoaderCircle className="spin" size={20} /> : <Save size={20} />}
-          {saving ? 'Menyimpan…' : 'Simpan biodata'}
-        </button>
-        <p className="muted profile-note">Nama, NIS, NISN, dan kelas mengikuti data resmi sekolah. Jika ada yang keliru, hubungi admin sekolah.</p>
       </section>
+
+      <div className="profile-actions">
+        {editing ? (
+          <>
+            <button className="btn-outline" type="button" onClick={cancelEditing} disabled={saving}><X size={18} />Batal</button>
+            <button className="btn-primary" type="button" onClick={() => void saveProfile()} disabled={saving}>
+              {saving ? <LoaderCircle className="spin" size={19} /> : <Save size={19} />}
+              {saving ? 'Menyimpan…' : 'Simpan perubahan'}
+            </button>
+          </>
+        ) : (
+          <button className="btn-primary block" type="button" onClick={startEditing}><Pencil size={18} />Edit Profil</button>
+        )}
+      </div>
+      <p className="muted profile-note">Nama, NIS, NISN, dan kelas mengikuti data resmi sekolah. Jika ada yang keliru, hubungi admin sekolah.</p>
     </div>
   );
 }

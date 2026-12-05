@@ -738,3 +738,68 @@ button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible
   color: #1746A2 !important;
 }
 .shell:has(.home-page)::after { background: #fff !important; }
+
+/* Profil siswa: biodata dibaca dalam card lembut, input hanya muncul saat edit. */
+.profile-page { gap:16px; }
+.profile-feedback { margin:0; }
+.profile-group { display:grid; gap:10px; }
+.profile-section-title { display:grid; gap:3px; padding:0 2px; }
+.profile-section-title b { color:#243653; font-size:15px; font-weight:800; }
+.profile-section-title span { color:#8793a8; font-size:11px; line-height:1.45; }
+.profile-detail-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:10px; }
+.profile-detail-card {
+  display:grid;
+  align-content:start;
+  gap:7px;
+  min-width:0;
+  min-height:72px;
+  padding:13px 14px;
+  border:1px solid #E5ECF8;
+  border-radius:16px;
+  background:linear-gradient(145deg,#F8FAFF 0%,#F0F5FF 100%);
+  box-shadow:0 2px 8px rgba(36,88,198,.025);
+}
+.profile-detail-card>span,
+.profile-detail-card>label {
+  color:#71809A;
+  font-size:11px;
+  line-height:1.35;
+  font-weight:650;
+}
+.profile-detail-card>b {
+  min-width:0;
+  color:#243653;
+  font-size:13px;
+  line-height:1.5;
+  font-weight:750;
+  overflow-wrap:anywhere;
+}
+.profile-detail-card>b.profile-empty-value { color:#A0AABC; font-weight:550; }
+.profile-detail-card input,
+.profile-detail-card select {
+  width:100%;
+  min-width:0;
+  min-height:40px;
+  padding:8px 10px;
+  border:1px solid #D9E3F4;
+  border-radius:10px;
+  outline:none;
+  background:#fff;
+  color:#243653;
+  font-size:13px;
+}
+.profile-detail-card input:focus,
+.profile-detail-card select:focus {
+  border-color:#7FA4E8;
+  box-shadow:0 0 0 3px rgba(36,88,198,.10);
+}
+.profile-detail-card input::placeholder { color:#A0AABC; }
+.profile-actions { display:flex; align-items:center; gap:10px; padding-top:2px; }
+.profile-actions button { display:inline-flex; align-items:center; justify-content:center; gap:8px; flex:1; }
+.profile-actions .block { width:100%; }
+.profile-note { padding:0 2px; font-size:11px; }
+@media(max-width:480px) {
+  .profile-detail-grid { grid-template-columns:1fr; gap:8px; }
+  .profile-detail-card { min-height:66px; padding:12px 13px; border-radius:14px; }
+  .profile-actions { position:sticky; bottom:84px; z-index:5; padding:8px; border:1px solid #E5ECF8; border-radius:16px; background:rgba(255,255,255,.94); box-shadow:0 5px 18px rgba(23,35,59,.08); backdrop-filter:blur(12px); }
+}
