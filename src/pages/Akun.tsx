@@ -15,8 +15,8 @@ export default function Akun({ student, onLogout }: { student: Student; onLogout
         <dl className="rows">{rows.map(([k, v]) => <div key={k}><dt>{k}</dt><dd>{v}</dd></div>)}</dl>
       </section>
       <section className="card">
-        <div className="sec-head"><ShieldCheck size={22} /><div><b>Keamanan akun</b><p className="muted">Sesi tersimpan di perangkat ini. Keluar dulu jika memakai perangkat bersama.</p></div></div>
-        <button className="btn-outline block" onClick={onLogout}><LogOut size={20} /> Keluar dari akun siswa</button>
+        <div className="sec-head"><ShieldCheck size={22} /><div><b>Keamanan Akun</b><p className="muted">Sesi Tersimpan Di Perangkat Ini. Keluar Dulu Jika Memakai Perangkat Bersama.</p></div></div>
+        <button className="btn-outline block" onClick={onLogout}><LogOut size={20} /> Keluar Dari Akun Siswa</button>
       </section>
     </div>
   );

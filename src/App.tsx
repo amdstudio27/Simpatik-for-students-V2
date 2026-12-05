@@ -30,7 +30,7 @@ async function compressAvatar(file: File): Promise<string> {
     const objectUrl = URL.createObjectURL(file);
     const element = new Image();
     element.onload = () => { URL.revokeObjectURL(objectUrl); resolve(element); };
-    element.onerror = () => { URL.revokeObjectURL(objectUrl); reject(new Error('Foto tidak dapat dibaca.')); };
+    element.onerror = () => { URL.revokeObjectURL(objectUrl); reject(new Error('Foto Tidak Dapat Dibaca.')); };
     element.src = objectUrl;
   });
 
@@ -39,16 +39,16 @@ async function compressAvatar(file: File): Promise<string> {
   canvas.width = Math.max(1, Math.round(image.naturalWidth * scale));
   canvas.height = Math.max(1, Math.round(image.naturalHeight * scale));
   const context = canvas.getContext('2d');
-  if (!context) throw new Error('Foto belum dapat diproses.');
+  if (!context) throw new Error('Foto Belum Dapat Diproses.');
   context.drawImage(image, 0, 0, canvas.width, canvas.height);
 
   const blob = await new Promise<Blob>((resolve, reject) => {
-    canvas.toBlob(result => result ? resolve(result) : reject(new Error('Foto belum dapat dikompres.')), 'image/jpeg', 0.82);
+    canvas.toBlob(result => result ? resolve(result) : reject(new Error('Foto Belum Dapat Dikompres.')), 'image/jpeg', 0.82);
   });
   return new Promise<string>((resolve, reject) => {
     const reader = new FileReader();
-    reader.onload = () => typeof reader.result === 'string' ? resolve(reader.result) : reject(new Error('Foto belum dapat disimpan.'));
-    reader.onerror = () => reject(new Error('Foto belum dapat disimpan.'));
+    reader.onload = () => typeof reader.result === 'string' ? resolve(reader.result) : reject(new Error('Foto Belum Dapat Disimpan.'));
+    reader.onerror = () => reject(new Error('Foto Belum Dapat Disimpan.'));
     reader.readAsDataURL(blob);
   });
 }
@@ -83,7 +83,7 @@ export default function App() {
     event.target.value = '';
     if (!file) return;
     if (!file.type.startsWith('image/')) {
-      setPhotoError('Pilih berkas foto JPG, PNG, atau WebP.');
+      setPhotoError('Pilih Berkas Foto JPG, PNG, Atau WebP.');
       return;
     }
     try {
@@ -93,11 +93,11 @@ export default function App() {
       setAvatar(dataUrl);
       setPhotoError('');
     } catch {
-      setPhotoError('Foto gagal disimpan. Coba gunakan foto lain.');
+      setPhotoError('Foto Gagal Disimpan. Coba Gunakan Foto Lain.');
     }
   };
 
-  if (checking) return <div className="center"><LoaderCircle className="spin" /> Memulihkan sesi siswa…</div>;
+  if (checking) return <div className="center"><LoaderCircle className="spin" /> Memulihkan Sesi Siswa…</div>;
   if (!student) return <Login onLogin={s => { setStudent(s); setView('home'); }} />;
 
   let body;
@@ -112,8 +112,8 @@ export default function App() {
   else body = (
     <section className="card center-card">
       <h2>{titles[view]}</h2>
-      <p className="muted">Halaman ini sedang dibangun pada langkah berikutnya.</p>
-      <button className="btn-outline" onClick={() => go('home')}>Kembali ke Home</button>
+      <p className="muted">Halaman Ini Sedang Dibangun Pada Langkah Berikutnya.</p>
+      <button className="btn-outline" onClick={() => go('home')}>Kembali Ke Home</button>
     </section>
   );
 
@@ -125,7 +125,7 @@ export default function App() {
           {view === 'home' ? (
             <>
               <div className="home-topbar-main">
-                <button className="student-avatar" type="button" onClick={() => avatarInput.current?.click()} aria-label={`Ganti foto profil ${student.name}`}>
+                <button className="student-avatar" type="button" onClick={() => avatarInput.current?.click()} aria-label={`Ganti Foto Profil ${student.name}`}>
                   {avatar ? <img src={avatar} alt="" /> : <UserRound size={25} />}
                   <span className="student-avatar-camera"><Camera size={12} /></span>
                 </button>
@@ -139,7 +139,7 @@ export default function App() {
                   <button className="home-topbar-icon-button" type="button" aria-label="Lainnya"><MoreVertical size={22} /></button>
                 </div>
               </div>
-              <input ref={avatarInput} className="student-avatar-input" type="file" accept="image/jpeg,image/png,image/webp" onChange={event => void handleAvatarChange(event)} aria-label="Pilih foto profil" />
+              <input ref={avatarInput} className="student-avatar-input" type="file" accept="image/jpeg,image/png,image/webp" onChange={event => void handleAvatarChange(event)} aria-label="Pilih Foto Profil" />
               <div className="home-topbar-meta">
                 <span className="home-topbar-nisn"><small>NISN</small><b>{student.nisn || '—'}</b></span>
                 <span className="home-topbar-date">{new Intl.DateTimeFormat('id-ID', { day: 'numeric', month: 'long', year: 'numeric' }).format(new Date())}</span>
@@ -147,14 +147,14 @@ export default function App() {
             </>
           ) : (
             <>
-              <input ref={avatarInput} className="student-avatar-input" type="file" accept="image/jpeg,image/png,image/webp" onChange={event => void handleAvatarChange(event)} aria-label="Pilih foto profil" />
+              <input ref={avatarInput} className="student-avatar-input" type="file" accept="image/jpeg,image/png,image/webp" onChange={event => void handleAvatarChange(event)} aria-label="Pilih Foto Profil" />
               <div className="topbar-identity"><h1>{subTitle || titles[view]}</h1></div>
             </>
           )}
         </div>
       </header>
       <main className="page">{body}</main>
-      <nav className="bottomnav" aria-label="Menu utama siswa">
+      <nav className="bottomnav" aria-label="Menu Utama Siswa">
         {nav.map(({ id, label, icon: Icon }) => (
           <button key={id} className={view === id ? 'on' : ''} onClick={() => go(id)} aria-current={view === id ? 'page' : undefined}><Icon size={26} /><span>{label}</span></button>
         ))}

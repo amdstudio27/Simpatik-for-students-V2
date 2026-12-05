@@ -34,25 +34,25 @@ type EditableKey = Exclude<keyof ProfileData, 'id' | 'nama' | 'nis' | 'nisn' | '
 type FormData = Record<EditableKey, string>;
 
 const fields: { key: EditableKey; label: string; type?: 'date' | 'number' | 'select'; options?: string[] }[] = [
-  { key: 'tempat_lahir', label: 'Tempat lahir' },
-  { key: 'tanggal_lahir', label: 'Tanggal lahir', type: 'date' },
-  { key: 'jenis_kelamin', label: 'Jenis kelamin', type: 'select', options: ['L', 'P'] },
+  { key: 'tempat_lahir', label: 'Tempat Lahir' },
+  { key: 'tanggal_lahir', label: 'Tanggal Lahir', type: 'date' },
+  { key: 'jenis_kelamin', label: 'Jenis Kelamin', type: 'select', options: ['L', 'P'] },
   { key: 'agama', label: 'Agama' },
-  { key: 'status_dalam_keluarga', label: 'Status dalam keluarga' },
-  { key: 'anak_ke', label: 'Anak ke-', type: 'number' },
-  { key: 'alamat', label: 'Alamat tempat tinggal' },
-  { key: 'no_hp', label: 'Nomor HP siswa' },
-  { key: 'asal_sekolah', label: 'Asal sekolah' },
-  { key: 'tanggal_diterima', label: 'Tanggal diterima', type: 'date' },
-  { key: 'nama_ayah', label: 'Nama ayah' },
-  { key: 'pekerjaan_ayah', label: 'Pekerjaan ayah' },
-  { key: 'nama_ibu', label: 'Nama ibu' },
-  { key: 'pekerjaan_ibu', label: 'Pekerjaan ibu' },
-  { key: 'alamat_orang_tua', label: 'Alamat orang tua' },
-  { key: 'nama_wali', label: 'Nama wali' },
-  { key: 'pekerjaan_wali', label: 'Pekerjaan wali' },
-  { key: 'no_hp_wali', label: 'Nomor HP wali' },
-  { key: 'alamat_wali', label: 'Alamat wali' },
+  { key: 'status_dalam_keluarga', label: 'Status Dalam Keluarga' },
+  { key: 'anak_ke', label: 'Anak Ke-', type: 'number' },
+  { key: 'alamat', label: 'Alamat Tempat Tinggal' },
+  { key: 'no_hp', label: 'Nomor HP Siswa' },
+  { key: 'asal_sekolah', label: 'Asal Sekolah' },
+  { key: 'tanggal_diterima', label: 'Tanggal Diterima', type: 'date' },
+  { key: 'nama_ayah', label: 'Nama Ayah' },
+  { key: 'pekerjaan_ayah', label: 'Pekerjaan Ayah' },
+  { key: 'nama_ibu', label: 'Nama Ibu' },
+  { key: 'pekerjaan_ibu', label: 'Pekerjaan Ibu' },
+  { key: 'alamat_orang_tua', label: 'Alamat Orang Tua' },
+  { key: 'nama_wali', label: 'Nama Wali' },
+  { key: 'pekerjaan_wali', label: 'Pekerjaan Wali' },
+  { key: 'no_hp_wali', label: 'Nomor HP Wali' },
+  { key: 'alamat_wali', label: 'Alamat Wali' },
 ];
 
 const editableKeys = fields.map(field => field.key);
@@ -62,7 +62,7 @@ const toForm = (student: ProfileData): FormData => Object.fromEntries(
 ) as FormData;
 
 function displayValue(value: string | number | null | undefined, key?: EditableKey) {
-  if (value == null || value === '') return 'Belum diisi';
+  if (value == null || value === '') return 'Belum Diisi';
   if (key === 'jenis_kelamin') return value === 'L' ? 'Laki-laki' : value === 'P' ? 'Perempuan' : String(value);
   if (key === 'tanggal_lahir' || key === 'tanggal_diterima') {
     const date = new Date(`${value}T00:00:00`);
@@ -90,7 +90,7 @@ export default function Profil() {
       setStudent(result.student);
       setForm(toForm(result.student));
     } catch (err) {
-      setError(errMessage(err, 'Biodata belum dapat ditampilkan. Silakan coba kembali.'));
+      setError(errMessage(err, 'Biodata Belum Dapat Ditampilkan. Silakan Coba Kembali.'));
     } finally {
       setLoading(false);
     }
@@ -127,9 +127,9 @@ export default function Profil() {
       setStudent(result.student);
       setForm(toForm(result.student));
       setEditing(false);
-      setNotice('Biodata berhasil disimpan.');
+      setNotice('Biodata Berhasil Disimpan.');
     } catch (err) {
-      setError(errMessage(err, 'Biodata belum berhasil disimpan. Silakan coba kembali.'));
+      setError(errMessage(err, 'Biodata Belum Berhasil Disimpan. Silakan Coba Kembali.'));
     } finally {
       setSaving(false);
     }
@@ -141,7 +141,7 @@ export default function Profil() {
 
   if (!student) return (
     <section className="card">
-      <p className="msg err"><AlertCircle size={18} />{error || 'Biodata belum tersedia.'}</p>
+      <p className="msg err"><AlertCircle size={18} />{error || 'Biodata Belum Tersedia.'}</p>
       <button className="btn-outline block" onClick={() => void loadProfile()}>Coba lagi</button>
     </section>
   );
@@ -157,7 +157,7 @@ export default function Profil() {
       {error && <p className="msg err profile-feedback"><AlertCircle size={18} />{error}</p>}
 
       <section className="profile-group">
-        <div className="profile-section-title"><b>Identitas siswa</b><span>Data resmi dari sekolah</span></div>
+        <div className="profile-section-title"><b>Identitas Siswa</b><span>Data Resmi Dari Sekolah</span></div>
         <article className="profile-identity-card">
           <div className="profile-identity-row"><span>NISN</span><b>{student.nisn || '—'}</b></div>
           <div className="profile-identity-row"><span>NIS</span><b>{student.nis || '—'}</b></div>
@@ -166,10 +166,10 @@ export default function Profil() {
       </section>
 
       <section className="profile-group">
-        <div className="profile-section-title"><b>Biodata dan keluarga</b><span>{editing ? 'Ubah informasi yang diperlukan' : 'Informasi pribadi dan keluarga siswa'}</span></div>
+        <div className="profile-section-title"><b>Biodata Dan Keluarga</b><span>{editing ? 'Ubah Informasi Yang Diperlukan' : 'Informasi Pribadi Dan Keluarga Siswa'}</span></div>
         <div className="profile-detail-grid">
           {fields.map(field => (
-            <article className="profile-detail-card" key={field.key}>
+            <article className={`profile-detail-card${field.key === 'asal_sekolah' ? ' profile-school-field' : ''}`} key={field.key}>
               <label htmlFor={`profile-${field.key}`}><span className="profile-detail-label-text">{field.label}</span><span className="profile-detail-colon" aria-hidden="true">:</span></label>
               {editing ? (
                 field.type === 'select' ? (
@@ -190,7 +190,7 @@ export default function Profil() {
                     max={field.type === 'number' ? 99 : undefined}
                     value={form[field.key]}
                     onChange={e => setForm(current => ({ ...current, [field.key]: e.target.value }))}
-                    placeholder={field.type === 'date' ? 'Pilih tanggal' : 'Belum diisi'}
+                    placeholder={field.type === 'date' ? 'Pilih Tanggal' : 'Belum Diisi'}
                   />
                 )
               ) : (
@@ -207,14 +207,14 @@ export default function Profil() {
             <button className="btn-outline" type="button" onClick={cancelEditing} disabled={saving}><X size={18} />Batal</button>
             <button className="btn-primary" type="button" onClick={() => void saveProfile()} disabled={saving}>
               {saving ? <LoaderCircle className="spin" size={19} /> : <Save size={19} />}
-              {saving ? 'Menyimpan…' : 'Simpan perubahan'}
+              {saving ? 'Menyimpan…' : 'Simpan Perubahan'}
             </button>
           </>
         ) : (
           <button className="btn-primary block" type="button" onClick={startEditing}><Pencil size={18} />Edit Profil</button>
         )}
       </div>
-      <p className="muted profile-note">Nama, NIS, NISN, dan kelas mengikuti data resmi sekolah. Jika ada yang keliru, hubungi admin sekolah.</p>
+      <p className="muted profile-note">Nama, NIS, NISN, Dan Kelas Mengikuti Data Resmi Sekolah. Jika Ada Yang Keliru, Hubungi Admin Sekolah.</p>
     </div>
   );
 }

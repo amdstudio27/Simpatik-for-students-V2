@@ -8,10 +8,10 @@ import type { Student } from '../lib/supabase';
 import type { View } from '../App';
 
 const info = [
-  { label: 'Persentase Kehadiran', detail: 'Belum ada catatan presensi', icon: ChartNoAxesCombined },
-  { label: 'Islamic Life Skill', detail: 'Data belum tersedia', icon: GraduationCap },
-  { label: 'Jurnal', detail: 'Belum ada catatan jurnal', icon: BookOpen },
-  { label: 'Pembayaran', detail: 'Data belum tersedia', icon: CalendarDays },
+  { label: 'Persentase Kehadiran', detail: 'Belum Ada Catatan Presensi', icon: ChartNoAxesCombined },
+  { label: 'Islamic Life Skill', detail: 'Data Belum Tersedia', icon: GraduationCap },
+  { label: 'Jurnal', detail: 'Belum Ada Catatan Jurnal', icon: BookOpen },
+  { label: 'Pembayaran', detail: 'Data Belum Tersedia', icon: CalendarDays },
 ];
 
 export default function Home({ student, go }: { student: Student; go: (v: View) => void }) {
@@ -37,8 +37,8 @@ export default function Home({ student, go }: { student: Student; go: (v: View) 
     <div className="home-page">
       <section className="home-welcome">
         <div className="home-welcome-copy">
-          <h2><span className="hero-greeting">Selamat datang ✨</span><strong>Simpatik for Students</strong></h2>
-          <span>Sistem Informasi Akademik dan Asesmen <span style={{ display: 'block' }}>SMP Islam Al-Wasi’</span></span>
+          <h2><span className="hero-greeting">Selamat Datang ✨</span><strong>SIMPATIK For Students</strong></h2>
+          <span>Sistem Informasi Akademik Dan Asesmen <span style={{ display: 'block' }}>SMP ISLAM AL-WASI’</span></span>
         </div>
         <div className="home-school-logo-clip">
           <img
@@ -63,7 +63,7 @@ export default function Home({ student, go }: { student: Student; go: (v: View) 
           <span className="home-announcement-icon"><BookOpen size={18} /></span>
           <h3>Pengumuman</h3>
         </div>
-        <p>Belum ada pengumuman dari sekolah.</p>
+        <p>Belum Ada Pengumuman Dari Sekolah.</p>
       </section>
 
       <section
@@ -75,14 +75,14 @@ export default function Home({ student, go }: { student: Student; go: (v: View) 
         <div className="home-info-heading">
           <h3>Informasi Akademik</h3>
           <div className="home-info-controls">
-            <button onClick={() => changeInfo(-1)} aria-label="Informasi sebelumnya"><ChevronLeft size={17} /></button>
-            <button onClick={() => changeInfo(1)} aria-label="Informasi berikutnya"><ChevronRight size={17} /></button>
+            <button onClick={() => changeInfo(-1)} aria-label="Informasi Sebelumnya"><ChevronLeft size={17} /></button>
+            <button onClick={() => changeInfo(1)} aria-label="Informasi Berikutnya"><ChevronRight size={17} /></button>
           </div>
         </div>
         <article className="home-info-card">
           <span className="home-info-icon"><InfoIcon size={19} /></span>
           <div><b>{currentInfo.label}</b><small>{currentInfo.detail}</small></div>
-          <span className="home-info-status" aria-label="Belum ada nilai">—</span>
+          <span className="home-info-status" aria-label="Belum Ada Nilai">—</span>
         </article>
         <p className="home-info-pagination">{infoIndex + 1} / {info.length} · Geser untuk melihat lainnya</p>
       </section>

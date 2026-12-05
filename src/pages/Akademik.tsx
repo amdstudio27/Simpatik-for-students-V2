@@ -27,7 +27,7 @@ export default function Akademik({ student }: { student: Student }) {
       setSchoolYear(data.schoolYear);
       setSemester(data.semester);
     } catch (e) {
-      setError(errMessage(e, 'Informasi akademik belum dapat dimuat. Silakan coba kembali.'));
+      setError(errMessage(e, 'Informasi Akademik Belum Dapat Dimuat. Silakan Coba Kembali.'));
     } finally { setLoading(false); }
   }, []);
 
@@ -36,28 +36,28 @@ export default function Akademik({ student }: { student: Student }) {
   const scored = useMemo(() => grades.filter(row => row.skor != null), [grades]);
   const average = scored.length ? scored.reduce((sum, row) => sum + Number(row.skor), 0) / scored.length : null;
 
-  if (loading) return <section className="card academic-loading"><LoaderCircle className="spin" size={24} /> Menyiapkan informasi akademik…</section>;
+  if (loading) return <section className="card academic-loading"><LoaderCircle className="spin" size={24} /> Menyiapkan Informasi Akademik…</section>;
 
   return (
     <div className="stack">
       <section className="academic-banner">
         <span className="academic-icon"><BookOpenCheck size={28} /></span>
-        <div><h2>Informasi Akademik</h2><p>Hasil belajar dan nilai yang telah dicatat sekolah</p></div>
+        <div><h2>Informasi Akademik</h2><p>Hasil Belajar Dan Nilai Yang Telah Dicatat Sekolah</p></div>
       </section>
       <section className="card academic-student">
-        <div><small>Nama siswa</small><b>{student.name}</b></div>
+        <div><small>Nama Siswa</small><b>{student.name}</b></div>
         <div><small>Kelas</small><b>{student.className}</b></div>
-        <div><small>Tahun ajaran</small><b>{schoolYear || 'Belum ditetapkan'}</b></div>
-        <div><small>Semester</small><b>{semester || 'Belum ditetapkan'}</b></div>
+        <div><small>Tahun Ajaran</small><b>{schoolYear || 'Belum Ditetapkan'}</b></div>
+        <div><small>Semester</small><b>{semester || 'Belum Ditetapkan'}</b></div>
       </section>
-      {error && <section className="card"><p className="msg err"><AlertCircle size={18} />{error}</p><button className="btn-outline block" onClick={() => void load()}><RefreshCw size={18} /> Coba lagi</button></section>}
+      {error && <section className="card"><p className="msg err"><AlertCircle size={18} />{error}</p><button className="btn-outline block" onClick={() => void load()}><RefreshCw size={18} /> Coba Lagi</button></section>}
       {!error && <>
         <section className="grade-summary">
-          <article><span>Jumlah nilai</span><b>{grades.length}</b></article>
-          <article><span>Rata-rata nilai</span><b>{average == null ? '—' : scoreLabel(average)}</b></article>
+          <article><span>Jumlah Nilai</span><b>{grades.length}</b></article>
+          <article><span>Rata-Rata Nilai</span><b>{average == null ? '—' : scoreLabel(average)}</b></article>
         </section>
         <section className="card">
-          <div className="academic-section-head"><b>Daftar nilai</b><span>{grades.length} catatan</span></div>
+          <div className="academic-section-head"><b>Daftar Nilai</b><span>{grades.length} Catatan</span></div>
           {grades.length ? <div className="grade-list">
             {grades.map(row => (
               <article className="grade-row" key={row.id}>
@@ -66,7 +66,7 @@ export default function Akademik({ student }: { student: Student }) {
                 <strong>{scoreLabel(row.skor)}</strong>
               </article>
             ))}
-          </div> : <div className="empty-inline"><BookOpenCheck size={26} /><b>Belum ada nilai yang diterbitkan</b><p>Nilai akan muncul setelah guru memasukkan dan menyimpan hasil penilaianmu.</p></div>}
+          </div> : <div className="empty-inline"><BookOpenCheck size={26} /><b>Belum Ada Nilai Yang Diterbitkan</b><p>Nilai Akan Muncul Setelah Guru Memasukkan Dan Menyimpan Hasil Penilaianmu.</p></div>}
         </section>
       </>}
     </div>

@@ -156,3 +156,10 @@
     gap: 7px;
   }
 }
+
+
+/* Nama sekolah selalu ditampilkan dalam huruf kapital penuh. */
+.profile-school-field > b,
+.profile-school-field input {
+  text-transform: uppercase;
+}
