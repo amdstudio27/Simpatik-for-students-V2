@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
-import { ArrowLeft, Bell, Camera, ClipboardCheck, GraduationCap, LoaderCircle, MessageSquareText, ShieldCheck, UserRound } from 'lucide-react';
+import { ArrowLeft, Bell, Camera, ClipboardCheck, GraduationCap, LoaderCircle, MessageSquareText, MoreVertical, ShieldCheck, UserRound } from 'lucide-react';
 import type { ChangeEvent } from 'react';
 import type { LucideIcon } from 'lucide-react';
 import { logout, restoreSession } from './lib/supabase';
@@ -132,7 +132,7 @@ export default function App() {
                   <span>{student.className}</span>
                   {photoError && <small className="topbar-photo-error">{photoError}</small>}
                 </div>
-                <button className="round-btn bell" aria-label="Notifikasi"><Bell size={20} /></button>
+                <div className="home-topbar-actions">\n                  <button className="home-topbar-icon-button" type="button" aria-label="Notifikasi"><Bell size={21} /></button>\n                  <button className="home-topbar-icon-button" type="button" aria-label="Lainnya"><MoreVertical size={22} /></button>\n                </div>
               </div>
               <input ref={avatarInput} className="student-avatar-input" type="file" accept="image/jpeg,image/png,image/webp" onChange={event => void handleAvatarChange(event)} aria-label="Pilih foto profil" />
               <div className="home-topbar-meta">
