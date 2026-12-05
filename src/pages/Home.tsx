@@ -63,7 +63,7 @@ export default function Home({ student, go }: { student: Student; go: (v: View) 
           <div><b>{currentInfo.label}</b><small>{currentInfo.detail}</small></div>
           <strong><Minus size={19} /></strong>
         </article>
-        <p className="home-info-pagination">{infoIndex + 1} / {info.length} · Geser untuk melihat lainnya</p>
+        <p className="home-info-pagination">{infoIndex + 1} / {info.length} · Pilih panah untuk melihat lainnya</p>
         <div className="home-info-dots" aria-hidden="true">{info.map((item, index) => <span key={item.label} className={index === infoIndex ? 'active' : ''} />)}</div>
       </section>
 
@@ -73,7 +73,7 @@ export default function Home({ student, go }: { student: Student; go: (v: View) 
           {days.map(day => <button key={day} className={selectedDay === day ? 'active' : ''} onClick={() => setSelectedDay(day)}>{day}</button>)}
         </div>
         <div className="home-schedule-list">{sampleSchedule.map(item => <div key={item.subject}><b>{item.subject}</b><span>{item.time}</span></div>)}</div>
-        <p className="home-schedule-note">Jadwal pada bagian ini masih contoh tampilan.</p>
+        <p className="home-schedule-note">Contoh tampilan untuk {selectedDay}; jadwal aktual belum tersedia.</p>
       </section>
     </div>
   );
