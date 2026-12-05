@@ -722,3 +722,19 @@ button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible
   color: #1746A2;
 }
 .shell::after { background: #fff; }
+
+
+/* Home bottom navigation: explicit light palette wins over legacy Home rules. */
+.shell:has(.home-page) > .bottomnav {
+  background: #fff !important;
+  border-top: 1px solid #E5EAF2 !important;
+}
+.shell:has(.home-page) > .bottomnav button,
+.shell:has(.home-page) > .bottomnav button svg {
+  color: #2458C6 !important;
+}
+.shell:has(.home-page) > .bottomnav button.on {
+  background: #E8EFFF !important;
+  color: #1746A2 !important;
+}
+.shell:has(.home-page)::after { background: #fff !important; }
