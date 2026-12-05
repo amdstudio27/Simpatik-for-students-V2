@@ -470,23 +470,44 @@ button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible
 .shell:has(.home-page) .home-welcome-copy>span { display:block; margin-top:5px; color:#71809A; font-size:12px; line-height:1.35; font-weight:600; letter-spacing:0; }
 
 
-/* Home hero illustration — larger and balanced on mobile and desktop */
-.shell:has(.home-page) .home-welcome { gap:4px; }
+/* Home hero: lebar konten tetap, vector rata kanan tanpa mengubah ukurannya. */
+.shell:has(.home-page) .home-welcome {
+  position: relative;
+  min-height: 158px;
+  gap: 0;
+}
+.shell:has(.home-page) .home-welcome-copy {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  min-width: 0;
+}
 .shell:has(.home-page) .home-school-logo {
+  position: absolute;
+  z-index: 2;
+  top: 50%;
+  right: 0;
+  transform: translateY(-50%);
   width: min(43vw, 184px);
   height: 158px;
   flex: 0 0 auto;
   object-fit: contain;
   object-position: center;
-  margin-right: -5px;
+  margin-right: 0;
 }
 @media (min-width:760px) {
+  .shell:has(.home-page) .home-welcome {
+    min-height: 190px;
+  }
   .shell:has(.home-page) .home-school-logo {
     width: 220px;
     height: 190px;
   }
 }
 @media (max-width:360px) {
+  .shell:has(.home-page) .home-welcome {
+    min-height: 132px;
+  }
   .shell:has(.home-page) .home-school-logo {
     width: 142px;
     height: 132px;
