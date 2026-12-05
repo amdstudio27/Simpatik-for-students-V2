@@ -1,14 +1,15 @@
-/* Top bar siswa membentang penuh mengikuti lebar viewport perangkat. */
+/* Top bar mengikuti lebar viewport tanpa memicu horizontal overflow. */
 .student-topbar {
-  width: 100vw;
-  max-width: none;
-  margin-left: 0;
-  margin-right: 0;
-  padding-left: 0;
-  padding-right: 0;
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 100%;
+  margin: 0;
+  padding: 0;
+  background: transparent;
 }
 
 .student-topbar .topcard {
+  box-sizing: border-box;
   width: 100%;
   max-width: none;
   margin: 0;
@@ -17,10 +18,9 @@
   border-radius: 0;
 }
 
-/* Pertahankan status bar Android, tetapi jangan buat bidang/banner tambahan di atas top bar. */
+/* Pertahankan status bar Android dan konsistensi lebar di seluruh halaman. */
 .student-topbar {
   padding-top: 0;
-  background: transparent;
 }
 
 .student-topbar .topcard {
@@ -28,9 +28,7 @@
 }
 
 .shell:has(.home-page) .student-topbar {
-  padding-top: 0;
-  padding-left: 0;
-  padding-right: 0;
+  padding: 0;
   background: transparent;
 }
 
