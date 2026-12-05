@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { ArrowLeft, Bell, Camera, ClipboardCheck, GraduationCap, LoaderCircle, ShieldCheck, UserRound } from 'lucide-react';
-import type { ChangeEvent, LucideIcon } from 'react';
+import type { ChangeEvent } from 'react';
+import type { LucideIcon } from 'lucide-react';
 import { logout, restoreSession } from './lib/supabase';
 import type { Student } from './lib/supabase';
 import Login from './pages/Login';
