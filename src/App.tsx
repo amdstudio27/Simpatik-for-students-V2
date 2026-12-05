@@ -120,15 +120,32 @@ export default function App() {
       <header className="topwrap student-topbar">
         <div className="topcard">
           {view !== 'home' && <button className="round-btn soft" onClick={() => go('home')} aria-label="Kembali"><ArrowLeft size={21} /></button>}
-          {view === 'home' && <button className="student-avatar" type="button" onClick={() => avatarInput.current?.click()} aria-label={`Ganti foto profil ${student.name}`}>
-            {avatar ? <img src={avatar} alt="" /> : <UserRound size={25} />}
-            <span className="student-avatar-camera"><Camera size={12} /></span>
-          </button>}
-          <input ref={avatarInput} className="student-avatar-input" type="file" accept="image/jpeg,image/png,image/webp" onChange={event => void handleAvatarChange(event)} aria-label="Pilih foto profil" />
-          <div className="topbar-identity">
-            {view === 'home' ? <><h1 title={student.name}>{student.name}</h1><span>{student.className}</span>{photoError && <small className="topbar-photo-error">{photoError}</small>}</> : <h1>{subTitle || titles[view]}</h1>}
-          </div>
-          {view === 'home' && <button className="round-btn bell" aria-label="Notifikasi"><Bell size={20} /></button>}
+          {view === 'home' ? (
+            <>
+              <div className="home-topbar-main">
+                <button className="student-avatar" type="button" onClick={() => avatarInput.current?.click()} aria-label={`Ganti foto profil ${student.name}`}>
+                  {avatar ? <img src={avatar} alt="" /> : <UserRound size={25} />}
+                  <span className="student-avatar-camera"><Camera size={12} /></span>
+                </button>
+                <div className="topbar-identity">
+                  <h1 title={student.name}>{student.name}</h1>
+                  <span>{student.className}</span>
+                  {photoError && <small className="topbar-photo-error">{photoError}</small>}
+                </div>
+                <button className="round-btn bell" aria-label="Notifikasi"><Bell size={20} /></button>
+              </div>
+              <input ref={avatarInput} className="student-avatar-input" type="file" accept="image/jpeg,image/png,image/webp" onChange={event => void handleAvatarChange(event)} aria-label="Pilih foto profil" />
+              <div className="home-topbar-meta">
+                <span className="home-topbar-nisn"><small>NISN</small><b>{student.nisn || '—'}</b></span>
+                <span className="home-topbar-date">{new Intl.DateTimeFormat('id-ID', { day: 'numeric', month: 'long', year: 'numeric' }).format(new Date())}</span>
+              </div>
+            </>
+          ) : (
+            <>
+              <input ref={avatarInput} className="student-avatar-input" type="file" accept="image/jpeg,image/png,image/webp" onChange={event => void handleAvatarChange(event)} aria-label="Pilih foto profil" />
+              <div className="topbar-identity"><h1>{subTitle || titles[view]}</h1></div>
+            </>
+          )}
         </div>
       </header>
       <main className="page">{body}</main>
