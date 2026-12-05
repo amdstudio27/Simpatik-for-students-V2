@@ -546,3 +546,18 @@ button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible
   line-height:1.5;
   text-align:center;
 }
+
+
+/* Crop overflow hero PNG at the app's right boundary without visual movement. */
+.shell:has(.home-page) .home-welcome {
+  overflow: visible;
+}
+.shell:has(.home-page) .home-school-logo-clip {
+  position: absolute;
+  inset: 0 -18px 0 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+.shell:has(.home-page) .home-school-logo {
+  right: 0;
+}
