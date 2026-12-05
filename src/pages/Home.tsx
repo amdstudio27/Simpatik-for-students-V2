@@ -53,6 +53,9 @@ export default function Home({ student, go }: { student: Student; go: (v: View) 
         <button className="home-learning-button" onClick={() => go('akademik')}>
           <span>Kerjakan Ujian</span><ArrowRight size={18} strokeWidth={2.4} aria-hidden="true" />
         </button>
+        <button className="home-quiz-button" onClick={() => go('ujian')}>
+          Quiz
+        </button>
       </section>
 
       <section
