@@ -179,3 +179,9 @@
     height: 50px;
   }
 }
+
+/* Sudut bawah Top Bar dibuat melengkung khusus halaman Home. */
+.shell:has(.home-page) .student-topbar .topcard:has(.home-topbar-main) {
+  border-bottom-left-radius: 18px;
+  border-bottom-right-radius: 18px;
+}
