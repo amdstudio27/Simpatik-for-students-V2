@@ -1,5 +1,9 @@
-/* Top bar siswa membentang penuh dari sisi kiri ke sisi kanan layar. */
+/* Top bar siswa membentang penuh mengikuti lebar viewport perangkat. */
 .student-topbar {
+  width: 100vw;
+  max-width: none;
+  margin-left: 0;
+  margin-right: 0;
   padding-left: 0;
   padding-right: 0;
 }
