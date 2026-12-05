@@ -466,7 +466,7 @@ button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible
 /* Penyelarasan identitas kelas dan nama sekolah pada hero Home */
 .topbar-photo-error { color:#ffe0e0; font-size:9px; line-height:1.2; }
 .shell:has(.home-page) .home-welcome-copy .hero-greeting { display:block; color:#17233B; font-size:21px; line-height:1.25; font-weight:750; }
-.shell:has(.home-page) .home-welcome-copy h2 strong { display:inline; white-space:nowrap; font-size:23px; line-height:1.2; letter-spacing:-.55px; }
+.shell:has(.home-page) .home-welcome-copy h2 strong { display:inline; white-space:nowrap; font-size:30px; line-height:1.2; letter-spacing:-.55px; }
 .shell:has(.home-page) .home-welcome-copy>span { display:block; margin-top:5px; color:#71809A; font-size:12px; line-height:1.35; font-weight:600; letter-spacing:0; }
 
 
