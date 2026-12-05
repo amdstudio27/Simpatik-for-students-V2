@@ -469,3 +469,27 @@ button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible
 @media (max-width:360px) {
   .shell:has(.home-page) .home-welcome-copy>span { font-size:19px; }
 }
+
+
+/* Home hero illustration — larger and balanced on mobile and desktop */
+.shell:has(.home-page) .home-welcome { gap:4px; }
+.shell:has(.home-page) .home-school-logo {
+  width: min(43vw, 184px);
+  height: 158px;
+  flex: 0 0 auto;
+  object-fit: contain;
+  object-position: center;
+  margin-right: -5px;
+}
+@media (min-width:760px) {
+  .shell:has(.home-page) .home-school-logo {
+    width: 220px;
+    height: 190px;
+  }
+}
+@media (max-width:360px) {
+  .shell:has(.home-page) .home-school-logo {
+    width: 142px;
+    height: 132px;
+  }
+}
