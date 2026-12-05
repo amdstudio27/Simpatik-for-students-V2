@@ -170,7 +170,7 @@ export default function Profil() {
         <div className="profile-detail-grid">
           {fields.map(field => (
             <article className="profile-detail-card" key={field.key}>
-              <label htmlFor={`profile-${field.key}`}>{field.label}</label>
+              <label htmlFor={`profile-${field.key}`}><span className="profile-detail-label-text">{field.label}</span><span className="profile-detail-colon" aria-hidden="true">:</span></label>
               {editing ? (
                 field.type === 'select' ? (
                   <select
