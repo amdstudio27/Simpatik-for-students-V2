@@ -436,3 +436,17 @@ button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible
   .topbar-identity h1 { font-size:13px; }
   .topbar-identity span { font-size:9px; }
 }
+
+/* Android system navigation area — white safe-area backdrop.
+   Keeps the app's own bottom navigation above this layer. */
+.shell::after {
+  content: "";
+  position: fixed;
+  z-index: 29;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  height: env(safe-area-inset-bottom, 0px);
+  background: #fff;
+  pointer-events: none;
+}
