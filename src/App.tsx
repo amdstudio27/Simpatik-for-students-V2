@@ -132,7 +132,10 @@ export default function App() {
                   <span>{student.className}</span>
                   {photoError && <small className="topbar-photo-error">{photoError}</small>}
                 </div>
-                <div className="home-topbar-actions">\n                  <button className="home-topbar-icon-button" type="button" aria-label="Notifikasi"><Bell size={21} /></button>\n                  <button className="home-topbar-icon-button" type="button" aria-label="Lainnya"><MoreVertical size={22} /></button>\n                </div>
+                <div className="home-topbar-actions">
+                  <button className="home-topbar-icon-button" type="button" aria-label="Notifikasi"><Bell size={21} /></button>
+                  <button className="home-topbar-icon-button" type="button" aria-label="Lainnya"><MoreVertical size={22} /></button>
+                </div>
               </div>
               <input ref={avatarInput} className="student-avatar-input" type="file" accept="image/jpeg,image/png,image/webp" onChange={event => void handleAvatarChange(event)} aria-label="Pilih foto profil" />
               <div className="home-topbar-meta">
