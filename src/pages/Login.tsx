@@ -25,7 +25,7 @@ export default function Login({ onLogin }: { onLogin: (s: Student) => void }) {
       <section className="login-card">
         <Logo size={120} />
         <p className="eyebrow">SMP ISLAM AL-WASI’</p>
-        <h1>SIMPATIK <span>for Students</span></h1>
+        <h1>SIMPATIK <span>For Students</span></h1>
         <p className="muted">Portal Siswa. Masuk Dengan NISN Yang Terdaftar.</p>
         <form onSubmit={submit} className="login-form">
           <label>NISN
