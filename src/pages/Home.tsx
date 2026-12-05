@@ -1,6 +1,6 @@
 import { useRef, useState } from 'react';
 import {
-  BookOpen, CalendarDays, ChartNoAxesCombined, ChevronLeft, ChevronRight,
+  Bell, BookOpen, CalendarDays, ChartNoAxesCombined, ChevronLeft, ChevronRight,
   ClipboardCheck, GraduationCap, MessageSquareText, Minus
 } from 'lucide-react';
 import type { TouchEvent } from 'react';
@@ -47,7 +47,7 @@ export default function Home({ student, go }: { student: Student; go: (v: View) 
         <div className="home-brand-mark"><GraduationCap size={21} strokeWidth={2.1} /></div>
         <div className="home-brand-copy"><b>SIMPATIK</b><span>SMP Islam Al-Wasi’</span></div>
         <span className="home-brand-spacer" />
-        <div className="home-brand-bell" aria-label="Notifikasi"><span /></div>
+        <div className="home-brand-bell" aria-label="Notifikasi"><Bell size={18} /></div>
       </header>
 
       <section className="home-welcome">
