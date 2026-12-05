@@ -33,7 +33,7 @@ export default function Jadwal() {
       if (queryError) throw queryError;
       setRows((data || []) as unknown as ScheduleRow[]);
     } catch (err) {
-      setError(errMessage(err, 'Jadwal pelajaran belum dapat dimuat.'));
+      setError(errMessage(err, 'Jadwal Pelajaran Belum Dapat Dimuat.'));
     } finally {
       setLoading(false);
     }
@@ -41,15 +41,15 @@ export default function Jadwal() {
 
   useEffect(() => { void load(); }, [load]);
 
-  if (loading) return <section className="card profile-loading"><LoaderCircle className="spin" size={24} /><span>Memuat jadwal pelajaran…</span></section>;
+  if (loading) return <section className="card profile-loading"><LoaderCircle className="spin" size={24} /><span>Memuat Jadwal Pelajaran…</span></section>;
 
   return (
     <div className="stack">
       <section className="academic-banner">
         <span className="academic-icon"><CalendarDays size={28} /></span>
-        <div><h2>Jadwal Pelajaran</h2><p>Jadwal kegiatan belajar di kelasmu</p></div>
+        <div><h2>Jadwal Pelajaran</h2><p>Jadwal Kegiatan Belajar Di Kelasmu</p></div>
       </section>
-      {error && <section className="card"><p className="msg err"><AlertCircle size={18} />{error}</p><button className="btn-outline block" onClick={() => void load()}><RefreshCw size={18} /> Coba lagi</button></section>}
+      {error && <section className="card"><p className="msg err"><AlertCircle size={18} />{error}</p><button className="btn-outline block" onClick={() => void load()}><RefreshCw size={18} /> Coba Lagi</button></section>}
       {!error && (rows.length ? (
         <section className="card schedule-page-list">
           {days.map((day, index) => {
@@ -61,7 +61,7 @@ export default function Jadwal() {
                 const subject = Array.isArray(item.mapel) ? item.mapel[0]?.nama : item.mapel?.nama;
                 return <article className="schedule-row" key={item.id}>
                   <span className="schedule-time"><Clock3 size={15} />{clock(item.mulai)}–{clock(item.selesai)}</span>
-                  <div><b>{subject || item.jenis || 'Kegiatan belajar'}</b><small>Jam ke-{item.jam_ke}{item.keterangan ? ` · ${item.keterangan}` : ''}</small></div>
+                  <div><b>{subject || item.jenis || 'Kegiatan Belajar'}</b><small>Jam Ke-{item.jam_ke}{item.keterangan ? ` · ${item.keterangan}` : ''}</small></div>
                 </article>;
               })}
             </div>;
@@ -69,8 +69,8 @@ export default function Jadwal() {
         </section>
       ) : <section className="card schedule-empty">
         <CalendarDays size={30} />
-        <b>Jadwal belum tersedia</b>
-        <p>Jadwal pelajaran kelasmu akan ditampilkan di sini setelah sekolah menerbitkannya.</p>
+        <b>Jadwal Belum Tersedia</b>
+        <p>Jadwal Pelajaran Kelasmu Akan Ditampilkan Di Sini Setelah Sekolah Menerbitkannya.</p>
       </section>)}
     </div>
   );
