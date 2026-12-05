@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 576" role="img" aria-labelledby="title desc">
+  <title id="title">Lambang SMP Islam Al-Wasi'</title>
+  <desc id="desc">Lambang vektor sekolah dengan perisai biru, bulan sabit, bintang, dan buku terbuka.</desc>
+  <defs>
+    <linearGradient id="shield" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#3477df"/>
+      <stop offset="1" stop-color="#123b91"/>
+    </linearGradient>
+    <linearGradient id="gold" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#ffe9a8"/>
+      <stop offset="1" stop-color="#d7a63b"/>
+    </linearGradient>
+  </defs>
+  <path d="M256 18 468 92v165c0 132-83 238-212 301C127 495 44 389 44 257V92z" fill="#fff" stroke="url(#gold)" stroke-width="18" stroke-linejoin="round"/>
+  <path d="M256 39 447 105v151c0 117-72 211-191 272C137 467 65 373 65 256V105z" fill="url(#shield)" stroke="#173b83" stroke-width="5" stroke-linejoin="round"/>
+  <path d="M280 92a65 65 0 1 0 61 98 75 75 0 1 1-61-98z" fill="#fff"/>
+  <path d="m367 91 10 22 24 3-18 16 5 24-21-12-21 12 5-24-18-16 24-3z" fill="url(#gold)"/>
+  <path d="M256 235c-35-27-76-34-119-20v142c45-13 85-6 119 21 34-27 74-34 119-21V215c-43-14-84-7-119 20z" fill="#fff" stroke="#dce9ff" stroke-width="9" stroke-linejoin="round"/>
+  <path d="M256 235v143M137 215v142m238-142v142" fill="none" stroke="#2458c6" stroke-width="10" stroke-linecap="round"/>
+  <path d="M158 251c27-7 53-3 76 10m-76 20c27-7 53-3 76 10m44-30c23-13 49-17 76-10m-76 40c23-13 49-17 76-10" fill="none" stroke="#a9c8f5" stroke-width="8" stroke-linecap="round"/>
+  <path d="M153 413c31 18 66 27 103 27s72-9 103-27" fill="none" stroke="url(#gold)" stroke-width="10" stroke-linecap="round"/>
+  <circle cx="256" cy="470" r="7" fill="#fff"/>
+</svg>
