@@ -244,9 +244,11 @@ button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible
 .home-welcome-copy>span { display:block; margin-top:7px; color:#71809A; font-size:9px; line-height:1.35; }
 .home-school-logo { width:124px; height:104px; flex:none; object-fit:contain; }
 .home-section-heading { margin:0 0 9px; color:#17233B; font-size:13px; line-height:1.3; font-weight:850; letter-spacing:-.15px; }
-.home-learning-section { display:block; }
-.home-learning-button { position:relative; top:-2px; width:min(100%,150px); min-height:44px; display:flex; align-items:center; justify-content:space-between; gap:8px; padding:0 14px; border:0; border-radius:14px; background:#2458C6; color:#fff; box-shadow:0 5px 14px rgba(36,88,198,.16); font:inherit; font-size:14px; font-weight:700; letter-spacing:-.15px; text-align:left; }
+.home-learning-section { display:flex; align-items:center; gap:8px; flex-wrap:wrap; }
+.home-learning-button { position:relative; top:-6px; width:min(100%,150px); min-height:44px; display:flex; align-items:center; justify-content:space-between; gap:8px; padding:0 14px; border:0; border-radius:14px; background:#2458C6; color:#fff; box-shadow:0 5px 14px rgba(36,88,198,.16); font:inherit; font-size:14px; font-weight:700; letter-spacing:-.15px; text-align:left; }
 .home-learning-button svg { width:16px; height:16px; stroke-width:2; flex:none; }
+.home-quiz-button { position:relative; top:-6px; width:auto; min-height:44px; display:inline-flex; align-items:center; justify-content:center; padding:0 17px; border:1.5px solid #2458C6; border-radius:14px; background:#fff; color:#2458C6; font:inherit; font-size:14px; font-weight:700; letter-spacing:-.15px; text-align:center; }
+.home-learning-button:active, .home-quiz-button:active { transform:scale(.99); }
 .home-learning-button:active { transform:scale(.99); }
 .home-info-panel { padding:13px 11px 10px; border:1px solid #E8EEFF; border-radius:20px; background:#E8EFFF; touch-action:pan-y; }
 .home-info-heading { display:flex; align-items:center; justify-content:space-between; gap:8px; margin-bottom:10px; }
