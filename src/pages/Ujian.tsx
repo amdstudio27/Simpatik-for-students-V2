@@ -20,6 +20,14 @@ function timeLabel(value: number) {
   const n = Math.max(0, value);
   return [Math.floor(n / 3600), Math.floor(n % 3600 / 60), n % 60].map(x => String(x).padStart(2, '0')).join(':');
 }
+
+function inExamTab(startAt: string | null, endAt: string | null, done: boolean, tab: 'berlangsung' | 'mendatang' | 'selesai') {
+  const now = Date.now();
+  if (done || (endAt && new Date(endAt).getTime() < now)) return tab === 'selesai';
+  if (startAt && new Date(startAt).getTime() > now) return tab === 'mendatang';
+  return tab === 'berlangsung';
+}
+
 function makeGoogleEmbedUrl(value: string, student: Student, code: string) {
   try {
     const url = new URL(value);
@@ -40,8 +48,9 @@ function makeGoogleEmbedUrl(value: string, student: Student, code: string) {
   } catch { return ''; }
 }
 
-export default function Ujian({ student }: { student: Student }) {
+export default function Ujian({ student, onTitleChange }: { student: Student; onTitleChange?: (title: string) => void }) {
   const [page, setPage] = useState<Page>('home');
+  const [statusTab, setStatusTab] = useState<'berlangsung' | 'mendatang' | 'selesai'>('berlangsung');
   const [internalExams, setInternalExams] = useState<InternalExam[]>([]);
   const [googleExams, setGoogleExams] = useState<GoogleExam[]>([]);
   const [loading, setLoading] = useState(false);
@@ -57,6 +66,7 @@ export default function Ujian({ student }: { student: Student }) {
   const [confirmSubmit, setConfirmSubmit] = useState(false);
   const [result, setResult] = useState<{ score: number | null; total: number | null; percent: number | null; gradingIssue?: string | null } | null>(null);
   const [googleLaunch, setGoogleLaunch] = useState<GoogleLaunch | null>(null);
+  useEffect(() => { onTitleChange?.(page === 'home' ? 'Ujian' : page === 'internal' ? 'Ujian SIMPATIK' : page === 'google' ? 'Ujian Google Form' : page === 'take' ? 'Kerjakan Ujian' : googleLaunch?.exam.title || 'Ujian'); }, [page, googleLaunch?.exam.title, onTitleChange]);
   const [googleSeconds, setGoogleSeconds] = useState(0);
   const [googleBusy, setGoogleBusy] = useState('');
   const [googleConfirm, setGoogleConfirm] = useState(false);
@@ -183,6 +193,7 @@ export default function Ujian({ student }: { student: Student }) {
         {googleLaunch.exam.enableCountdown && <div className={'exam-clock ' + (googleSeconds <= 300 ? 'urgent' : '')}><Clock3 size={18}/><b>{timeLabel(googleSeconds)}</b><small>Sisa waktu</small></div>}
       </section>
       <section className="card"><div className="google-code-row"><div><small>Kode peserta SIMPATIK</small><b>{googleLaunch.participantCode}</b></div><button className="btn-outline" onClick={() => void copyCode()}>Salin kode</button></div><p className="muted">Jangan bagikan kode peserta ini kepada orang lain.</p></section>
+      <div className="exam-status-tabs" role="tablist" aria-label="Status ujian">{(['berlangsung','mendatang','selesai'] as const).map(tab => <button key={tab} role="tab" aria-selected={statusTab===tab} className={statusTab===tab?'active':''} onClick={()=>setStatusTab(tab)}>{tab[0].toUpperCase()+tab.slice(1)}</button>)}</div>
       {googleError && <p className="msg err"><AlertCircle size={18}/>{googleError}</p>}
       {ended ? <section className="card center-card"><AlertCircle size={28}/><b>Waktu ujian telah habis</b><p className="muted">Hubungi guru jika memerlukan bantuan.</p></section> : <section className="google-frame-wrap"><iframe title={googleLaunch.exam.title} src={googleLaunch.formUrl} className="google-frame" referrerPolicy="strict-origin-when-cross-origin" allow="camera; microphone"/></section>}
       {googleConfirm && <div className="exam-confirm-overlay"><section className="card exam-confirm"><b>Kembali ke daftar ujian?</b><p>Pastikan jawaban sudah dikirim melalui Google Form. SIMPATIK tidak dapat membaca tombol Kirim Google Form secara langsung.</p><div><button className="btn-outline" onClick={() => setGoogleConfirm(false)}>Lanjutkan</button><button className="btn-primary" onClick={() => { setGoogleConfirm(false); setGoogleLaunch(null); setPage('google'); setRefresh(v => v + 1); }}>Kembali</button></div></section></div>}
@@ -198,16 +209,17 @@ export default function Ujian({ student }: { student: Student }) {
       {error && <p className="msg err"><AlertCircle size={18}/>{error}</p>}
     </> : page === 'internal' ? <>
       <section className="exam-list-heading"><div><h2>Ujian SIMPATIK</h2><p>Kelas {student.className}</p></div><button className="round-btn" onClick={() => setRefresh(v => v + 1)} aria-label="Muat ulang"><RefreshCw size={18}/></button></section>
+      <div className="exam-status-tabs" role="tablist" aria-label="Status ujian">{(['berlangsung','mendatang','selesai'] as const).map(tab => <button key={tab} role="tab" aria-selected={statusTab===tab} className={statusTab===tab?'active':''} onClick={()=>setStatusTab(tab)}>{tab[0].toUpperCase()+tab.slice(1)}</button>)}</div>
       {result && <section className="card exam-result"><CheckCircle2 size={28}/><b>Ujian berhasil dikumpulkan</b><strong>{result.score ?? '—'} / {result.total ?? '—'}</strong><span>{result.percent == null ? '' : result.percent + '%'}{result.gradingIssue ? ' · Nilai perlu diperiksa guru' : ''}</span></section>}
       {error && <p className="msg err"><AlertCircle size={18}/>{error}</p>}
-      {loading ? <section className="card center-card"><LoaderCircle className="spin"/></section> : internalExams.length === 0 ? <section className="card center-card"><ClipboardCheck size={30}/><b>Belum ada ujian aktif</b><p className="muted">Ujian untuk kelas {student.className} akan muncul setelah guru mengaktifkannya.</p></section> : internalExams.map(exam => <article className="card exam-list-card" key={exam.id}>
+      {loading ? <section className="card center-card"><LoaderCircle className="spin"/></section> : internalExams.filter(exam => inExamTab(exam.startAt, exam.endAt, exam.attempt?.status === 'selesai', statusTab)).length === 0 ? <section className="card center-card"><ClipboardCheck size={30}/><b>Belum ada ujian aktif</b><p className="muted">Ujian untuk kelas {student.className} akan muncul setelah guru mengaktifkannya.</p></section> : internalExams.filter(exam => inExamTab(exam.startAt, exam.endAt, exam.attempt?.status === 'selesai', statusTab)).map(exam => <article className="card exam-list-card" key={exam.id}>
         <span className="exam-status">Tersedia</span><h3>{exam.title}</h3><p>{exam.subject || 'Mata pelajaran'} · {exam.examType}</p><div className="exam-facts"><span><Clock3 size={16}/>{exam.duration} menit</span><span><ClipboardCheck size={16}/>{exam.questionCount} soal</span><span><CalendarClock size={16}/>{dateLabel(exam.endAt)}</span></div>
         {exam.attempt?.status === 'selesai' ? <div className="exam-done">Selesai · Nilai {exam.attempt.skor ?? 'menunggu'}</div> : exam.attempt?.status === 'diblokir' ? <div className="exam-blocked">Akses ujian dibatasi guru.</div> : <button className="btn-primary block" onClick={() => void startInternal(exam)} disabled={loading || exam.questionCount < 1}>{exam.attempt?.status === 'berlangsung' ? 'Lanjutkan ujian' : 'Mulai ujian'}</button>}
       </article>)}
     </> : <>
       <section className="exam-list-heading"><div><h2>Ujian Google Form</h2><p>Kelas {student.className}</p></div><button className="round-btn" onClick={() => setRefresh(v => v + 1)} aria-label="Muat ulang"><RefreshCw size={18}/></button></section>
       {googleError && <p className="msg err"><AlertCircle size={18}/>{googleError}</p>}
-      {loading ? <section className="card center-card"><LoaderCircle className="spin"/></section> : googleExams.length === 0 ? <section className="card center-card"><FileText size={30}/><b>Belum ada ujian Google Form aktif</b><p className="muted">Ujian untuk kelas {student.className} akan muncul setelah guru mengaktifkannya.</p></section> : googleExams.map(exam => <article className="card exam-list-card" key={exam.id}>
+      {loading ? <section className="card center-card"><LoaderCircle className="spin"/></section> : googleExams.filter(exam => inExamTab(exam.startAt, exam.endAt, Boolean(exam.result || exam.control?.completed_at), statusTab)).length === 0 ? <section className="card center-card"><FileText size={30}/><b>Belum ada ujian Google Form aktif</b><p className="muted">Ujian untuk kelas {student.className} akan muncul setelah guru mengaktifkannya.</p></section> : googleExams.filter(exam => inExamTab(exam.startAt, exam.endAt, Boolean(exam.result || exam.control?.completed_at), statusTab)).map(exam => <article className="card exam-list-card" key={exam.id}>
         <span className="exam-status">{exam.result || exam.control?.completed_at ? 'Selesai' : 'Tersedia'}</span><h3>{exam.title}</h3><p>{exam.subject || 'Mata pelajaran'} · {exam.examType}</p><div className="exam-facts"><span><Clock3 size={16}/>{exam.duration} menit</span><span><CalendarClock size={16}/>{dateLabel(exam.endAt)}</span></div>
         {exam.control?.blocked ? <div className="exam-blocked">Akses ujian dibatasi guru.</div> : exam.result ? <div className="exam-done">Nilai {exam.result.score} / {exam.result.total}</div> : exam.control?.completed_at ? <div className="exam-done">Ujian telah ditandai selesai.</div> : <button className="btn-primary block" onClick={() => void startGoogle(exam)} disabled={Boolean(googleBusy)}>{googleBusy === exam.id ? 'Menyiapkan ujian…' : exam.control?.started_at ? 'Lanjutkan ujian' : 'Mulai ujian'}</button>}
       </article>)}
