@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
-import { ArrowLeft, Bell, Camera, ClipboardCheck, GraduationCap, LoaderCircle, MessageSquareText, MoreVertical, ShieldCheck, UserRound } from 'lucide-react';
+import { ArrowLeft, Bell, CalendarDays, Camera, House, LoaderCircle, MessageSquareText, MoreVertical, UserRound } from 'lucide-react';
 import type { ChangeEvent } from 'react';
 import type { LucideIcon } from 'lucide-react';
 import { logout, restoreSession } from './lib/supabase';
@@ -12,14 +12,15 @@ import Pengaduan from './pages/Pengaduan';
 import Akun from './pages/Akun';
 import Presensi from './pages/Presensi';
 import Akademik from './pages/Akademik';
+import Jadwal from './pages/Jadwal';
 
-export type View = 'home' | 'ujian' | 'profil' | 'akun' | 'pengaduan' | 'presensi' | 'akademik';
-const titles: Record<View, string> = { home: 'Home', ujian: 'Ujian', profil: 'Profil', akun: 'Akun', pengaduan: 'Pengaduan', presensi: 'Presensi', akademik: 'Informasi Akademik' };
+export type View = 'home' | 'ujian' | 'jadwal' | 'profil' | 'akun' | 'pengaduan' | 'presensi' | 'akademik';
+const titles: Record<View, string> = { home: 'Home', ujian: 'Ujian', jadwal: 'Jadwal', profil: 'Profil', akun: 'Akun', pengaduan: 'Pengaduan', presensi: 'Presensi', akademik: 'Informasi Akademik' };
 const nav: { id: View; label: string; icon: LucideIcon }[] = [
-  { id: 'home', label: 'Home', icon: GraduationCap },
-  { id: 'ujian', label: 'Ujian', icon: ClipboardCheck },
+  { id: 'home', label: 'Home', icon: House },
+  { id: 'jadwal', label: 'Jadwal', icon: CalendarDays },
   { id: 'pengaduan', label: 'Pengaduan', icon: MessageSquareText },
-  { id: 'akun', label: 'Akun', icon: ShieldCheck },
+  { id: 'profil', label: 'Profil', icon: UserRound },
 ];
 
 const avatarStorageKey = (studentId: string) => `simpatik-students-v2-avatar-${studentId}`;
@@ -102,6 +103,7 @@ export default function App() {
   let body;
   if (view === 'home') body = <Home student={student} go={go} />;
   else if (view === 'ujian') body = <Ujian student={student} onTitleChange={setSubTitle} />;
+  else if (view === 'jadwal') body = <Jadwal />;
   else if (view === 'profil') body = <Profil />;
   else if (view === 'pengaduan') body = <Pengaduan />;
   else if (view === 'presensi') body = <Presensi />;
