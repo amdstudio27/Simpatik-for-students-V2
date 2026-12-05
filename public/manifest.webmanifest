@@ -6,7 +6,7 @@
   "start_url": "/Simpatik-for-students-V2/",
   "scope": "/Simpatik-for-students-V2/",
   "display": "standalone",
-  "theme_color": "#ffffff",
+  "theme_color": "#19499f",
   "background_color": "#ffffff",
   "icons": [{ "src": "icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }]
 }
