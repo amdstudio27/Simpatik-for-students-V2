@@ -22,7 +22,7 @@
   max-width: none;
 }
 
-/* Hilangkan ruang terang di atas header; warna biru diteruskan sampai tepi atas. */
+/* Satukan warna area status Android dengan latar top bar. */
 .student-topbar {
   padding-top: 0;
   background: #19499f;
@@ -35,4 +35,17 @@
 .shell:has(.home-page) .student-topbar {
   padding-top: 0;
   background: #19499f;
+}
+
+/* Perbesar logo sekolah pada sambutan Home tanpa mengubah proporsinya. */
+.home-school-logo {
+  width: 76px;
+  height: 86px;
+}
+
+@media (max-width: 360px) {
+  .home-school-logo {
+    width: 64px;
+    height: 74px;
+  }
 }
