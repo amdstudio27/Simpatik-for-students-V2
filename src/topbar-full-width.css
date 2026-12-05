@@ -21,3 +21,18 @@
 .shell:has(.home-page) .student-topbar .topcard {
   max-width: none;
 }
+
+/* Hilangkan ruang terang di atas header; warna biru diteruskan sampai tepi atas. */
+.student-topbar {
+  padding-top: 0;
+  background: #19499f;
+}
+
+.student-topbar .topcard {
+  border-top: 0;
+}
+
+.shell:has(.home-page) .student-topbar {
+  padding-top: 0;
+  background: #19499f;
+}
