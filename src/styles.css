@@ -803,3 +803,48 @@ button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible
   .profile-detail-card { min-height:66px; padding:12px 13px; border-radius:14px; }
   .profile-actions { position:sticky; bottom:84px; z-index:5; padding:8px; border:1px solid #E5ECF8; border-radius:16px; background:rgba(255,255,255,.94); box-shadow:0 5px 18px rgba(23,35,59,.08); backdrop-filter:blur(12px); }
 }
+
+
+/* Global UI casing: Title Case for interface copy, while preserving user/content data. */
+#root :is(h1,h2,h3,h4,p,span,small,b,strong,label,button,a,dt,dd,legend,option,li) {
+  text-transform: capitalize;
+}
+
+/* Preserve names and dynamic academic/exam content exactly as entered or published. */
+#root .topbar-identity h1,
+#root .profile-heading h2,
+#root .profile-detail-card > b,
+#root .profile-identity-row > b,
+#root .academic-student b,
+#root .exam-taking-head h2,
+#root .exam-taking-head p,
+#root .exam-prompt,
+#root .exam-options,
+#root .exam-list-card h3,
+#root .exam-list-card p,
+#root .grade-row b,
+#root .grade-row small,
+#root .schedule-row b,
+#root .schedule-row small,
+#root .attendance-row small,
+#root .google-code-row b {
+  text-transform: none;
+}
+
+/* Official school name is always uppercase wherever displayed in the interface. */
+#root .login-screen .eyebrow,
+#root .home-welcome-copy > span > span,
+#root .profile-school-field > b,
+#root .profile-school-field input {
+  text-transform: uppercase;
+}
+
+/* Form content and user-entered text must never be visually rewritten. */
+#root input,
+#root textarea,
+#root [contenteditable="true"] {
+  text-transform: none;
+}
+
+/* Account detail values include the student's original name and class. */
+#root .rows dd { text-transform: none; }
