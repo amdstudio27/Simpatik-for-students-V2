@@ -50,7 +50,7 @@ export default function Home({ student, go }: { student: Student; go: (v: View) 
         </div>
         <img
           className="home-school-logo"
-          src="https://raw.githubusercontent.com/amdstudio27/Simpatik-SMP-Islam-Al-Wasi-/main/public/logo-alwasi.png"
+          src={`${import.meta.env.BASE_URL}logo-sekolah.svg`}
           alt="Logo SMP Islam Al-Wasi’"
         />
       </section>
