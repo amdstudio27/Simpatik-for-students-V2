@@ -845,3 +845,6 @@ button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible
 #root [contenteditable="true"] {
   text-transform: none;
 }
+
+/* Account detail values include the student's original name and class. */
+#root .rows dd { text-transform: none; }
