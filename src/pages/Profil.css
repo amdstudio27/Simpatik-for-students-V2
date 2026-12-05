@@ -12,10 +12,15 @@
   margin: 0;
   overflow-wrap: anywhere;
 }
-.profile-detail-card > span::after,
-.profile-detail-card > label::after {
-  content: " :";
+.profile-detail-card > label {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  column-gap: 4px;
 }
+.profile-detail-label-text { min-width: 0; overflow-wrap: anywhere; }
+.profile-detail-colon { align-self: center; }
+.profile-detail-card > span::after { content: none; }
 .profile-detail-card > b {
   min-width: 0;
   overflow-wrap: anywhere;
@@ -54,12 +59,20 @@
 }
 .profile-identity-row:last-child { border-bottom: 0; }
 .profile-identity-row > span {
+  position: relative;
+  display: block;
   color: #71809A;
   font-size: 12px;
   line-height: 1.4;
   font-weight: 650;
 }
-.profile-identity-row > span::after { content: " :"; }
+.profile-identity-row > span::after {
+  content: ":";
+  position: absolute;
+  right: 0;
+  top: 50%;
+  transform: translateY(-50%);
+}
 .profile-identity-row > b {
   min-width: 0;
   color: #243653;
@@ -104,6 +117,10 @@
   border-bottom: 0;
 }
 .profile-page .profile-group:has(.profile-detail-grid) .profile-detail-card > label {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  column-gap: 4px;
   min-width: 0;
   margin: 0;
   color: #71809A;
@@ -112,9 +129,7 @@
   font-weight: 650;
   overflow-wrap: anywhere;
 }
-.profile-page .profile-group:has(.profile-detail-grid) .profile-detail-card > label::after {
-  content: " :";
-}
+.profile-page .profile-group:has(.profile-detail-grid) .profile-detail-card > label::after { content: none; }
 .profile-page .profile-group:has(.profile-detail-grid) .profile-detail-card > b {
   min-width: 0;
   color: #243653;
