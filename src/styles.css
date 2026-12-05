@@ -558,3 +558,26 @@ button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible
 .shell:has(.home-page) .home-school-logo {
   right: -18px;
 }
+
+
+/* Home topbar actions: bell beside the far-right overflow menu */
+.home-topbar-actions {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  flex: none;
+  gap: 12px;
+  margin-left: auto;
+}
+.home-topbar-icon-button {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 34px;
+  height: 34px;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  color: #fff;
+}
