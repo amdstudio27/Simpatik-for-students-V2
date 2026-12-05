@@ -1,7 +1,7 @@
 import { useRef, useState } from 'react';
 import {
   BookOpen, CalendarDays, ChartNoAxesCombined, ChevronLeft, ChevronRight,
-  ClipboardCheck, GraduationCap, MessageSquareText, Minus
+  GraduationCap, Minus
 } from 'lucide-react';
 import type { TouchEvent } from 'react';
 import type { Student } from '../lib/supabase';
@@ -55,19 +55,10 @@ export default function Home({ student, go }: { student: Student; go: (v: View) 
         />
       </section>
 
-      <section className="home-quick-section" aria-label="Akses cepat">
-        <h3 className="home-section-heading">Akses cepat</h3>
-        <div className="home-quick-grid">
-          <button className="home-quick-card" onClick={() => go('ujian')}>
-            <span><ClipboardCheck size={20} /></span><b>Ujian</b>
-          </button>
-          <button className="home-quick-card" onClick={() => go('akademik')}>
-            <span><BookOpen size={20} /></span><b>Ruang Belajar</b>
-          </button>
-          <button className="home-quick-card" onClick={() => go('pengaduan')}>
-            <span><MessageSquareText size={20} /></span><b>Pengaduan</b>
-          </button>
-        </div>
+      <section className="home-learning-section" aria-label="Akses cepat">
+        <button className="home-learning-button" onClick={() => go('akademik')}>
+          <span>Belajar</span><span aria-hidden="true">➡</span>
+        </button>
       </section>
 
       <section
