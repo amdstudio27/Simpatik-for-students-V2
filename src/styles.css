@@ -211,3 +211,67 @@ button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible
 @media (prefers-reduced-motion:reduce) {
   *,*::before,*::after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
 }
+
+
+/* Home page — Figma V2 visual implementation */
+.shell:has(.home-page) .topwrap { display: none; }
+.home-page { display: grid; gap: 18px; padding-bottom: 8px; }
+.home-brand { display:flex; align-items:center; gap:9px; min-height:48px; padding:0 2px; }
+.home-brand-mark { width:38px; height:38px; display:grid; place-items:center; flex:none; border-radius:13px; background:var(--b); color:#fff; }
+.home-brand-copy { display:grid; gap:1px; }
+.home-brand-copy b { color:#1b2b49; font-size:14px; font-weight:850; letter-spacing:-.25px; }
+.home-brand-copy span { color:#8290a7; font-size:10px; }
+.home-brand-spacer { flex:1; }
+.home-brand-bell { width:38px; height:38px; display:grid; place-items:center; border:1px solid #e8edf6; border-radius:50%; background:#fff; }
+.home-brand-bell span { width:10px; height:12px; border:1.7px solid var(--b); border-radius:7px 7px 4px 4px; position:relative; }
+.home-brand-bell span:after { content:""; position:absolute; width:4px; height:2px; left:1.5px; bottom:-4px; border-radius:0 0 4px 4px; background:var(--b); }
+.home-welcome { display:flex; align-items:center; gap:12px; min-height:112px; padding:5px 2px 7px; }
+.home-welcome-copy { min-width:0; flex:1; }
+.home-welcome-copy p { margin:0 0 6px; color:#7b879b; font-size:11px; line-height:1.5; }
+.home-welcome-copy h2 { margin:0; max-width:290px; color:#172943; font-size:17px; line-height:1.28; letter-spacing:-.45px; font-weight:800; }
+.home-welcome-copy h2 strong { display:block; color:var(--b); font-weight:850; }
+.home-welcome-copy>span { display:block; margin-top:7px; color:#71809a; font-size:10px; }
+.home-welcome-copy>small { display:block; margin-top:3px; color:#8793a8; font-size:10px; }
+.home-school-logo { width:68px; height:78px; flex:none; object-fit:contain; }
+.home-section-heading { margin:0 0 10px; color:#1b2b49; font-size:14px; font-weight:850; letter-spacing:-.2px; }
+.home-quick-grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:9px; }
+.home-quick-card { min-width:0; min-height:74px; display:grid; justify-items:center; align-content:center; gap:6px; border:1px solid #e9edf5; border-radius:16px; background:#fff; color:#1d2d49; box-shadow:0 4px 13px rgba(25,48,91,.035); }
+.home-quick-card>span { width:34px; height:34px; display:grid; place-items:center; border-radius:11px; background:#edf3ff; color:var(--b); }
+.home-quick-card b { font-size:10px; font-weight:750; white-space:nowrap; }
+.home-quick-card:active { transform:scale(.98); }
+.home-info-panel { padding:16px 13px 12px; border:1px solid #e5edff; border-radius:23px; background:linear-gradient(145deg,#edf3ff,#e6edff); }
+.home-info-heading { display:flex; align-items:center; justify-content:space-between; gap:10px; margin-bottom:12px; }
+.home-info-heading h3 { margin:0; color:#1b2b49; font-size:17px; font-weight:850; letter-spacing:-.5px; }
+.home-info-controls { display:flex; align-items:center; gap:7px; }
+.home-info-controls button { width:32px; height:32px; display:grid; place-items:center; border:0; border-radius:50%; background:#fff; color:#8290a7; }
+.home-info-controls button:last-child { color:var(--b); }
+.home-info-card { display:flex; align-items:center; gap:11px; min-height:70px; padding:12px; border:1px solid #edf1f8; border-radius:17px; background:#fff; box-shadow:0 4px 12px rgba(25,48,91,.035); }
+.home-info-icon { width:35px; height:35px; display:grid; place-items:center; flex:none; border-radius:12px; background:#f0f5ff; color:var(--b); }
+.home-info-card>div { display:grid; gap:4px; min-width:0; flex:1; }
+.home-info-card b { color:#253653; font-size:11px; font-weight:800; }
+.home-info-card small { color:#8b97aa; font-size:9px; }
+.home-info-card strong { display:grid; place-items:center; color:var(--b); }
+.home-info-pagination { margin:9px 0 0; color:#667794; text-align:center; font-size:9px; }
+.home-info-dots { display:flex; justify-content:center; gap:4px; margin-top:7px; }
+.home-info-dots span { width:4px; height:4px; border-radius:99px; background:#b9c8e7; }
+.home-info-dots span.active { width:14px; background:var(--b); }
+.home-schedule { gap:12px; padding:16px 13px; border-radius:21px; }
+.home-schedule-heading h3 { margin:0; color:#1b2b49; font-size:17px; font-weight:850; letter-spacing:-.5px; }
+.home-schedule-heading p { margin:4px 0 0; color:#8793a8; font-size:10px; }
+.home-day-tabs { display:grid; grid-template-columns:repeat(5,minmax(0,1fr)); gap:5px; }
+.home-day-tabs button { min-width:0; min-height:32px; padding:0 3px; border:0; border-radius:10px; background:#f3f6fc; color:#5f6e87; font-size:9px; font-weight:750; }
+.home-day-tabs button.active { background:var(--b); color:#fff; box-shadow:0 4px 10px rgba(36,88,198,.2); }
+.home-schedule-list { display:grid; }
+.home-schedule-list>div { display:flex; align-items:center; justify-content:space-between; gap:12px; min-height:37px; border-bottom:1px solid #eff2f7; }
+.home-schedule-list>div:last-child { border-bottom:0; }
+.home-schedule-list b { color:#263650; font-size:10px; font-weight:750; }
+.home-schedule-list span { color:#8290a4; font-size:9px; white-space:nowrap; }
+.home-schedule-note { margin:0; color:#9aa5b5; font-size:9px; }
+@media(max-width:380px) {
+  .home-page { gap:15px; }
+  .home-welcome-copy h2 { font-size:15px; }
+  .home-school-logo { width:58px; height:68px; }
+  .home-quick-grid { gap:6px; }
+  .home-quick-card b { font-size:9px; }
+  .home-day-tabs button { font-size:8px; }
+}
