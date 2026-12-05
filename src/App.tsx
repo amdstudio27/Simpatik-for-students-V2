@@ -1,6 +1,6 @@
-import { useEffect, useState } from 'react';
-import { ArrowLeft, Bell, ClipboardCheck, GraduationCap, LoaderCircle, ShieldCheck, UserRound } from 'lucide-react';
-import type { LucideIcon } from 'lucide-react';
+import { useEffect, useRef, useState } from 'react';
+import { ArrowLeft, Bell, Camera, ClipboardCheck, GraduationCap, LoaderCircle, ShieldCheck, UserRound } from 'lucide-react';
+import type { ChangeEvent, LucideIcon } from 'react';
 import { logout, restoreSession } from './lib/supabase';
 import type { Student } from './lib/supabase';
 import Login from './pages/Login';
@@ -21,10 +21,43 @@ const nav: { id: View; label: string; icon: LucideIcon }[] = [
   { id: 'akun', label: 'Akun', icon: ShieldCheck },
 ];
 
+const avatarStorageKey = (studentId: string) => `simpatik-students-v2-avatar-${studentId}`;
+
+async function compressAvatar(file: File): Promise<string> {
+  const image = await new Promise<HTMLImageElement>((resolve, reject) => {
+    const objectUrl = URL.createObjectURL(file);
+    const element = new Image();
+    element.onload = () => { URL.revokeObjectURL(objectUrl); resolve(element); };
+    element.onerror = () => { URL.revokeObjectURL(objectUrl); reject(new Error('Foto tidak dapat dibaca.')); };
+    element.src = objectUrl;
+  });
+
+  const scale = Math.min(1, 512 / Math.max(image.naturalWidth, image.naturalHeight));
+  const canvas = document.createElement('canvas');
+  canvas.width = Math.max(1, Math.round(image.naturalWidth * scale));
+  canvas.height = Math.max(1, Math.round(image.naturalHeight * scale));
+  const context = canvas.getContext('2d');
+  if (!context) throw new Error('Foto belum dapat diproses.');
+  context.drawImage(image, 0, 0, canvas.width, canvas.height);
+
+  const blob = await new Promise<Blob>((resolve, reject) => {
+    canvas.toBlob(result => result ? resolve(result) : reject(new Error('Foto belum dapat dikompres.')), 'image/jpeg', 0.82);
+  });
+  return new Promise<string>((resolve, reject) => {
+    const reader = new FileReader();
+    reader.onload = () => typeof reader.result === 'string' ? resolve(reader.result) : reject(new Error('Foto belum dapat disimpan.'));
+    reader.onerror = () => reject(new Error('Foto belum dapat disimpan.'));
+    reader.readAsDataURL(blob);
+  });
+}
+
 export default function App() {
   const [student, setStudent] = useState<Student | null>(null);
   const [checking, setChecking] = useState(true);
   const [view, setView] = useState<View>('home');
+  const [avatar, setAvatar] = useState('');
+  const [photoError, setPhotoError] = useState('');
+  const avatarInput = useRef<HTMLInputElement>(null);
 
   useEffect(() => {
     let alive = true;
@@ -32,8 +65,34 @@ export default function App() {
     return () => { alive = false; };
   }, []);
 
+  useEffect(() => {
+    if (!student) { setAvatar(''); return; }
+    try { setAvatar(localStorage.getItem(avatarStorageKey(student.id)) || ''); }
+    catch { setAvatar(''); }
+    setPhotoError('');
+  }, [student?.id]);
+
   const go = (v: View) => { setView(v); window.scrollTo({ top: 0 }); };
-  const exit = async () => { await logout(); setStudent(null); setView('home'); };
+  const exit = async () => { await logout(); setStudent(null); setAvatar(''); setView('home'); };
+
+  const handleAvatarChange = async (event: ChangeEvent<HTMLInputElement>) => {
+    const file = event.target.files?.[0];
+    event.target.value = '';
+    if (!file) return;
+    if (!file.type.startsWith('image/')) {
+      setPhotoError('Pilih berkas foto JPG, PNG, atau WebP.');
+      return;
+    }
+    try {
+      const dataUrl = await compressAvatar(file);
+      if (!student) return;
+      localStorage.setItem(avatarStorageKey(student.id), dataUrl);
+      setAvatar(dataUrl);
+      setPhotoError('');
+    } catch {
+      setPhotoError('Foto gagal disimpan. Coba gunakan foto lain.');
+    }
+  };
 
   if (checking) return <div className="center"><LoaderCircle className="spin" /> Memulihkan sesi siswa…</div>;
   if (!student) return <Login onLogin={s => { setStudent(s); setView('home'); }} />;
@@ -56,11 +115,21 @@ export default function App() {
 
   return (
     <div className="shell">
-      <header className="topwrap"><div className="topcard">
-        {view !== 'home' && <button className="round-btn soft" onClick={() => go('home')} aria-label="Kembali"><ArrowLeft size={22} /></button>}
-        <div className="titles"><h1>{titles[view]}</h1><span>SIMPATIK FOR STUDENTS</span></div>
-        <button className="round-btn bell" aria-label="Notifikasi"><Bell size={22} /></button>
-      </div></header>
+      <header className="topwrap student-topbar">
+        <div className="topcard">
+          {view !== 'home' && <button className="round-btn soft" onClick={() => go('home')} aria-label="Kembali ke Home"><ArrowLeft size={21} /></button>}
+          <button className="student-avatar" type="button" onClick={() => avatarInput.current?.click()} aria-label={`Ganti foto profil ${student.name}`}>
+            {avatar ? <img src={avatar} alt="" /> : <UserRound size={25} />}
+            <span className="student-avatar-camera"><Camera size={12} /></span>
+          </button>
+          <input ref={avatarInput} className="student-avatar-input" type="file" accept="image/jpeg,image/png,image/webp" onChange={event => void handleAvatarChange(event)} aria-label="Pilih foto profil" />
+          <div className="topbar-identity">
+            <h1 title={student.name}>{student.name}</h1>
+            <span>{photoError || `${titles[view]} · Kelas ${student.className}`}</span>
+          </div>
+          <button className="round-btn bell" aria-label="Notifikasi"><Bell size={20} /></button>
+        </div>
+      </header>
       <main className="page">{body}</main>
       <nav className="bottomnav" aria-label="Menu utama siswa">
         {nav.map(({ id, label, icon: Icon }) => (
