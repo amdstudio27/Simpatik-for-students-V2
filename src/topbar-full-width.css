@@ -1,4 +1,4 @@
-/* Top bar siswa membentang penuh dari sisi kiri ke kanan layar. */
+/* Top bar siswa membentang penuh dari sisi kiri ke sisi kanan layar. */
 .student-topbar {
   padding-left: 0;
   padding-right: 0;
@@ -13,19 +13,10 @@
   border-radius: 0;
 }
 
-.shell:has(.home-page) .student-topbar {
-  padding-left: 0;
-  padding-right: 0;
-}
-
-.shell:has(.home-page) .student-topbar .topcard {
-  max-width: none;
-}
-
-/* Satukan warna area status Android dengan latar top bar. */
+/* Pertahankan status bar Android, tetapi jangan buat bidang/banner tambahan di atas top bar. */
 .student-topbar {
   padding-top: 0;
-  background: #19499f;
+  background: transparent;
 }
 
 .student-topbar .topcard {
@@ -34,10 +25,16 @@
 
 .shell:has(.home-page) .student-topbar {
   padding-top: 0;
-  background: #19499f;
+  padding-left: 0;
+  padding-right: 0;
+  background: transparent;
 }
 
-/* Logo diperbesar agar terlihat jelas pada layar ponsel. */
+.shell:has(.home-page) .student-topbar .topcard {
+  max-width: none;
+}
+
+/* Logo sekolah tetap proporsional dan mudah terlihat. */
 .home-school-logo {
   width: 96px;
   height: 108px;
