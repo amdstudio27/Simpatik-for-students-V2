@@ -583,3 +583,82 @@ button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible
   background: transparent;
   color: #fff;
 }
+
+
+/* Navigasi siswa biru penuh sampai area sistem Android; top bar Home tetap tampil. */
+.shell:has(.home-page) .topwrap { display:block; }
+.shell:has(.home-page) .bottomnav {
+  left:0;
+  right:0;
+  bottom:0;
+  width:100%;
+  max-width:none;
+  margin:0;
+  padding:7px 8px max(8px,env(safe-area-inset-bottom));
+  border:0;
+  border-radius:0;
+  background:#2458C6;
+  box-shadow:0 -4px 18px rgba(23,35,59,.10);
+}
+.shell:has(.home-page) .bottomnav button {
+  min-height:46px;
+  border-radius:12px;
+  color:#DCE8FF;
+}
+.shell:has(.home-page) .bottomnav button.on {
+  background:rgba(255,255,255,.18);
+  color:#fff;
+}
+.shell:has(.home-page)::after { background:#2458C6; }
+
+/* Kartu Pengumuman berada di antara tombol akses cepat dan Informasi Akademik. */
+.home-announcement {
+  width:100%;
+  min-width:0;
+  padding:14px 13px;
+  border:1px solid #E1E9FA;
+  border-radius:18px;
+  background:#fff;
+  box-shadow:0 3px 12px rgba(23,35,59,.035);
+}
+.home-announcement-heading {
+  display:flex;
+  align-items:center;
+  gap:9px;
+}
+.home-announcement-heading h3 {
+  margin:0;
+  color:#17233B;
+  font-size:16px;
+  line-height:1.3;
+  font-weight:850;
+}
+.home-announcement-icon {
+  display:grid;
+  place-items:center;
+  width:32px;
+  height:32px;
+  flex:none;
+  border-radius:10px;
+  background:#E8EFFF;
+  color:#2458C6;
+}
+.home-announcement p {
+  margin:10px 0 0;
+  color:#71809A;
+  font-size:13px;
+  line-height:1.45;
+}
+.home-info-panel { width:100%; }
+.schedule-page-list { gap:16px; }
+.schedule-day { display:grid; gap:8px; }
+.schedule-day h3 { margin:0; color:#2458C6; font-size:14px; font-weight:800; }
+.schedule-row { display:flex; align-items:center; gap:12px; padding:10px 0; border-top:1px solid #E7EBF3; }
+.schedule-time { display:flex; align-items:center; gap:5px; min-width:112px; color:#2458C6; font-size:12px; font-weight:750; }
+.schedule-row>div { display:grid; gap:3px; min-width:0; }
+.schedule-row b { color:#17233B; font-size:13px; }
+.schedule-row small { color:#71809A; font-size:11px; }
+.schedule-empty { justify-items:center; text-align:center; padding:28px 20px; color:#71809A; }
+.schedule-empty>svg { color:#2458C6; }
+.schedule-empty b { color:#17233B; font-size:15px; }
+.schedule-empty p { margin:0; max-width:280px; font-size:13px; line-height:1.5; }
