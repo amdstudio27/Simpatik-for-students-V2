@@ -25,6 +25,7 @@ export default function Pengaduan() {
   const [description, setDescription] = useState('');
   const [eventDate, setEventDate] = useState('');
   const [location, setLocation] = useState('');
+  const [rahasia, setRahasia] = useState(false);
   const [sending, setSending] = useState(false);
   const [error, setError] = useState('');
   const [success, setSuccess] = useState('');
@@ -37,7 +38,7 @@ export default function Pengaduan() {
     try {
       const result = await callFn<{ success: boolean; complaintId: number; message: string }>(
         'student-complaint',
-        { action: 'submit', category, title, description, eventDate: eventDate || null, location },
+        { action: 'submit', category, title, description, eventDate: eventDate || null, location, rahasia },
       );
       setSuccess(`Pengaduan berhasil dikirim. Nomor laporan: #${result.complaintId}.`);
       setCategory('');
@@ -45,6 +46,7 @@ export default function Pengaduan() {
       setDescription('');
       setEventDate('');
       setLocation('');
+      setRahasia(false);
     } catch (err) {
       setError(errMessage(err, 'Pengaduan belum berhasil dikirim. Silakan coba kembali.'));
     } finally {
@@ -77,6 +79,7 @@ export default function Pengaduan() {
               {categories.map(item => <option key={item.value} value={item.value}>{item.label}</option>)}
             </select>
           </label>
+          <fieldset className="complaint-privacy"><legend>Sifat laporan</legend><label><input type="radio" name="sifat-pengaduan" checked={!rahasia} onChange={() => setRahasia(false)} /> Biasa</label><label><input type="radio" name="sifat-pengaduan" checked={rahasia} onChange={() => setRahasia(true)} /> Rahasia <small>Nama pelapor tidak dicantumkan pada daftar laporan admin.</small></label></fieldset>
           <label className="profile-field">
             <span>Judul laporan</span>
             <input value={title} onChange={e => setTitle(e.target.value)} minLength={4} maxLength={120} required placeholder="Ringkas pokok pengaduan" />
@@ -96,7 +99,7 @@ export default function Pengaduan() {
               <input value={location} onChange={e => setLocation(e.target.value)} maxLength={200} placeholder="Contoh: ruang kelas" />
             </label>
           </div>
-          <div className="complaint-note">Laporan dikirim menggunakan sesi akun siswa dan akan ditangani oleh petugas sekolah yang berwenang.</div>
+          <div className="complaint-note">Laporan dikirim kepada petugas sekolah yang berwenang. {rahasia ? 'Identitas Anda disembunyikan pada tampilan daftar laporan.' : 'Identitas Anda dapat dilihat petugas yang berwenang.'}</div>
           <button className="btn-primary block" type="submit" disabled={sending || !category || title.trim().length < 4 || description.trim().length < 10}>
             {sending ? <LoaderCircle className="spin" size={20} /> : <Send size={20} />}
             {sending ? 'Mengirim laporan…' : 'Kirim pengaduan'}
