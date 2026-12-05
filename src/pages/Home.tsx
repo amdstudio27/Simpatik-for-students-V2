@@ -1,5 +1,9 @@
-import { useState } from 'react';
-import { BookOpen, CalendarDays, ChartNoAxesCombined, ChevronLeft, ChevronRight, ClipboardCheck, GraduationCap, MessageSquareText, Minus } from 'lucide-react';
+import { useRef, useState } from 'react';
+import {
+  Bell, BookOpen, CalendarDays, ChartNoAxesCombined, ChevronLeft, ChevronRight,
+  ClipboardCheck, GraduationCap, MessageSquareText, Minus
+} from 'lucide-react';
+import type { TouchEvent } from 'react';
 import type { Student } from '../lib/supabase';
 import type { View } from '../App';
 
@@ -9,6 +13,7 @@ const info = [
   { label: 'Jurnal', detail: 'Data belum tersedia', icon: BookOpen },
   { label: 'Pembayaran', detail: 'Data belum tersedia', icon: CalendarDays },
 ];
+
 const days = ['Senin', 'Selasa', 'Rabu', 'Kamis', 'Jumat'];
 const sampleSchedule = [
   { subject: 'Matematika', time: '07.30–08.50' },
@@ -19,16 +24,30 @@ const sampleSchedule = [
 export default function Home({ student, go }: { student: Student; go: (v: View) => void }) {
   const [infoIndex, setInfoIndex] = useState(0);
   const [selectedDay, setSelectedDay] = useState('Senin');
+  const touchStart = useRef<number | null>(null);
   const currentInfo = info[infoIndex];
   const InfoIcon = currentInfo.icon;
+
+  const changeInfo = (direction: number) => {
+    setInfoIndex(index => (index + direction + info.length) % info.length);
+  };
+  const handleTouchStart = (event: TouchEvent<HTMLElement>) => {
+    touchStart.current = event.touches[0]?.clientX ?? null;
+  };
+  const handleTouchEnd = (event: TouchEvent<HTMLElement>) => {
+    if (touchStart.current === null) return;
+    const distance = event.changedTouches[0].clientX - touchStart.current;
+    if (Math.abs(distance) > 35) changeInfo(distance < 0 ? 1 : -1);
+    touchStart.current = null;
+  };
 
   return (
     <div className="home-page">
       <header className="home-brand">
-        <div className="home-brand-mark"><GraduationCap size={21} /></div>
+        <div className="home-brand-mark"><GraduationCap size={21} strokeWidth={2.1} /></div>
         <div className="home-brand-copy"><b>SIMPATIK</b><span>SMP Islam Al-Wasi’</span></div>
         <span className="home-brand-spacer" />
-        <div className="home-brand-bell" aria-label="Notifikasi"><span /></div>
+        <div className="home-brand-bell" aria-label="Notifikasi"><Bell size={18} /></div>
       </header>
 
       <section className="home-welcome">
@@ -36,26 +55,40 @@ export default function Home({ student, go }: { student: Student; go: (v: View) 
           <p>Assalamu’alaikum, {student.name}</p>
           <h2>Selamat datang di <strong>SIMPATIK for Students</strong></h2>
           <span>Portal siswa SMP Islam Al-Wasi’</span>
-          <small>Kelas {student.className}</small>
         </div>
-        <img className="home-school-logo" src="https://raw.githubusercontent.com/amdstudio27/Simpatik-SMP-Islam-Al-Wasi-/main/public/logo-alwasi.png" alt="Logo SMP Islam Al-Wasi’" />
+        <img
+          className="home-school-logo"
+          src="https://raw.githubusercontent.com/amdstudio27/Simpatik-SMP-Islam-Al-Wasi-/main/public/logo-alwasi.png"
+          alt="Logo SMP Islam Al-Wasi’"
+        />
       </section>
 
       <section className="home-quick-section" aria-label="Akses cepat">
         <h3 className="home-section-heading">Akses cepat</h3>
         <div className="home-quick-grid">
-          <button className="home-quick-card" onClick={() => go('ujian')}><span><ClipboardCheck size={20} /></span><b>Ujian</b></button>
-          <button className="home-quick-card" onClick={() => go('akademik')}><span><BookOpen size={20} /></span><b>Ruang Belajar</b></button>
-          <button className="home-quick-card" onClick={() => go('pengaduan')}><span><MessageSquareText size={20} /></span><b>Pengaduan</b></button>
+          <button className="home-quick-card" onClick={() => go('ujian')}>
+            <span><ClipboardCheck size={20} /></span><b>Ujian</b>
+          </button>
+          <button className="home-quick-card" onClick={() => go('akademik')}>
+            <span><BookOpen size={20} /></span><b>Ruang Belajar</b>
+          </button>
+          <button className="home-quick-card" onClick={() => go('pengaduan')}>
+            <span><MessageSquareText size={20} /></span><b>Pengaduan</b>
+          </button>
         </div>
       </section>
 
-      <section className="home-info-panel" aria-label="Informasiku">
+      <section
+        className="home-info-panel"
+        aria-label="Informasiku"
+        onTouchStart={handleTouchStart}
+        onTouchEnd={handleTouchEnd}
+      >
         <div className="home-info-heading">
           <h3>Informasiku</h3>
           <div className="home-info-controls">
-            <button onClick={() => setInfoIndex((infoIndex + info.length - 1) % info.length)} aria-label="Informasi sebelumnya"><ChevronLeft size={17} /></button>
-            <button onClick={() => setInfoIndex((infoIndex + 1) % info.length)} aria-label="Informasi berikutnya"><ChevronRight size={17} /></button>
+            <button onClick={() => changeInfo(-1)} aria-label="Informasi sebelumnya"><ChevronLeft size={17} /></button>
+            <button onClick={() => changeInfo(1)} aria-label="Informasi berikutnya"><ChevronRight size={17} /></button>
           </div>
         </div>
         <article className="home-info-card">
@@ -63,17 +96,24 @@ export default function Home({ student, go }: { student: Student; go: (v: View) 
           <div><b>{currentInfo.label}</b><small>{currentInfo.detail}</small></div>
           <strong><Minus size={19} /></strong>
         </article>
-        <p className="home-info-pagination">{infoIndex + 1} / {info.length} · Pilih panah untuk melihat lainnya</p>
-        <div className="home-info-dots" aria-hidden="true">{info.map((item, index) => <span key={item.label} className={index === infoIndex ? 'active' : ''} />)}</div>
+        <p className="home-info-pagination">{infoIndex + 1} / {info.length} · Geser untuk melihat lainnya</p>
       </section>
 
       <section className="home-schedule card">
-        <div className="home-schedule-heading"><h3>Jadwal pelajaran</h3><p>Contoh jadwal Senin–Jumat</p></div>
-        <div className="home-day-tabs" role="group" aria-label="Pilih hari">
-          {days.map(day => <button key={day} className={selectedDay === day ? 'active' : ''} onClick={() => setSelectedDay(day)}>{day}</button>)}
+        <div className="home-schedule-heading">
+          <h3>Jadwal pelajaran</h3>
+          <p>Contoh jadwal Senin–Jumat</p>
         </div>
-        <div className="home-schedule-list">{sampleSchedule.map(item => <div key={item.subject}><b>{item.subject}</b><span>{item.time}</span></div>)}</div>
-        <p className="home-schedule-note">Contoh tampilan untuk {selectedDay}; jadwal aktual belum tersedia.</p>
+        <div className="home-day-tabs" role="group" aria-label="Pilih hari">
+          {days.map(day => (
+            <button key={day} className={selectedDay === day ? 'active' : ''} onClick={() => setSelectedDay(day)}>{day}</button>
+          ))}
+        </div>
+        <div className="home-schedule-list">
+          {sampleSchedule.map(item => (
+            <div key={item.subject}><b>{item.subject}</b><span>{item.time}</span></div>
+          ))}
+        </div>
       </section>
     </div>
   );
