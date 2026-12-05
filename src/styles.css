@@ -707,17 +707,18 @@ button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible
   border: 0 !important;
   border-radius: 0 !important;
   padding: 7px 8px max(8px, env(safe-area-inset-bottom)) !important;
-  background: #2458C6 !important;
-  box-shadow: 0 -4px 18px rgba(23,35,59,.10);
+  background: #fff !important;
+  border-top: 1px solid #E5EAF2 !important;
+  box-shadow: 0 -4px 18px rgba(23,35,59,.08);
 }
 .shell > .bottomnav button {
   min-width: 0;
   width: 100%;
   min-height: 46px;
-  color: #DCE8FF;
+  color: #2458C6;
 }
 .shell > .bottomnav button.on {
-  background: rgba(255,255,255,.18);
-  color: #fff;
+  background: #E8EFFF;
+  color: #1746A2;
 }
 .shell::after { background: #fff; }
