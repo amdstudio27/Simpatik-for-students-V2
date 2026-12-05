@@ -48,3 +48,18 @@
     height: 96px;
   }
 }
+
+
+/* Cegah judul hero melewati lebar layar pada perangkat kecil.
+   Judul tetap satu baris; ilustrasi menyesuaikan ruang yang tersedia. */
+@media (max-width: 480px) {
+  .shell:has(.home-page) .home-welcome-copy h2 strong {
+    font-size: clamp(14px, 4.5vw, 21px);
+  }
+}
+
+@media (max-width: 360px) {
+  .shell:has(.home-page) .home-school-logo {
+    width: clamp(112px, 39vw, 142px);
+  }
+}
