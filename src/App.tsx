@@ -6,10 +6,14 @@ import type { Student } from './lib/supabase';
 import Login from './pages/Login';
 import Home from './pages/Home';
 import Ujian from './pages/Ujian';
+import Profil from './pages/Profil';
+import Pengaduan from './pages/Pengaduan';
 import Akun from './pages/Akun';
+import Presensi from './pages/Presensi';
+import Akademik from './pages/Akademik';
 
-export type View = 'home' | 'ujian' | 'profil' | 'akun' | 'pengaduan';
-const titles: Record<View, string> = { home: 'Home', ujian: 'Ujian', profil: 'Profil', akun: 'Akun', pengaduan: 'Pengaduan' };
+export type View = 'home' | 'ujian' | 'profil' | 'akun' | 'pengaduan' | 'presensi' | 'akademik';
+const titles: Record<View, string> = { home: 'Home', ujian: 'Ujian', profil: 'Profil', akun: 'Akun', pengaduan: 'Pengaduan', presensi: 'Presensi', akademik: 'Informasi Akademik' };
 const nav: { id: View; label: string; icon: LucideIcon }[] = [
   { id: 'home', label: 'Home', icon: GraduationCap },
   { id: 'ujian', label: 'Ujian', icon: ClipboardCheck },
@@ -36,7 +40,11 @@ export default function App() {
 
   let body;
   if (view === 'home') body = <Home student={student} go={go} />;
-  else if (view === 'ujian') body = <Ujian />;
+  else if (view === 'ujian') body = <Ujian student={student} />;
+  else if (view === 'profil') body = <Profil />;
+  else if (view === 'pengaduan') body = <Pengaduan />;
+  else if (view === 'presensi') body = <Presensi />;
+  else if (view === 'akademik') body = <Akademik student={student} />;
   else if (view === 'akun') body = <Akun student={student} onLogout={() => void exit()} />;
   else body = (
     <section className="card center-card">
