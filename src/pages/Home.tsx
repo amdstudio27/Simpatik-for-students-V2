@@ -40,11 +40,13 @@ export default function Home({ student, go }: { student: Student; go: (v: View) 
           <h2><span className="hero-greeting">Selamat datang ✨</span><strong>Simpatik for Students</strong></h2>
           <span>Sistem Informasi Akademik dan Asesmen SMP Islam Al-Wasi’</span>
         </div>
-        <img
-          className="home-school-logo"
-          src={`${import.meta.env.BASE_URL}Desain%20tanpa%20judul_20261205_144752_0000.png`}
-          alt="Ilustrasi siswa SIMPATIK for Students"
-        />
+        <div className="home-school-logo-clip">
+          <img
+            className="home-school-logo"
+            src={`${import.meta.env.BASE_URL}Desain%20tanpa%20judul_20261205_144752_0000.png`}
+            alt="Ilustrasi siswa SIMPATIK for Students"
+          />
+        </div>
       </section>
 
       <section className="home-learning-section" aria-label="Akses cepat">
