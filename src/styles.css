@@ -445,3 +445,19 @@ button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible
   background: #fff;
   pointer-events: none;
 }
+
+
+/* Penyempurnaan navigasi dan halaman siswa */
+.student-topbar .topbar-identity h1 { color:#fff; }
+.student-topbar:not(:has(.student-avatar)) .topcard { justify-content:flex-start; }
+.student-topbar:not(:has(.student-avatar)) .topbar-identity { flex:1; }
+.home-welcome-copy h2 .hero-greeting { display:block; color:#17233B; font-weight:850; }
+.home-learning-section { margin-top:26px; margin-bottom:24px; }
+.home-info-panel { margin-top:0; }
+.complaint-privacy { display:grid; gap:12px; margin:0; padding:13px; border:1px solid #E4EAF5; border-radius:14px; }
+.complaint-privacy legend { padding:0 5px; color:#17233B; font-size:13px; font-weight:800; }
+.complaint-privacy label { display:flex; align-items:center; gap:9px; color:#25324A; font-size:13px; font-weight:700; }
+.complaint-privacy label small { display:block; margin-left:auto; max-width:58%; color:#71809A; font-size:10px; font-weight:500; }
+.exam-status-tabs { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:6px; padding:5px; border-radius:14px; background:#EEF3FF; }
+.exam-status-tabs button { min-height:38px; border:0; border-radius:10px; background:transparent; color:#63718B; font:inherit; font-size:12px; font-weight:750; }
+.exam-status-tabs button.active { background:#fff; color:#2458C6; box-shadow:0 2px 8px rgba(23,35,59,.08); }

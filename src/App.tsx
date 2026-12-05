@@ -56,6 +56,7 @@ export default function App() {
   const [student, setStudent] = useState<Student | null>(null);
   const [checking, setChecking] = useState(true);
   const [view, setView] = useState<View>('home');
+  const [subTitle, setSubTitle] = useState('');
   const [avatar, setAvatar] = useState('');
   const [photoError, setPhotoError] = useState('');
   const avatarInput = useRef<HTMLInputElement>(null);
@@ -73,7 +74,7 @@ export default function App() {
     setPhotoError('');
   }, [student?.id]);
 
-  const go = (v: View) => { setView(v); window.scrollTo({ top: 0 }); };
+  const go = (v: View) => { setView(v); setSubTitle(''); window.scrollTo({ top: 0 }); };
   const exit = async () => { await logout(); setStudent(null); setAvatar(''); setView('home'); };
 
   const handleAvatarChange = async (event: ChangeEvent<HTMLInputElement>) => {
@@ -100,7 +101,7 @@ export default function App() {
 
   let body;
   if (view === 'home') body = <Home student={student} go={go} />;
-  else if (view === 'ujian') body = <Ujian student={student} />;
+  else if (view === 'ujian') body = <Ujian student={student} onTitleChange={setSubTitle} />;
   else if (view === 'profil') body = <Profil />;
   else if (view === 'pengaduan') body = <Pengaduan />;
   else if (view === 'presensi') body = <Presensi />;
@@ -118,17 +119,16 @@ export default function App() {
     <div className="shell">
       <header className="topwrap student-topbar">
         <div className="topcard">
-          {view !== 'home' && <button className="round-btn soft" onClick={() => go('home')} aria-label="Kembali ke Home"><ArrowLeft size={21} /></button>}
-          <button className="student-avatar" type="button" onClick={() => avatarInput.current?.click()} aria-label={`Ganti foto profil ${student.name}`}>
+          {view !== 'home' && <button className="round-btn soft" onClick={() => go('home')} aria-label="Kembali"><ArrowLeft size={21} /></button>}
+          {view === 'home' && <button className="student-avatar" type="button" onClick={() => avatarInput.current?.click()} aria-label={`Ganti foto profil ${student.name}`}>
             {avatar ? <img src={avatar} alt="" /> : <UserRound size={25} />}
             <span className="student-avatar-camera"><Camera size={12} /></span>
-          </button>
+          </button>}
           <input ref={avatarInput} className="student-avatar-input" type="file" accept="image/jpeg,image/png,image/webp" onChange={event => void handleAvatarChange(event)} aria-label="Pilih foto profil" />
           <div className="topbar-identity">
-            <h1 title={student.name}>{student.name}</h1>
-            <span>{photoError || `${titles[view]} · Kelas ${student.className}`}</span>
+            {view === 'home' ? <><h1 title={student.name}>{student.name}</h1>{photoError && <span>{photoError}</span>}</> : <h1>{subTitle || titles[view]}</h1>}
           </div>
-          <button className="round-btn bell" aria-label="Notifikasi"><Bell size={20} /></button>
+          {view === 'home' && <button className="round-btn bell" aria-label="Notifikasi"><Bell size={20} /></button>}
         </div>
       </header>
       <main className="page">{body}</main>
