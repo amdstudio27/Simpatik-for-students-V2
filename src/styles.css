@@ -527,7 +527,7 @@ button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible
 
 
 /* Home dashboard: compact spacing and honest empty states */
-.shell:has(.home-page) .home-learning-section { margin:4px 0 8px; }
+.shell:has(.home-page) .home-learning-section { margin:0 0 8px; }
 .shell:has(.home-page) .home-info-status {
   flex:none;
   color:#2458C6;
