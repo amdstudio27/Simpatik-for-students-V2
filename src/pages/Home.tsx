@@ -45,7 +45,6 @@ export default function Home({ student, go }: { student: Student; go: (v: View) 
     <div className="home-page">
       <section className="home-welcome">
         <div className="home-welcome-copy">
-          <p>Assalamu’alaikum, {student.name}</p>
           <h2>Selamat datang di <strong>SIMPATIK for Students</strong></h2>
           <span>Portal siswa SMP Islam Al-Wasi’</span>
         </div>
