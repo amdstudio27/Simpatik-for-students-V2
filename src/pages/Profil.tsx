@@ -158,11 +158,11 @@ export default function Profil() {
 
       <section className="profile-group">
         <div className="profile-section-title"><b>Identitas siswa</b><span>Data resmi dari sekolah</span></div>
-        <div className="profile-detail-grid">
-          <article className="profile-detail-card"><span>NIS</span><b>{student.nis || '—'}</b></article>
-          <article className="profile-detail-card"><span>NISN</span><b>{student.nisn || '—'}</b></article>
-          <article className="profile-detail-card"><span>Kelas</span><b>{classInfo?.nama || '—'}</b></article>
-        </div>
+        <article className="profile-identity-card">
+          <div className="profile-identity-row"><span>NISN</span><b>{student.nisn || '—'}</b></div>
+          <div className="profile-identity-row"><span>NIS</span><b>{student.nis || '—'}</b></div>
+          <div className="profile-identity-row"><span>Kelas</span><b>{classInfo?.nama || '—'}</b></div>
+        </article>
       </section>
 
       <section className="profile-group">
