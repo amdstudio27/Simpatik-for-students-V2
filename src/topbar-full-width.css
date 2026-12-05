@@ -185,3 +185,31 @@
   border-bottom-left-radius: 18px;
   border-bottom-right-radius: 18px;
 }
+
+
+/* Ikon notifikasi dan lainnya pada Top Bar Home: tanpa kotak maupun latar. */
+.shell:has(.home-page) .home-topbar-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex: none;
+  margin-left: auto;
+}
+.shell:has(.home-page) .home-topbar-icon-button {
+  display: grid;
+  place-items: center;
+  width: 30px;
+  height: 38px;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+  color: #fff;
+}
+.shell:has(.home-page) .home-topbar-icon-button:hover,
+.shell:has(.home-page) .home-topbar-icon-button:focus-visible {
+  background: transparent;
+  box-shadow: none;
+  color: #fff;
+}
