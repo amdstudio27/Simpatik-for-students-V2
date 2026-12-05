@@ -126,7 +126,7 @@ export default function App() {
           </button>}
           <input ref={avatarInput} className="student-avatar-input" type="file" accept="image/jpeg,image/png,image/webp" onChange={event => void handleAvatarChange(event)} aria-label="Pilih foto profil" />
           <div className="topbar-identity">
-            {view === 'home' ? <><h1 title={student.name}>{student.name}</h1>{photoError && <span>{photoError}</span>}</> : <h1>{subTitle || titles[view]}</h1>}
+            {view === 'home' ? <><h1 title={student.name}>{student.name}</h1><span>{student.className}</span>{photoError && <small className="topbar-photo-error">{photoError}</small>}</> : <h1>{subTitle || titles[view]}</h1>}
           </div>
           {view === 'home' && <button className="round-btn bell" aria-label="Notifikasi"><Bell size={20} /></button>}
         </div>
