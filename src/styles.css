@@ -720,4 +720,4 @@ button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible
   background: rgba(255,255,255,.18);
   color: #fff;
 }
-.shell::after { background: #2458C6; }
+.shell::after { background: #fff; }
