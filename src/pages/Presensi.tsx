@@ -27,7 +27,7 @@ export default function Presensi() {
       const data = await getStudentAcademic();
       setRows(data.attendance || []);
     } catch (e) {
-      setError(errMessage(e, 'Riwayat presensi belum dapat dimuat. Silakan coba kembali.'));
+      setError(errMessage(e, 'Riwayat Presensi Belum Dapat Dimuat. Silakan Coba Kembali.'));
     } finally { setLoading(false); }
   }, []);
 
@@ -40,20 +40,20 @@ export default function Presensi() {
   }, {}), [rows]);
   const presentPercent = rows.length ? Math.round(((counts.hadir || 0) / rows.length) * 100) : 0;
 
-  if (loading) return <section className="card academic-loading"><LoaderCircle className="spin" size={24} /> Menyiapkan riwayat presensi…</section>;
+  if (loading) return <section className="card academic-loading"><LoaderCircle className="spin" size={24} /> Menyiapkan Riwayat Presensi…</section>;
 
   return (
     <div className="stack">
       <section className="academic-banner">
         <span className="academic-icon"><CalendarCheck2 size={28} /></span>
-        <div><h2>Riwayat Presensi</h2><p>Catatan kehadiran yang tercatat oleh sekolah</p></div>
+        <div><h2>Riwayat Presensi</h2><p>Catatan Kehadiran Yang Tercatat Oleh Sekolah</p></div>
       </section>
-      {error && <section className="card"><p className="msg err"><AlertCircle size={18} />{error}</p><button className="btn-outline block" onClick={() => void load()}><RefreshCw size={18} /> Coba lagi</button></section>}
+      {error && <section className="card"><p className="msg err"><AlertCircle size={18} />{error}</p><button className="btn-outline block" onClick={() => void load()}><RefreshCw size={18} /> Coba Lagi</button></section>}
       {!error && rows.length > 0 && <>
         <section className="attendance-summary">
-          <article><span>Total catatan</span><b>{rows.length}</b></article>
+          <article><span>Total Catatan</span><b>{rows.length}</b></article>
           <article><span>Hadir</span><b>{counts.hadir || 0}</b></article>
-          <article><span>Persentase hadir</span><b>{presentPercent}%</b></article>
+          <article><span>Persentase Hadir</span><b>{presentPercent}%</b></article>
         </section>
         <section className="card attendance-counts">
           {Object.entries(statusLabels).filter(([key]) => counts[key]).map(([key, label]) => (
@@ -61,7 +61,7 @@ export default function Presensi() {
           ))}
         </section>
         <section className="card">
-          <div className="academic-section-head"><b>Catatan kehadiran</b><span>{rows.length} data terbaru</span></div>
+          <div className="academic-section-head"><b>Catatan Kehadiran</b><span>{rows.length} Data Terbaru</span></div>
           <div className="attendance-list">
             {rows.map(row => (
               <article className="attendance-row" key={row.id}>
@@ -73,7 +73,7 @@ export default function Presensi() {
           </div>
         </section>
       </>}
-      {!error && rows.length === 0 && <section className="card empty-state"><span className="empty-icon"><Clock3 size={28} /></span><h3>Belum ada catatan presensi</h3><p>Riwayat kehadiran akan tampil di sini setelah guru mencatat presensimu di SIMPATIK.</p><small><CheckCircle2 size={14} /> Akunmu terhubung ke layanan presensi siswa</small></section>}
+      {!error && rows.length === 0 && <section className="card empty-state"><span className="empty-icon"><Clock3 size={28} /></span><h3>Belum Ada Catatan Presensi</h3><p>Riwayat Kehadiran Akan Tampil Di Sini Setelah Guru Mencatat Presensimu Di SIMPATIK.</p><small><CheckCircle2 size={14} /> Akunmu Terhubung Ke Layanan Presensi Siswa</small></section>}
     </div>
   );
 }
