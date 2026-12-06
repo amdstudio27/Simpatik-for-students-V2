@@ -37,14 +37,14 @@ export default function Home({ student, go }: { student: Student; go: (v: View) 
     <div className="home-page">
       <section className="home-welcome">
         <div className="home-welcome-copy">
-          <h2><span className="hero-greeting">Selamat Datang ✨</span><strong>SIMPATIK For Students</strong></h2>
+          <h2><span className="hero-greeting">Selamat Datang ✨</span><strong>Simpatik for Students</strong></h2>
           <span>Sistem Informasi Akademik Dan Asesmen <span style={{ display: 'block' }}>SMP ISLAM AL-WASI’</span></span>
         </div>
         <div className="home-school-logo-clip">
           <img
             className="home-school-logo"
             src={`${import.meta.env.BASE_URL}Desain%20tanpa%20judul_20261205_144752_0000.png`}
-            alt="Ilustrasi siswa SIMPATIK for Students"
+            alt="Ilustrasi siswa Simpatik for Students"
           />
         </div>
       </section>
