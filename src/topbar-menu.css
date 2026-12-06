@@ -1,0 +1,49 @@
+/* Dropdown menu titik tiga pada Top Bar. */
+.topbar-menu-wrap {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+.topbar-dropdown {
+  position: absolute;
+  top: calc(100% + 8px);
+  right: 0;
+  z-index: 100;
+  display: grid;
+  min-width: 168px;
+  padding: 6px;
+  border: 1px solid #dce5f4;
+  border-radius: 14px;
+  background: #fff;
+  box-shadow: 0 10px 28px rgba(20, 40, 90, .22);
+}
+.topbar-dropdown button {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  padding: 11px 12px;
+  border: 0;
+  border-radius: 10px;
+  background: transparent;
+  color: #233b68;
+  font: inherit;
+  font-size: 14px;
+  font-weight: 650;
+  text-align: left;
+}
+.topbar-dropdown button:hover,
+.topbar-dropdown button:focus-visible {
+  background: #e8efff;
+  color: #233b68;
+}
+.topbar-dropdown button.danger,
+.topbar-dropdown button.danger:hover,
+.topbar-dropdown button.danger:focus-visible {
+  color: #c0392b;
+}
+.topbar-dropdown button.danger:hover,
+.topbar-dropdown button.danger:focus-visible {
+  background: #fdecea;
+}
