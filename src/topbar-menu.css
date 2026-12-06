@@ -64,3 +64,8 @@
 .home-page .home-welcome-copy h2 strong {
   text-transform: none;
 }
+
+/* Ilustrasi hero digeser sedikit ke kanan (boleh terpotong di tepi). */
+.home-page .home-school-logo-clip .home-school-logo {
+  transform: translateX(18px);
+}
