@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
-import { ArrowLeft, Bell, CalendarDays, Camera, House, LoaderCircle, MessageSquareText, MoreVertical, UserRound } from 'lucide-react';
+import { ArrowLeft, Bell, CalendarDays, Camera, House, LoaderCircle, LogOut, MessageSquareText, MoreVertical, UserRound } from 'lucide-react';
 import type { ChangeEvent } from 'react';
 import type { LucideIcon } from 'lucide-react';
 import { logout, restoreSession } from './lib/supabase';
@@ -13,6 +13,7 @@ import Akun from './pages/Akun';
 import Presensi from './pages/Presensi';
 import Akademik from './pages/Akademik';
 import Jadwal from './pages/Jadwal';
+import './topbar-menu.css';
 
 export type View = 'home' | 'ujian' | 'jadwal' | 'profil' | 'akun' | 'pengaduan' | 'presensi' | 'akademik';
 const titles: Record<View, string> = { home: 'Home', ujian: 'Ujian', jadwal: 'Jadwal', profil: 'Profil', akun: 'Akun', pengaduan: 'Pengaduan', presensi: 'Presensi', akademik: 'Informasi Akademik' };
@@ -75,7 +76,9 @@ export default function App() {
   });
   const [avatar, setAvatar] = useState('');
   const [photoError, setPhotoError] = useState('');
+  const [menuOpen, setMenuOpen] = useState(false);
   const avatarInput = useRef<HTMLInputElement>(null);
+  const menuRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     let alive = true;
@@ -99,8 +102,24 @@ export default function App() {
     setPhotoError('');
   }, [student?.id]);
 
-  const go = (v: View) => { setView(v); setSubTitle(''); window.scrollTo({ top: 0 }); };
+  // Tutup menu titik tiga saat menyentuh area di luar menu atau menekan Escape.
+  useEffect(() => {
+    if (!menuOpen) return;
+    const onPointerDown = (event: PointerEvent) => {
+      if (menuRef.current && !menuRef.current.contains(event.target as Node)) setMenuOpen(false);
+    };
+    const onKeyDown = (event: KeyboardEvent) => { if (event.key === 'Escape') setMenuOpen(false); };
+    document.addEventListener('pointerdown', onPointerDown);
+    document.addEventListener('keydown', onKeyDown);
+    return () => {
+      document.removeEventListener('pointerdown', onPointerDown);
+      document.removeEventListener('keydown', onKeyDown);
+    };
+  }, [menuOpen]);
+
+  const go = (v: View) => { setMenuOpen(false); setView(v); setSubTitle(''); window.scrollTo({ top: 0 }); };
   const exit = async () => {
+    setMenuOpen(false);
     await logout();
     setStudent(null);
     setAvatar('');
@@ -153,6 +172,27 @@ export default function App() {
     </section>
   );
 
+  const renderMenu = (buttonClassName: string, iconSize: number) => (
+    <div className="topbar-menu-wrap" ref={menuRef}>
+      <button
+        className={buttonClassName}
+        type="button"
+        aria-label="Menu"
+        aria-haspopup="menu"
+        aria-expanded={menuOpen}
+        onClick={() => setMenuOpen(open => !open)}
+      >
+        <MoreVertical size={iconSize} />
+      </button>
+      {menuOpen && (
+        <div className="topbar-dropdown" role="menu">
+          <button type="button" role="menuitem" onClick={() => go('akun')}><UserRound size={18} />Akun</button>
+          <button type="button" role="menuitem" className="danger" onClick={() => void exit()}><LogOut size={18} />Keluar</button>
+        </div>
+      )}
+    </div>
+  );
+
   return (
     <div className="shell">
       <header className="topwrap student-topbar">
@@ -172,7 +212,7 @@ export default function App() {
                 </div>
                 <div className="home-topbar-actions">
                   <button className="home-topbar-icon-button" type="button" aria-label="Notifikasi"><Bell size={21} /></button>
-                  <button className="home-topbar-icon-button" type="button" aria-label="Menu"><MoreVertical size={22} /></button>
+                  {renderMenu('home-topbar-icon-button', 22)}
                 </div>
               </div>
               <input ref={avatarInput} className="student-avatar-input" type="file" accept="image/jpeg,image/png,image/webp" onChange={event => void handleAvatarChange(event)} aria-label="Pilih Foto Profil" />
@@ -185,7 +225,7 @@ export default function App() {
             <>
               <input ref={avatarInput} className="student-avatar-input" type="file" accept="image/jpeg,image/png,image/webp" onChange={event => void handleAvatarChange(event)} aria-label="Pilih Foto Profil" />
               <div className="topbar-identity"><h1>{subTitle || titles[view]}</h1></div>
-              <button className="topbar-menu-button" type="button" aria-label="Menu"><MoreVertical size={22} /></button>
+              {renderMenu('topbar-menu-button', 22)}
             </>
           )}
         </div>
