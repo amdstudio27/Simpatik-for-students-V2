@@ -59,13 +59,16 @@
   text-align: left;
 }
 
-/* Judul hero: huruf besar-kecil sesuai teks, tidak dipaksa kapital. */
-.home-page .home-welcome-copy h2,
-.home-page .home-welcome-copy h2 strong {
+/* Judul hero: "Simpatik for Students" tidak dipaksa kapital tiap kata.
+   Memakai #root agar menang atas aturan capitalize global. */
+#root .home-welcome-copy h2,
+#root .home-welcome-copy h2 strong {
   text-transform: none;
 }
 
-/* Ilustrasi hero digeser sedikit ke kanan (boleh terpotong di tepi). */
-.home-page .home-school-logo-clip .home-school-logo {
-  transform: translateX(18px);
+/* Ilustrasi hero digeser sedikit ke kanan (boleh terpotong di tepi).
+   Posisi vertikal tetap di tengah. */
+#root .shell:has(.home-page) .home-school-logo {
+  right: -36px;
+  transform: translateY(-50%);
 }
