@@ -285,3 +285,8 @@
   padding: 0 2px;
   box-sizing: border-box;
 }
+
+/* Ikon menu kontras pada latar top bar biru. */
+.topbar-menu-button { color:#fff; }
+.topbar-menu-button:hover,
+.topbar-menu-button:focus-visible { background:rgba(255,255,255,.14); color:#fff; }
