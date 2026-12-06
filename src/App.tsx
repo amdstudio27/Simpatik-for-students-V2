@@ -22,6 +22,18 @@ const nav: { id: View; label: string; icon: LucideIcon }[] = [
   { id: 'pengaduan', label: 'Pengaduan', icon: MessageSquareText },
   { id: 'profil', label: 'Profil', icon: UserRound },
 ];
+const viewStorageKey = 'simpatik-students-v2-active-view';
+const subtitleStorageKey = 'simpatik-students-v2-active-subtitle';
+const validViews = Object.keys(titles) as View[];
+
+function getSavedView(): View {
+  try {
+    const saved = sessionStorage.getItem(viewStorageKey);
+    return saved && validViews.includes(saved as View) ? saved as View : 'home';
+  } catch {
+    return 'home';
+  }
+}
 
 const avatarStorageKey = (studentId: string) => `simpatik-students-v2-avatar-${studentId}`;
 
@@ -56,8 +68,11 @@ async function compressAvatar(file: File): Promise<string> {
 export default function App() {
   const [student, setStudent] = useState<Student | null>(null);
   const [checking, setChecking] = useState(true);
-  const [view, setView] = useState<View>('home');
-  const [subTitle, setSubTitle] = useState('');
+  const [view, setView] = useState<View>(getSavedView);
+  const [subTitle, setSubTitle] = useState(() => {
+    try { return sessionStorage.getItem(subtitleStorageKey) || ''; }
+    catch { return ''; }
+  });
   const [avatar, setAvatar] = useState('');
   const [photoError, setPhotoError] = useState('');
   const avatarInput = useRef<HTMLInputElement>(null);
@@ -69,6 +84,15 @@ export default function App() {
   }, []);
 
   useEffect(() => {
+    try {
+      sessionStorage.setItem(viewStorageKey, view);
+      sessionStorage.setItem(subtitleStorageKey, subTitle);
+    } catch {
+      // Halaman tetap dapat digunakan meskipun penyimpanan sesi browser tidak tersedia.
+    }
+  }, [view, subTitle]);
+
+  useEffect(() => {
     if (!student) { setAvatar(''); return; }
     try { setAvatar(localStorage.getItem(avatarStorageKey(student.id)) || ''); }
     catch { setAvatar(''); }
@@ -76,7 +100,19 @@ export default function App() {
   }, [student?.id]);
 
   const go = (v: View) => { setView(v); setSubTitle(''); window.scrollTo({ top: 0 }); };
-  const exit = async () => { await logout(); setStudent(null); setAvatar(''); setView('home'); };
+  const exit = async () => {
+    await logout();
+    setStudent(null);
+    setAvatar('');
+    setView('home');
+    setSubTitle('');
+    try {
+      sessionStorage.removeItem(viewStorageKey);
+      sessionStorage.removeItem(subtitleStorageKey);
+    } catch {
+      // Abaikan jika penyimpanan sesi browser tidak tersedia.
+    }
+  };
 
   const handleAvatarChange = async (event: ChangeEvent<HTMLInputElement>) => {
     const file = event.target.files?.[0];
@@ -98,7 +134,7 @@ export default function App() {
   };
 
   if (checking) return <div className="center"><LoaderCircle className="spin" /> Memulihkan Sesi Siswa…</div>;
-  if (!student) return <Login onLogin={s => { setStudent(s); setView('home'); }} />;
+  if (!student) return <Login onLogin={s => { setStudent(s); setView('home'); setSubTitle(''); }} />;
 
   let body;
   if (view === 'home') body = <Home student={student} go={go} />;
@@ -136,7 +172,7 @@ export default function App() {
                 </div>
                 <div className="home-topbar-actions">
                   <button className="home-topbar-icon-button" type="button" aria-label="Notifikasi"><Bell size={21} /></button>
-                  <button className="home-topbar-icon-button" type="button" aria-label="Lainnya"><MoreVertical size={22} /></button>
+                  <button className="home-topbar-icon-button" type="button" aria-label="Menu"><MoreVertical size={22} /></button>
                 </div>
               </div>
               <input ref={avatarInput} className="student-avatar-input" type="file" accept="image/jpeg,image/png,image/webp" onChange={event => void handleAvatarChange(event)} aria-label="Pilih Foto Profil" />
@@ -149,6 +185,7 @@ export default function App() {
             <>
               <input ref={avatarInput} className="student-avatar-input" type="file" accept="image/jpeg,image/png,image/webp" onChange={event => void handleAvatarChange(event)} aria-label="Pilih Foto Profil" />
               <div className="topbar-identity"><h1>{subTitle || titles[view]}</h1></div>
+              <button className="topbar-menu-button" type="button" aria-label="Menu"><MoreVertical size={22} /></button>
             </>
           )}
         </div>
