@@ -213,3 +213,75 @@
   box-shadow: none;
   color: #fff;
 }
+
+
+/* Top bar: judul tepat di tengah dan ikon menu di sisi kanan. */
+.student-topbar:not(:has(.student-avatar)) .topcard {
+  display: grid;
+  grid-template-columns: 42px minmax(0, 1fr) 42px;
+  align-items: center;
+  gap: 8px;
+}
+.student-topbar:not(:has(.student-avatar)) .topbar-identity {
+  display: grid;
+  justify-items: center;
+  flex: initial;
+  min-width: 0;
+  text-align: center;
+}
+.student-topbar:not(:has(.student-avatar)) .topbar-identity h1 {
+  width: 100%;
+  text-align: center;
+}
+.topbar-menu-button {
+  display: grid;
+  place-items: center;
+  width: 42px;
+  height: 42px;
+  padding: 0;
+  border: 0;
+  border-radius: 12px;
+  background: transparent;
+  color: #2458c6;
+}
+.topbar-menu-button:hover,
+.topbar-menu-button:focus-visible {
+  background: #e8efff;
+}
+
+/* Judul identitas pada Home berada di tengah di antara avatar dan ikon menu. */
+.shell:has(.home-page) .home-topbar-main {
+  display: grid;
+  grid-template-columns: 58px minmax(0, 1fr) auto;
+  align-items: center;
+}
+.shell:has(.home-page) .home-topbar-main .topbar-identity {
+  justify-items: center;
+  text-align: center;
+}
+.shell:has(.home-page) .home-topbar-main .topbar-identity h1,
+.shell:has(.home-page) .home-topbar-main .topbar-identity span {
+  width: 100%;
+  text-align: center;
+}
+.shell:has(.home-page) .home-topbar-actions {
+  margin-left: 0;
+}
+
+/* Empat tombol navigasi bawah memiliki ukuran dan area tekan yang identik. */
+.shell > .bottomnav {
+  grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
+  align-items: stretch;
+}
+.shell > .bottomnav button {
+  display: grid;
+  place-items: center;
+  align-content: center;
+  width: 100%;
+  height: 48px;
+  min-height: 48px;
+  max-height: 48px;
+  margin: 0;
+  padding: 0 2px;
+  box-sizing: border-box;
+}
