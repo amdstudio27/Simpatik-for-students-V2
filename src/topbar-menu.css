@@ -47,3 +47,14 @@
 .topbar-dropdown button.danger:focus-visible {
   background: #fdecea;
 }
+
+/* Nama dan kelas pada Top Bar Home: rata kiri, tepat di samping foto. */
+.shell:has(.home-page) .student-topbar .home-topbar-main .topbar-identity {
+  justify-items: start;
+  text-align: left;
+}
+.shell:has(.home-page) .student-topbar .home-topbar-main .topbar-identity h1,
+.shell:has(.home-page) .student-topbar .home-topbar-main .topbar-identity span {
+  width: 100%;
+  text-align: left;
+}
