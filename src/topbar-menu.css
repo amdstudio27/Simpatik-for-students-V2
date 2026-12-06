@@ -58,3 +58,9 @@
   width: 100%;
   text-align: left;
 }
+
+/* Judul hero: huruf besar-kecil sesuai teks, tidak dipaksa kapital. */
+.home-page .home-welcome-copy h2,
+.home-page .home-welcome-copy h2 strong {
+  text-transform: none;
+}
