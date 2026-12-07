@@ -1,10 +1,11 @@
-import { useRef, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import {
   ArrowRight, BookOpen, CalendarDays, ChartNoAxesCombined, ChevronLeft, ChevronRight,
   GraduationCap
 } from 'lucide-react';
 import type { TouchEvent } from 'react';
-import type { Student } from '../lib/supabase';
+import { fetchStudentAnnouncements } from '../lib/supabase';
+import type { Student, StudentAnnouncement } from '../lib/supabase';
 import type { View } from '../App';
 
 const info = [
@@ -16,6 +17,17 @@ const info = [
 
 export default function Home({ student, go }: { student: Student; go: (v: View) => void }) {
   const [infoIndex, setInfoIndex] = useState(0);
+  const [announcements, setAnnouncements] = useState<StudentAnnouncement[]>([]);
+  const [announcementLoading, setAnnouncementLoading] = useState(true);
+  const [announcementError, setAnnouncementError] = useState('');
+
+  useEffect(() => {
+    let active = true;
+    fetchStudentAnnouncements(3).then(items => { if (active) setAnnouncements(items); })
+      .catch(error => { if (active) setAnnouncementError(error instanceof Error ? error.message : 'Pengumuman belum dapat dimuat.'); })
+      .finally(() => { if (active) setAnnouncementLoading(false); });
+    return () => { active = false; };
+  }, []);
   const touchStart = useRef<number | null>(null);
   const currentInfo = info[infoIndex];
   const InfoIcon = currentInfo.icon;
@@ -63,7 +75,7 @@ export default function Home({ student, go }: { student: Student; go: (v: View) 
           <span className="home-announcement-icon"><BookOpen size={18} /></span>
           <h3>Pengumuman</h3>
         </div>
-        <p>Belum Ada Pengumuman Dari Sekolah.</p>
+        {announcementLoading ? <p>Memuat Pengumuman…</p> : announcementError ? <p role="status">{announcementError}</p> : announcements.length ? <div className="home-announcement-list">{announcements.map(item => <button key={item.id} type="button" className="home-announcement-item" onClick={() => go('pengumuman')}><span><b>{item.judul}</b><small>{new Intl.DateTimeFormat('id-ID', { day: 'numeric', month: 'short', year: 'numeric' }).format(new Date(item.diterbitkan_pada))}</small></span><ArrowRight size={17} /></button>)}<button type="button" className="home-announcement-more" onClick={() => go('pengumuman')}>Lihat Semua Pengumuman <ArrowRight size={15} /></button></div> : <p>Belum Ada Pengumuman Dari Sekolah.</p>}
       </section>
 
       <section
