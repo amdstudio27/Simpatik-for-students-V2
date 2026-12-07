@@ -4,6 +4,8 @@ const URL = 'https://kionzmyjgcjxbzuxacfp.supabase.co';
 const PUBLISHABLE_KEY = 'sb_publishable_PwXclKB1-hZ6i03NEjBRmQ_JhCPSEbt';
 const IDENTITY_KEY = 'simpatik-students-v2-identity';
 
+export const publicSupabase = createClient(URL, PUBLISHABLE_KEY, { auth: { persistSession: false, autoRefreshToken: false, detectSessionInUrl: false } });
+
 export const supabase = createClient(URL, PUBLISHABLE_KEY, {
   auth: { storageKey: 'simpatik-students-v2-auth', persistSession: true, autoRefreshToken: true, detectSessionInUrl: false },
 });
@@ -69,4 +71,16 @@ export async function restoreSession(): Promise<Student | null> {
 export async function logout() {
   try { await supabase.auth.signOut(); } catch { /* sesi lokal tetap dihapus */ }
   localStorage.removeItem(IDENTITY_KEY);
+}
+
+
+export type StudentAnnouncement = { id: string; judul: string; isi: string; kategori: string; diterbitkan_pada: string; kedaluwarsa_pada: string | null; };
+
+export async function fetchStudentAnnouncements(limit?: number): Promise<StudentAnnouncement[]> {
+  const now = new Date().toISOString();
+  let query = publicSupabase.from('pengumuman').select('id, judul, isi, kategori, diterbitkan_pada, kedaluwarsa_pada').eq('status', 'terbit').not('diterbitkan_pada', 'is', null).lte('diterbitkan_pada', now).or('kedaluwarsa_pada.is.null,kedaluwarsa_pada.gt.' + now).order('diterbitkan_pada', { ascending: false });
+  if (typeof limit === 'number') query = query.limit(limit);
+  const { data, error } = await query;
+  if (error) throw new Error(error.message || 'Pengumuman belum dapat dimuat.');
+  return (data || []) as StudentAnnouncement[];
 }
