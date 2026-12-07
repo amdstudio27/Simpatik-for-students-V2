@@ -851,3 +851,71 @@ button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible
 
 /* Pengumuman siswa — data dibaca dari Supabase melalui klien publik terisolasi. */
 .announcement-page{gap:14px}.announcement-intro{display:flex;align-items:center;gap:12px;padding:17px}.announcement-intro>div{flex:1;min-width:0}.announcement-intro h2{margin:0;color:#17233B;font-size:17px;font-weight:850}.announcement-intro p{margin:4px 0 0;color:#71809A;font-size:11px;line-height:1.45}.announcement-intro-icon{display:grid;place-items:center;width:42px;height:42px;flex:none;border-radius:14px;background:#E8EFFF;color:#2458C6}.announcement-refresh{display:grid;place-items:center;width:38px;height:38px;flex:none;border:0;border-radius:12px;background:#F4F7FF;color:#2458C6}.announcement-refresh:disabled{opacity:.55}.announcement-detail{gap:11px}.announcement-detail-top{display:flex;align-items:center;justify-content:space-between;gap:10px}.announcement-detail-top>span{width:max-content;border-radius:99px;padding:5px 9px;background:#E8EFFF;color:#2458C6;font-size:10px;font-weight:800}.announcement-detail-top>small{display:flex;align-items:center;gap:5px;color:#8793A8;font-size:10px}.announcement-detail h2{margin:0;color:#17233B;font-size:17px;line-height:1.4;font-weight:850;text-transform:none}.announcement-detail>p{margin:0;color:#465571;font-size:13px;line-height:1.7;white-space:pre-wrap;text-transform:none}.announcement-expiry{color:#8793A8;font-size:10px}.announcement-empty{min-height:170px;justify-items:center;align-content:center;text-align:center;color:#2458C6}.announcement-empty b{color:#17233B;font-size:15px}.announcement-empty p{max-width:290px;margin:0;color:#71809A;font-size:12px;line-height:1.6}.home-announcement-list{display:grid;gap:0;margin-top:8px}.home-announcement-item{display:flex;align-items:center;gap:10px;width:100%;padding:11px 2px;border:0;border-top:1px solid #EDF1F8;background:transparent;color:#2458C6;text-align:left}.home-announcement-item>span{display:grid;flex:1;min-width:0;gap:4px}.home-announcement-item b{overflow:hidden;color:#243653;font-size:12px;line-height:1.4;text-overflow:ellipsis;white-space:nowrap;text-transform:none}.home-announcement-item small{color:#8793A8;font-size:10px}.home-announcement-more{display:flex;align-items:center;justify-content:center;gap:6px;width:100%;padding:10px 2px 0;border:0;background:transparent;color:#2458C6;font-size:11px;font-weight:800}
+
+
+/* Tema gelap siswa: aktif hanya ketika dipilih melalui menu titik tiga. */
+.shell[data-theme="dark"] {
+  --bg:#0b1220; --line:#263449; --ink:#e5edf9; --mut:#9aabc3;
+  --b-soft:#172a49; --b-tint:#14243d; color-scheme:dark; color:var(--ink);
+  background:radial-gradient(ellipse at 12% 0%,rgba(42,91,170,.12),transparent 34rem),var(--bg);
+}
+.shell[data-theme="dark"] .topwrap { background:linear-gradient(var(--bg) 72%,rgba(11,18,32,0)); }
+.shell[data-theme="dark"] .topcard,
+.shell[data-theme="dark"] .card,
+.shell[data-theme="dark"] .bottomnav,
+.shell[data-theme="dark"] .home-announcement,
+.shell[data-theme="dark"] .announcement-intro,
+.shell[data-theme="dark"] .announcement-detail,
+.shell[data-theme="dark"] .profile-detail-card,
+.shell[data-theme="dark"] .topbar-dropdown,
+.shell[data-theme="dark"] .info-grid article,
+.shell[data-theme="dark"] .action,
+.shell[data-theme="dark"] .exam-type-card,
+.shell[data-theme="dark"] .exam-option,
+.shell[data-theme="dark"] .profile-actions,
+.shell[data-theme="dark"] .complaint-privacy,
+.shell[data-theme="dark"] .google-frame-wrap {
+  background-color:#121e30; border-color:#293a52; color:#e5edf9;
+}
+.shell[data-theme="dark"] .topbar-dropdown button { color:#dbe7f8; }
+.shell[data-theme="dark"] .topbar-dropdown button:hover,
+.shell[data-theme="dark"] .topbar-dropdown button:focus-visible { background:#203553; color:#fff; }
+.shell[data-theme="dark"] .topbar-dropdown button.danger,
+.shell[data-theme="dark"] .topbar-dropdown button.danger:hover { color:#ff9b91; }
+.shell[data-theme="dark"] .topbar-dropdown button.danger:hover { background:#482a32; }
+.shell[data-theme="dark"] :is(.greet h2,.section-title,.card h2,.card h3,.card b,.sec-head b,.home-announcement-heading h3,.home-announcement-item b,.announcement-detail h2,.announcement-empty b,.profile-section-title b,.profile-detail-card>b,.profile-detail-card>label,.profile-detail-card>span,.exam-list-card h3,.exam-question,.exam-prompt,.academic-section-head b,.attendance-row>div b,.grade-row>div b,.empty-inline b,.empty-state h3,.rows dd) { color:#e5edf9; }
+.shell[data-theme="dark"] :is(.greet p,.greet span,.muted,.home-announcement p,.home-announcement-item small,.announcement-intro p,.announcement-detail>p,.announcement-expiry,.profile-section-title span,.profile-note,.exam-list-card>p,.exam-facts,.attendance-row>div small,.grade-row>div small,.empty-state p,.empty-inline p,.rows dt,.profile-readonly span) { color:#9aabc3; }
+.shell[data-theme="dark"] .action span { color:#e5edf9; }
+.shell[data-theme="dark"] .action span small,
+.shell[data-theme="dark"] .action>svg:last-child { color:#9aabc3; }
+.shell[data-theme="dark"] .info-grid h4,
+.shell[data-theme="dark"] .info-grid strong { color:#dbe7f8; }
+.shell[data-theme="dark"] .info-grid small { color:#9aabc3; }
+.shell[data-theme="dark"] :is(.profile-field input,.profile-field select,.profile-detail-card input,.profile-detail-card select,.complaint-form textarea) {
+  background:#0b1627; border-color:#344761; color:#e5edf9;
+}
+.shell[data-theme="dark"] .exam-option { color:#e5edf9; }
+.shell[data-theme="dark"] .exam-option>span { background:#26364d; color:#dbe7f8; }
+.shell[data-theme="dark"] .exam-option.selected { background:#1a3154; color:#dbeafe; }
+.shell[data-theme="dark"] .bottomnav { background:rgba(18,30,48,.96); border-color:#293a52; }
+.shell[data-theme="dark"] .bottomnav button { color:#a9bad2; }
+.shell[data-theme="dark"] .bottomnav button.on { color:#9fc0ff; background:#1d3558; }
+.shell[data-theme="dark"] .home-announcement-icon,
+.shell[data-theme="dark"] .announcement-intro-icon,
+.shell[data-theme="dark"] .announcement-detail-top>span,
+.shell[data-theme="dark"] .announcement-refresh,
+.shell[data-theme="dark"] .home-announcement-item,
+.shell[data-theme="dark"] .home-announcement-more { background-color:#1b3151; color:#a9c8ff; }
+.shell[data-theme="dark"] .home-announcement-item { border-color:#293a52; }
+.shell[data-theme="dark"] .announcement-empty { color:#a9c8ff; }
+.shell[data-theme="dark"] .profile-detail-card { background:linear-gradient(145deg,#16243a,#111d30); }
+.shell[data-theme="dark"] .schedule-row { border-color:#293a52; }
+.shell[data-theme="dark"] .schedule-empty,
+.shell[data-theme="dark"] .home-schedule-empty { background:#121e30; border-color:#344761; color:#9aabc3; }
+.shell[data-theme="dark"] .attendance-counts>div { color:#c4d2e5; }
+.shell[data-theme="dark"] .rows div { border-color:#293a52; }
+.shell[data-theme="dark"] .profile-actions { background:rgba(18,30,48,.96); }
+.shell[data-theme="dark"] .complaint-privacy legend,
+.shell[data-theme="dark"] .complaint-privacy label { color:#dbe7f8; }
+.shell[data-theme="dark"] .shell::after { background:#0b1220 !important; }
+.shell[data-theme="dark"] .bottomnav button.on { color:#a9c8ff !important; background:#1d3558 !important; }
