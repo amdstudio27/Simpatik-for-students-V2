@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
-import { ArrowLeft, Bell, CalendarDays, Camera, House, LoaderCircle, LogOut, MessageSquareText, MoreVertical, UserRound } from 'lucide-react';
+import { ArrowLeft, Bell, CalendarDays, Camera, House, LoaderCircle, LogOut, MessageSquareText, MoreVertical, Moon, Sun, UserRound } from 'lucide-react';
 import type { ChangeEvent } from 'react';
 import type { LucideIcon } from 'lucide-react';
 import { logout, restoreSession } from './lib/supabase';
@@ -78,6 +78,10 @@ export default function App() {
   const [avatar, setAvatar] = useState('');
   const [photoError, setPhotoError] = useState('');
   const [menuOpen, setMenuOpen] = useState(false);
+  const [theme, setTheme] = useState<'light' | 'dark'>(() => {
+    try { return localStorage.getItem('simpatik-students-v2-theme') === 'dark' ? 'dark' : 'light'; }
+    catch { return 'light'; }
+  });
   const avatarInput = useRef<HTMLInputElement>(null);
   const menuRef = useRef<HTMLDivElement>(null);
 
@@ -95,6 +99,10 @@ export default function App() {
       // Halaman tetap dapat digunakan meskipun penyimpanan sesi browser tidak tersedia.
     }
   }, [view, subTitle]);
+
+  useEffect(() => {
+    try { localStorage.setItem('simpatik-students-v2-theme', theme); } catch { /* Tema tetap berlaku selama aplikasi terbuka. */ }
+  }, [theme]);
 
   useEffect(() => {
     if (!student) { setAvatar(''); return; }
@@ -188,6 +196,7 @@ export default function App() {
       </button>
       {menuOpen && (
         <div className="topbar-dropdown" role="menu">
+          <button type="button" role="menuitem" onClick={() => { setTheme(current => current === 'light' ? 'dark' : 'light'); setMenuOpen(false); }}>{theme === 'light' ? <Moon size={18} /> : <Sun size={18} />}{theme === 'light' ? 'Mode Gelap' : 'Mode Terang'}</button>
           <button type="button" role="menuitem" onClick={() => go('akun')}><UserRound size={18} />Akun</button>
           <button type="button" role="menuitem" className="danger" onClick={() => void exit()}><LogOut size={18} />Keluar</button>
         </div>
@@ -196,7 +205,7 @@ export default function App() {
   );
 
   return (
-    <div className="shell">
+    <div className="shell" data-theme={theme}>
       <header className="topwrap student-topbar">
         <div className="topcard">
           {view !== 'home' && <button className="round-btn soft" onClick={() => go('home')} aria-label="Kembali"><ArrowLeft size={21} /></button>}
