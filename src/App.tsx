@@ -6,6 +6,7 @@ import { logout, restoreSession } from './lib/supabase';
 import type { Student } from './lib/supabase';
 import Login from './pages/Login';
 import Home from './pages/Home';
+import Pengumuman from './pages/Pengumuman';
 import Ujian from './pages/Ujian';
 import Profil from './pages/Profil';
 import Pengaduan from './pages/Pengaduan';
@@ -15,8 +16,8 @@ import Akademik from './pages/Akademik';
 import Jadwal from './pages/Jadwal';
 import './topbar-menu.css';
 
-export type View = 'home' | 'ujian' | 'jadwal' | 'profil' | 'akun' | 'pengaduan' | 'presensi' | 'akademik';
-const titles: Record<View, string> = { home: 'Home', ujian: 'Ujian', jadwal: 'Jadwal', profil: 'Profil', akun: 'Akun', pengaduan: 'Pengaduan', presensi: 'Presensi', akademik: 'Informasi Akademik' };
+export type View = 'home' | 'ujian' | 'jadwal' | 'profil' | 'akun' | 'pengaduan' | 'presensi' | 'akademik' | 'pengumuman';
+const titles: Record<View, string> = { home: 'Home', ujian: 'Ujian', jadwal: 'Jadwal', profil: 'Profil', akun: 'Akun', pengaduan: 'Pengaduan', presensi: 'Presensi', akademik: 'Informasi Akademik', pengumuman: 'Pengumuman' };
 const nav: { id: View; label: string; icon: LucideIcon }[] = [
   { id: 'home', label: 'Home', icon: House },
   { id: 'jadwal', label: 'Jadwal', icon: CalendarDays },
@@ -163,6 +164,7 @@ export default function App() {
   else if (view === 'pengaduan') body = <Pengaduan />;
   else if (view === 'presensi') body = <Presensi />;
   else if (view === 'akademik') body = <Akademik student={student} />;
+  else if (view === 'pengumuman') body = <Pengumuman />;
   else if (view === 'akun') body = <Akun student={student} onLogout={() => void exit()} />;
   else body = (
     <section className="card center-card">
@@ -211,7 +213,7 @@ export default function App() {
                   {photoError && <small className="topbar-photo-error">{photoError}</small>}
                 </div>
                 <div className="home-topbar-actions">
-                  <button className="home-topbar-icon-button" type="button" aria-label="Notifikasi"><Bell size={21} /></button>
+                  <button className="home-topbar-icon-button" type="button" aria-label="Pengumuman" onClick={() => go("pengumuman")}><Bell size={21} /></button>
                   {renderMenu('home-topbar-icon-button', 22)}
                 </div>
               </div>
