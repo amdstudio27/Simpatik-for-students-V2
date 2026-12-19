@@ -14,10 +14,11 @@ import Akun from './pages/Akun';
 import Presensi from './pages/Presensi';
 import Akademik from './pages/Akademik';
 import Jadwal from './pages/Jadwal';
+import ILS from './pages/ILS';
 import './topbar-menu.css';
 
-export type View = 'home' | 'ujian' | 'jadwal' | 'profil' | 'akun' | 'pengaduan' | 'presensi' | 'akademik' | 'pengumuman';
-const titles: Record<View, string> = { home: 'Home', ujian: 'Ujian', jadwal: 'Jadwal', profil: 'Profil', akun: 'Akun', pengaduan: 'Pengaduan', presensi: 'Presensi', akademik: 'Informasi Akademik', pengumuman: 'Pengumuman' };
+export type View = 'home' | 'ujian' | 'jadwal' | 'profil' | 'akun' | 'pengaduan' | 'presensi' | 'akademik' | 'pengumuman' | 'ils';
+const titles: Record<View, string> = { home: 'Home', ujian: 'Ujian', jadwal: 'Jadwal', profil: 'Profil', akun: 'Akun', pengaduan: 'Pengaduan', presensi: 'Presensi', akademik: 'Informasi Akademik', pengumuman: 'Pengumuman', ils: 'Islamic Life Skills' };
 const nav: { id: View; label: string; icon: LucideIcon }[] = [
   { id: 'home', label: 'Home', icon: House },
   { id: 'jadwal', label: 'Jadwal', icon: CalendarDays },
@@ -173,6 +174,7 @@ export default function App() {
   else if (view === 'presensi') body = <Presensi />;
   else if (view === 'akademik') body = <Akademik student={student} />;
   else if (view === 'pengumuman') body = <Pengumuman />;
+  else if (view === 'ils') body = <ILS />;
   else if (view === 'akun') body = <Akun student={student} onLogout={() => void exit()} />;
   else body = (
     <section className="card center-card">

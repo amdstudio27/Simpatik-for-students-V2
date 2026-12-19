@@ -10,7 +10,7 @@ import type { View } from '../App';
 
 const info = [
   { label: 'Persentase Kehadiran', detail: 'Belum Ada Catatan Presensi', icon: ChartNoAxesCombined },
-  { label: 'Islamic Life Skill', detail: 'Data Belum Tersedia', icon: GraduationCap },
+  { label: 'Islamic Life Skill', detail: 'Materi Keterampilan Hidup Islami', icon: GraduationCap },
   { label: 'Jurnal', detail: 'Belum Ada Catatan Jurnal', icon: BookOpen },
   { label: 'Pembayaran', detail: 'Data Belum Tersedia', icon: CalendarDays },
 ];
@@ -65,7 +65,7 @@ export default function Home({ student, go }: { student: Student; go: (v: View) 
         <button className="home-learning-button" onClick={() => go('ujian')}>
           <span>Kerjakan Ujian</span><ArrowRight size={18} strokeWidth={2.4} aria-hidden="true" />
         </button>
-        <button className="home-quiz-button" onClick={() => setInfoIndex(1)}>
+        <button className="home-quiz-button" onClick={() => go('ils')}>
           ILS
         </button>
       </section>
