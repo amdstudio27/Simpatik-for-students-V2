@@ -73,7 +73,6 @@ export async function logout() {
   localStorage.removeItem(IDENTITY_KEY);
 }
 
-
 export type StudentAnnouncement = { id: string; judul: string; isi: string; kategori: string; diterbitkan_pada: string; kedaluwarsa_pada: string | null; };
 
 export async function fetchStudentAnnouncements(limit?: number): Promise<StudentAnnouncement[]> {
@@ -83,4 +82,37 @@ export async function fetchStudentAnnouncements(limit?: number): Promise<Student
   const { data, error } = await query;
   if (error) throw new Error(error.message || 'Pengumuman belum dapat dimuat.');
   return (data || []) as StudentAnnouncement[];
+}
+
+export type IlsCategory = 'dzikir' | 'taharah' | 'bacaan_salat' | 'doa';
+
+export type IlsMaterial = {
+  id: string;
+  kategori: IlsCategory;
+  judul: string;
+  ringkasan: string;
+  isi_arab: string;
+  isi_latin: string;
+  terjemahan: string;
+  penjelasan: string;
+  audio_path: string | null;
+  video_path: string | null;
+  video_url: string | null;
+  urutan: number;
+};
+
+export async function fetchIlsMaterials(): Promise<IlsMaterial[]> {
+  const { data, error } = await supabase
+    .from('ils_materi')
+    .select('id, kategori, judul, ringkasan, isi_arab, isi_latin, terjemahan, penjelasan, audio_path, video_path, video_url, urutan')
+    .eq('status', 'terbit')
+    .order('urutan', { ascending: true });
+  if (error) throw new Error(error.message || 'Materi ILS belum dapat dimuat.');
+  return (data || []) as IlsMaterial[];
+}
+
+export async function createIlsMediaUrl(path: string): Promise<string> {
+  const { data, error } = await supabase.storage.from('ils-media').createSignedUrl(path, 3600);
+  if (error || !data?.signedUrl) throw new Error(error?.message || 'Media belum dapat dibuka.');
+  return data.signedUrl;
 }
