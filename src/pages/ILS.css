@@ -53,7 +53,13 @@
 .shell[data-theme="dark"] .ils-back,.shell[data-theme="dark"] .ils-external-video { color:#a9c8ff; }
 @media(max-width:360px) { .ils-category { padding:11px; } .ils-category b { font-size:12px; } .ils-detail { padding:16px; } }
 
-.ils-download-video { display:flex; align-items:center; justify-content:center; gap:8px; width:max-content; max-width:100%; padding:10px 13px; border:0; border-radius:11px; background:#2458c6; color:#fff; font-size:12px; font-weight:800; }
-.ils-download-video:disabled { opacity:.65; }
 .ils-video-message { color:#71809a; font-size:10px; line-height:1.5; }
 .shell[data-theme="dark"] .ils-video-message { color:#9aabc3; }
+.ils-video-download { display:grid; gap:6px; width:100%; color:#52627c; font-size:11px; }
+.ils-video-progress { overflow:hidden; width:100%; height:6px; border-radius:99px; background:#e5ebf5; }
+.ils-video-progress span { display:block; height:100%; border-radius:inherit; background:#2458c6; transition:width .18s ease; }
+.ils-video-progress span.indeterminate { width:35%; animation:ils-progress-indeterminate 1.1s ease-in-out infinite alternate; }
+.ils-video-download small { color:#71809a; font-size:10px; text-align:right; }
+@keyframes ils-progress-indeterminate { from { transform:translateX(0); } to { transform:translateX(185%); } }
+.shell[data-theme="dark"] .ils-video-progress { background:#293a52; }
+.shell[data-theme="dark"] .ils-video-download,.shell[data-theme="dark"] .ils-video-download small { color:#9aabc3; }
