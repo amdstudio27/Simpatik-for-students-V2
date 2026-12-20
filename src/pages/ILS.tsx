@@ -125,13 +125,15 @@ export default function ILS() {
         const total = Number(response.headers.get('content-length')) || 0;
         if (response.body) {
           const reader = response.body.getReader();
-          const chunks: Uint8Array[] = [];
+          const chunks: ArrayBuffer[] = [];
           let received = 0;
           while (true) {
             const { done, value } = await reader.read();
             if (done) break;
-            chunks.push(value);
-            received += value.length;
+            const chunkCopy = new Uint8Array(value.byteLength);
+            chunkCopy.set(value);
+            chunks.push(chunkCopy.buffer);
+            received += value.byteLength;
             if (total > 0) setVideoProgress(Math.min(100, Math.round((received / total) * 100)));
             else setVideoProgress(null);
           }
