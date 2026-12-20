@@ -12,7 +12,7 @@ const categories: { id: IlsCategory; label: string; description: string }[] = [
   { id: 'doa', label: 'Doa', description: 'Doa dalam kehidupan sehari-hari' },
 ];
 
-export default function ILS() {
+export default function ILS({ onTitleChange, onBackHandlerChange }: { onTitleChange: (title: string) => void; onBackHandlerChange: (handler: (() => void) | null) => void }) {
   const [materials, setMaterials] = useState<IlsMaterial[]>([]);
   const [category, setCategory] = useState<IlsCategory>('dzikir');
   const [selected, setSelected] = useState<IlsMaterial | null>(null);
@@ -172,13 +172,21 @@ export default function ILS() {
     setError('');
   };
 
+  useEffect(() => {
+    onTitleChange(selected?.judul || 'Islamic Life Skills');
+    onBackHandlerChange(selected ? backToList : null);
+    return () => {
+      onTitleChange('');
+      onBackHandlerChange(null);
+    };
+  }, [selected, onTitleChange, onBackHandlerChange]);
+
   if (loading) return <section className="card ils-loading"><LoaderCircle className="spin" size={24} /> Memuat Materi Islamic Life Skills…</section>;
 
   return (
     <div className="stack ils-page">
       {selected ? (
         <>
-          <button className="ils-back" type="button" onClick={backToList}><ArrowLeft size={17} /> Kembali ke daftar materi</button>
           <section className="ils-detail">
             <span className="ils-kicker">{categories.find(item => item.id === selected.kategori)?.label || 'Materi ILS'}</span>
             <h2>{selected.judul}</h2>
