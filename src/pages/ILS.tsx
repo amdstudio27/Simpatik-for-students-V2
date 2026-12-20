@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useState } from 'react';
 import { ArrowLeft, BookOpen, ExternalLink, Headphones, LoaderCircle, RefreshCw, Video } from 'lucide-react';
 import { createIlsMediaUrl, errMessage, fetchIlsMaterials } from '../lib/supabase';
+import { getCachedIlsVideo, cacheIlsVideo } from '../lib/ilsMediaCache';
 import type { IlsCategory, IlsMaterial } from '../lib/supabase';
 import './ILS.css';
 
@@ -18,6 +19,9 @@ export default function ILS() {
   const [mediaUrls, setMediaUrls] = useState<{ audio: string; video: string }>({ audio: '', video: '' });
   const [loading, setLoading] = useState(true);
   const [mediaLoading, setMediaLoading] = useState(false);
+  const [videoDownloading, setVideoDownloading] = useState(false);
+  const [videoUrl, setVideoUrl] = useState('');
+  const [videoMessage, setVideoMessage] = useState('');
   const [error, setError] = useState('');
 
   const load = async () => {
@@ -36,16 +40,24 @@ export default function ILS() {
 
   useEffect(() => {
     let active = true;
+    let objectUrl = '';
     setMediaUrls({ audio: '', video: '' });
+    setVideoUrl('');
+    setVideoMessage('');
     if (!selected) return () => { active = false; };
     const resolveMedia = async () => {
       setMediaLoading(true);
       try {
-        const [audio, video] = await Promise.all([
-          selected.audio_path ? createIlsMediaUrl(selected.audio_path) : Promise.resolve(''),
-          selected.video_path ? createIlsMediaUrl(selected.video_path) : Promise.resolve(''),
-        ]);
-        if (active) setMediaUrls({ audio, video });
+        const audio = selected.audio_path ? await createIlsMediaUrl(selected.audio_path) : '';
+        if (active) setMediaUrls({ audio, video: '' });
+        if (selected.video_path) {
+          const cached = await getCachedIlsVideo(`${selected.id}:${selected.video_path}`);
+          if (active && cached) {
+            objectUrl = URL.createObjectURL(cached);
+            setVideoUrl(objectUrl);
+            setVideoMessage('Video tersedia di penyimpanan perangkat.');
+          }
+        }
       } catch (e) {
         if (active) setError(errMessage(e, 'Media materi belum dapat dibuka.'));
       } finally {
@@ -53,7 +65,10 @@ export default function ILS() {
       }
     };
     void resolveMedia();
-    return () => { active = false; };
+    return () => {
+      active = false;
+      if (objectUrl) URL.revokeObjectURL(objectUrl);
+    };
   }, [selected?.id]);
 
   const visibleMaterials = useMemo(
@@ -66,6 +81,37 @@ export default function ILS() {
     setMediaUrls({ audio: '', video: '' });
     setSelected(item);
     window.scrollTo({ top: 0 });
+  };
+
+  const prepareVideo = async () => {
+    if (!selected?.video_path || videoDownloading) return;
+    setVideoDownloading(true);
+    setVideoMessage('Mengunduh video untuk pemutaran pertama…');
+    setError('');
+    try {
+      const cacheKey = `${selected.id}:${selected.video_path}`;
+      let blob = await getCachedIlsVideo(cacheKey);
+      if (!blob) {
+        const signedUrl = await createIlsMediaUrl(selected.video_path);
+        const response = await fetch(signedUrl);
+        if (!response.ok) throw new Error('Unduhan video gagal. Periksa koneksi lalu coba lagi.');
+        blob = await response.blob();
+        try {
+          await cacheIlsVideo(cacheKey, blob);
+          setVideoMessage('Video selesai diunduh dan disimpan di perangkat.');
+        } catch {
+          setVideoMessage('Video siap diputar, tetapi penyimpanan lokal tidak tersedia. Video mungkin perlu diunduh lagi nanti.');
+        }
+      } else {
+        setVideoMessage('Video dimuat dari penyimpanan perangkat.');
+      }
+      setVideoUrl(URL.createObjectURL(blob));
+    } catch (e) {
+      setVideoMessage('');
+      setError(errMessage(e, 'Video belum dapat diunduh.'));
+    } finally {
+      setVideoDownloading(false);
+    }
   };
 
   const backToList = () => {
@@ -95,7 +141,7 @@ export default function ILS() {
               <h3>Media Pembelajaran</h3>
               {mediaLoading && <p className="ils-muted"><LoaderCircle className="spin" size={16} /> Menyiapkan media…</p>}
               {selected.audio_path && mediaUrls.audio && <div className="ils-media-item"><span className="ils-media-icon"><Headphones size={19} /></span><div><b>Audio</b><audio controls preload="none" src={mediaUrls.audio}>Browser tidak mendukung pemutar audio.</audio></div></div>}
-              {selected.video_path && mediaUrls.video && <div className="ils-media-item ils-video-item"><span className="ils-media-icon"><Video size={19} /></span><div><b>Video</b><video controls playsInline preload="metadata" src={mediaUrls.video}>Browser tidak mendukung pemutar video.</video></div></div>}
+              {selected.video_path && <div className="ils-media-item ils-video-item"><span className="ils-media-icon"><Video size={19} /></span><div><b>Video</b>{videoUrl ? <video controls playsInline preload="auto" src={videoUrl}>Browser tidak mendukung pemutar video.</video> : <button className="ils-download-video" type="button" onClick={() => void prepareVideo()} disabled={videoDownloading}><Video size={16} /> {videoDownloading ? 'Mengunduh video…' : 'Unduh & Siapkan Video'}</button>}{videoMessage && <small className="ils-video-message" role="status">{videoMessage}</small>}</div></div>}
               {selected.video_url && <a className="ils-external-video" href={selected.video_url} target="_blank" rel="noreferrer"><ExternalLink size={17} /> Tonton video pembelajaran</a>}
             </section>
           )}

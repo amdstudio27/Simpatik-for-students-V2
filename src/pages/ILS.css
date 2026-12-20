@@ -52,3 +52,8 @@
 .shell[data-theme="dark"] .ils-media-icon,.shell[data-theme="dark"] .ils-material-number,.shell[data-theme="dark"] .ils-kicker { background:#1b3151; color:#a9c8ff; }
 .shell[data-theme="dark"] .ils-back,.shell[data-theme="dark"] .ils-external-video { color:#a9c8ff; }
 @media(max-width:360px) { .ils-category { padding:11px; } .ils-category b { font-size:12px; } .ils-detail { padding:16px; } }
+
+.ils-download-video { display:flex; align-items:center; justify-content:center; gap:8px; width:max-content; max-width:100%; padding:10px 13px; border:0; border-radius:11px; background:#2458c6; color:#fff; font-size:12px; font-weight:800; }
+.ils-download-video:disabled { opacity:.65; }
+.ils-video-message { color:#71809a; font-size:10px; line-height:1.5; }
+.shell[data-theme="dark"] .ils-video-message { color:#9aabc3; }
