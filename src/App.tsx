@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import { ArrowLeft, Bell, CalendarDays, Camera, House, LoaderCircle, LogOut, MessageSquareText, MoreVertical, Moon, Sun, UserRound } from 'lucide-react';
 import type { ChangeEvent } from 'react';
 import type { LucideIcon } from 'lucide-react';
@@ -72,6 +72,10 @@ export default function App() {
   const [student, setStudent] = useState<Student | null>(null);
   const [checking, setChecking] = useState(true);
   const [view, setView] = useState<View>(getSavedView);
+  const [ilsBackHandler, setIlsBackHandler] = useState<(() => void) | null>(null);
+  const handleIlsBackHandlerChange = useCallback((handler: (() => void) | null) => {
+    setIlsBackHandler(() => handler);
+  }, []);
   const [subTitle, setSubTitle] = useState(() => {
     try { return sessionStorage.getItem(subtitleStorageKey) || ''; }
     catch { return ''; }
@@ -174,7 +178,7 @@ export default function App() {
   else if (view === 'presensi') body = <Presensi />;
   else if (view === 'akademik') body = <Akademik student={student} />;
   else if (view === 'pengumuman') body = <Pengumuman />;
-  else if (view === 'ils') body = <ILS />;
+  else if (view === 'ils') body = <ILS onTitleChange={setSubTitle} onBackHandlerChange={handleIlsBackHandlerChange} />;
   else if (view === 'akun') body = <Akun student={student} onLogout={() => void exit()} />;
   else body = (
     <section className="card center-card">
@@ -210,7 +214,7 @@ export default function App() {
     <div className="shell" data-theme={theme}>
       <header className="topwrap student-topbar">
         <div className="topcard">
-          {view !== 'home' && <button className="round-btn soft" onClick={() => go('home')} aria-label="Kembali"><ArrowLeft size={21} /></button>}
+          {view !== 'home' && <button className="round-btn soft" onClick={() => view === 'ils' && ilsBackHandler ? ilsBackHandler() : go('home')} aria-label="Kembali"><ArrowLeft size={21} /></button>}
           {view === 'home' ? (
             <>
               <div className="home-topbar-main">
