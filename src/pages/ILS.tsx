@@ -23,6 +23,7 @@ export default function ILS() {
   const [videoProgress, setVideoProgress] = useState<number | null>(0);
   const [videoUrl, setVideoUrl] = useState('');
   const [videoReady, setVideoReady] = useState(false);
+  const [autoPlayAfterDownload, setAutoPlayAfterDownload] = useState(false);
   const [videoMessage, setVideoMessage] = useState('');
   const [error, setError] = useState('');
   const videoRef = useRef<HTMLVideoElement>(null);
@@ -47,6 +48,7 @@ export default function ILS() {
     setMediaUrls({ audio: '', video: '' });
     setVideoUrl('');
     setVideoReady(false);
+    setAutoPlayAfterDownload(false);
     setVideoMessage('');
     setVideoProgress(0);
     if (videoObjectUrl.current) {
@@ -89,8 +91,11 @@ export default function ILS() {
   }, [selected?.id]);
 
   useEffect(() => {
-    if (videoReady && videoUrl) void videoRef.current?.play().catch(() => undefined);
-  }, [videoReady, videoUrl]);
+    if (autoPlayAfterDownload && videoReady && videoUrl) {
+      void videoRef.current?.play().catch(() => undefined);
+      setAutoPlayAfterDownload(false);
+    }
+  }, [autoPlayAfterDownload, videoReady, videoUrl]);
 
   const visibleMaterials = useMemo(
     () => materials.filter(item => item.kategori === category),
@@ -150,6 +155,7 @@ export default function ILS() {
       videoObjectUrl.current = localUrl;
       setVideoUrl(localUrl);
       setVideoReady(true);
+      setAutoPlayAfterDownload(true);
     } catch (e) {
       setVideoMessage('');
       setError(errMessage(e, 'Video belum dapat diunduh.'));
