@@ -187,15 +187,17 @@ export default function ILS({ onTitleChange, onBackHandlerChange }: { onTitleCha
     <div className="stack ils-page">
       {selected ? (
         <>
-          <section className="ils-detail">
-            <span className="ils-kicker">{categories.find(item => item.id === selected.kategori)?.label || 'Materi ILS'}</span>
-            <h2>{selected.judul}</h2>
-            {selected.ringkasan && <p className="ils-summary">{selected.ringkasan}</p>}
-            {selected.isi_arab && <div className="ils-content-block"><h3>Bacaan Arab</h3><p className="ils-arabic" dir="rtl" lang="ar">{selected.isi_arab}</p></div>}
-            {selected.isi_latin && <div className="ils-content-block"><h3>Bacaan Latin</h3><p className="ils-latin">{selected.isi_latin}</p></div>}
-            {selected.terjemahan && <div className="ils-content-block"><h3>Terjemahan</h3><p>{selected.terjemahan}</p></div>}
-            {selected.penjelasan && <div className="ils-content-block"><h3>Penjelasan dan Praktik</h3><p>{selected.penjelasan}</p></div>}
-          </section>
+          {selected.judul !== 'Bacaan Doa Iftitah' && (
+            <section className="ils-detail">
+              <span className="ils-kicker">{categories.find(item => item.id === selected.kategori)?.label || 'Materi ILS'}</span>
+              <h2>{selected.judul}</h2>
+              {selected.ringkasan && <p className="ils-summary">{selected.ringkasan}</p>}
+              {selected.isi_arab && <div className="ils-content-block"><h3>Bacaan Arab</h3><p className="ils-arabic" dir="rtl" lang="ar">{selected.isi_arab}</p></div>}
+              {selected.isi_latin && <div className="ils-content-block"><h3>Bacaan Latin</h3><p className="ils-latin">{selected.isi_latin}</p></div>}
+              {selected.terjemahan && <div className="ils-content-block"><h3>Terjemahan</h3><p>{selected.terjemahan}</p></div>}
+              {selected.penjelasan && <div className="ils-content-block"><h3>Penjelasan dan Praktik</h3><p>{selected.penjelasan}</p></div>}
+            </section>
+          )}
           {(selected.audio_path || selected.video_path || selected.video_url) && (
             <section className="card ils-media-card">
               <h3>Media Pembelajaran</h3>
