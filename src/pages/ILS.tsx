@@ -200,7 +200,7 @@ export default function ILS({ onTitleChange, onBackHandlerChange }: { onTitleCha
           )}
           {(selected.audio_path || selected.video_path || selected.video_url) && (
             <section className="card ils-media-card">
-              <h3>Media Pembelajaran</h3>
+              <h3>{selected.judul === 'Bacaan Doa Iftitah' ? 'Video Bacaan Doa Iftitah 1' : 'Media Pembelajaran'}</h3>
               {mediaLoading && <p className="ils-muted"><LoaderCircle className="spin" size={16} /> Menyiapkan media…</p>}
               {selected.audio_path && mediaUrls.audio && <div className="ils-media-item"><span className="ils-media-icon"><Headphones size={19} /></span><div><b>Audio</b><audio controls preload="none" src={mediaUrls.audio}>Browser tidak mendukung pemutar audio.</audio></div></div>}
               {selected.video_path && mediaUrls.video && <div className="ils-media-item ils-video-item"><span className="ils-media-icon"><Video size={19} /></span><div><b>Video</b><video ref={videoRef} controls playsInline preload="none" src={videoUrl || mediaUrls.video} onPlay={event => { if (!videoReady) { event.currentTarget.pause(); void prepareVideo(); } }}>Browser tidak mendukung pemutar video.</video>{videoDownloading && <div className="ils-video-download" role="status"><span>Mengunduh konten…</span><div className="ils-video-progress"><span className={videoProgress === null ? 'indeterminate' : ''} style={videoProgress === null ? undefined : { width: `${videoProgress}%` }} /></div>{videoProgress !== null && <small>{videoProgress}%</small>}</div>}{videoMessage && !videoDownloading && <small className="ils-video-message" role="status">{videoMessage}</small>}</div></div>}
