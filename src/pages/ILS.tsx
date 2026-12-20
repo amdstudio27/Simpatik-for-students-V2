@@ -12,6 +12,115 @@ const categories: { id: IlsCategory; label: string; description: string }[] = [
   { id: 'doa', label: 'Doa', description: 'Doa dalam kehidupan sehari-hari' },
 ];
 
+
+function IlsAdditionalVideoCard({ material }: { material: IlsMaterial }) {
+  const [mediaUrl, setMediaUrl] = useState('');
+  const [videoUrl, setVideoUrl] = useState('');
+  const [ready, setReady] = useState(false);
+  const [loading, setLoading] = useState(true);
+  const [downloading, setDownloading] = useState(false);
+  const [progress, setProgress] = useState<number | null>(0);
+  const [message, setMessage] = useState('');
+  const [error, setError] = useState('');
+  const videoRef = useRef<HTMLVideoElement>(null);
+  const objectUrl = useRef('');
+
+  useEffect(() => {
+    let active = true;
+    const resolveVideo = async () => {
+      try {
+        const [signedUrl, cached] = await Promise.all([
+          material.video_path ? createIlsMediaUrl(material.video_path) : Promise.resolve(''),
+          material.video_path ? getCachedIlsVideo(`${material.id}:${material.video_path}`) : Promise.resolve(null),
+        ]);
+        if (!active) return;
+        setMediaUrl(signedUrl);
+        if (cached) {
+          const localUrl = URL.createObjectURL(cached);
+          objectUrl.current = localUrl;
+          setVideoUrl(localUrl);
+          setReady(true);
+          setMessage('Video tersimpan di perangkat. Tekan Play untuk memutar.');
+        }
+      } catch (e) {
+        if (active) setError(errMessage(e, 'Video belum dapat dibuka.'));
+      } finally {
+        if (active) setLoading(false);
+      }
+    };
+    void resolveVideo();
+    return () => {
+      active = false;
+      if (objectUrl.current) URL.revokeObjectURL(objectUrl.current);
+      objectUrl.current = '';
+    };
+  }, [material.id, material.video_path]);
+
+  const prepareVideo = async () => {
+    if (!material.video_path || downloading || ready) return;
+    setDownloading(true);
+    setProgress(0);
+    setMessage('Mengunduh konten…');
+    setError('');
+    try {
+      const cacheKey = `${material.id}:${material.video_path}`;
+      let blob = await getCachedIlsVideo(cacheKey);
+      if (!blob) {
+        const response = await fetch(mediaUrl || await createIlsMediaUrl(material.video_path));
+        if (!response.ok) throw new Error('Unduhan video gagal. Periksa koneksi lalu coba lagi.');
+        const total = Number(response.headers.get('content-length')) || 0;
+        if (response.body) {
+          const reader = response.body.getReader();
+          const chunks: ArrayBuffer[] = [];
+          let received = 0;
+          while (true) {
+            const { done, value } = await reader.read();
+            if (done) break;
+            const chunkCopy = new Uint8Array(value.byteLength);
+            chunkCopy.set(value);
+            chunks.push(chunkCopy.buffer);
+            received += value.byteLength;
+            setProgress(total > 0 ? Math.min(100, Math.round((received / total) * 100)) : null);
+          }
+          blob = new Blob(chunks, { type: response.headers.get('content-type') || 'video/mp4' });
+        } else {
+          blob = await response.blob();
+          setProgress(100);
+        }
+        try {
+          await cacheIlsVideo(cacheKey, blob);
+          setMessage('Unduhan selesai. Video diputar dan disimpan di perangkat.');
+        } catch {
+          setMessage('Unduhan selesai. Video siap diputar, tetapi tidak dapat disimpan secara lokal.');
+        }
+      } else {
+        setProgress(100);
+        setMessage('Video dimuat dari penyimpanan perangkat.');
+      }
+      if (objectUrl.current) URL.revokeObjectURL(objectUrl.current);
+      const localUrl = URL.createObjectURL(blob);
+      objectUrl.current = localUrl;
+      setVideoUrl(localUrl);
+      setReady(true);
+      window.setTimeout(() => { void videoRef.current?.play().catch(() => undefined); }, 0);
+    } catch (e) {
+      setMessage('');
+      setError(errMessage(e, 'Video belum dapat diunduh.'));
+    } finally {
+      setDownloading(false);
+    }
+  };
+
+  return (
+    <section className="card ils-media-card">
+      <h3>Video Bacaan Doa Iftitah 2</h3>
+      {loading && <p className="ils-muted"><LoaderCircle className="spin" size={16} /> Menyiapkan media…</p>}
+      {mediaUrl && <div className="ils-media-item ils-video-item"><span className="ils-media-icon"><Video size={19} /></span><div><b>Video</b><video ref={videoRef} controls playsInline preload="none" src={videoUrl || mediaUrl} onPlay={event => { if (!ready) { event.currentTarget.pause(); void prepareVideo(); } }}>Browser tidak mendukung pemutar video.</video>{downloading && <div className="ils-video-download" role="status"><span>Mengunduh konten…</span><div className="ils-video-progress"><span className={progress === null ? 'indeterminate' : ''} style={progress === null ? undefined : { width: `${progress}%` }} /></div>{progress !== null && <small>{progress}%</small>}</div>}{message && !downloading && <small className="ils-video-message" role="status">{message}</small>}</div></div>}
+      {error && <p className="msg err" role="alert">{error}</p>}
+    </section>
+  );
+}
+
 export default function ILS({ onTitleChange, onBackHandlerChange }: { onTitleChange: (title: string) => void; onBackHandlerChange: (handler: (() => void) | null) => void }) {
   const [materials, setMaterials] = useState<IlsMaterial[]>([]);
   const [category, setCategory] = useState<IlsCategory>('dzikir');
@@ -98,7 +207,7 @@ export default function ILS({ onTitleChange, onBackHandlerChange }: { onTitleCha
   }, [autoPlayAfterDownload, videoReady, videoUrl]);
 
   const visibleMaterials = useMemo(
-    () => materials.filter(item => item.kategori === category),
+    () => materials.filter(item => item.kategori === category && item.judul !== 'Bacaan Doa Iftitah 2'),
     [materials, category],
   );
 
@@ -206,6 +315,9 @@ export default function ILS({ onTitleChange, onBackHandlerChange }: { onTitleCha
               {selected.video_path && mediaUrls.video && <div className="ils-media-item ils-video-item"><span className="ils-media-icon"><Video size={19} /></span><div><b>Video</b><video ref={videoRef} controls playsInline preload="none" src={videoUrl || mediaUrls.video} onPlay={event => { if (!videoReady) { event.currentTarget.pause(); void prepareVideo(); } }}>Browser tidak mendukung pemutar video.</video>{videoDownloading && <div className="ils-video-download" role="status"><span>Mengunduh konten…</span><div className="ils-video-progress"><span className={videoProgress === null ? 'indeterminate' : ''} style={videoProgress === null ? undefined : { width: `${videoProgress}%` }} /></div>{videoProgress !== null && <small>{videoProgress}%</small>}</div>}{videoMessage && !videoDownloading && <small className="ils-video-message" role="status">{videoMessage}</small>}</div></div>}
               {selected.video_url && <a className="ils-external-video" href={selected.video_url} target="_blank" rel="noreferrer"><ExternalLink size={17} /> Tonton video pembelajaran</a>}
             </section>
+          )}
+          {selected.judul === 'Bacaan Doa Iftitah' && materials.find(item => item.judul === 'Bacaan Doa Iftitah 2' && item.kategori === selected.kategori && item.video_path) && (
+            <IlsAdditionalVideoCard material={materials.find(item => item.judul === 'Bacaan Doa Iftitah 2' && item.kategori === selected.kategori && item.video_path)!} />
           )}
           {error && <p className="msg err" role="alert">{error}</p>}
         </>
