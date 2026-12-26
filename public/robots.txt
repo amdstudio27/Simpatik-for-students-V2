@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://students.smpialwasi-maros.sch.id/sitemap.xml
