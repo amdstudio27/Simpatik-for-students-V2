@@ -113,7 +113,7 @@ function IlsAdditionalVideoCard({ material }: { material: IlsMaterial }) {
 
   return (
     <section className="card ils-media-card">
-      <h3>Video Bacaan Doa Iftitah 2</h3>
+      <h3>{material.judul === 'Bacaan Doa Iftitah' ? 'Video Bacaan Doa Iftitah 1' : 'Video Bacaan Doa Iftitah 2'}</h3>
       {loading && <p className="ils-muted"><LoaderCircle className="spin" size={16} /> Menyiapkan media…</p>}
       {mediaUrl && <div className="ils-media-item ils-video-item"><span className="ils-media-icon"><Video size={19} /></span><div><b>Video</b><video ref={videoRef} controls playsInline preload="none" src={videoUrl || mediaUrl} onPlay={event => { if (!ready) { event.currentTarget.pause(); void prepareVideo(); } }}>Browser tidak mendukung pemutar video.</video>{downloading && <div className="ils-video-download" role="status"><span>Mengunduh konten…</span><div className="ils-video-progress"><span className={progress === null ? 'indeterminate' : ''} style={progress === null ? undefined : { width: `${progress}%` }} /></div>{progress !== null && <small>{progress}%</small>}</div>}{message && !downloading && <small className="ils-video-message" role="status">{message}</small>}</div></div>}
       {error && <p className="msg err" role="alert">{error}</p>}
@@ -336,6 +336,16 @@ export default function ILS({ onTitleChange, onBackHandlerChange }: { onTitleCha
           </div>
           {error ? (
             <section className="card ils-empty"><p className="msg err">{error}</p><button className="btn-outline block" type="button" onClick={() => void load()}><RefreshCw size={17} /> Coba Lagi</button></section>
+          ) : category === 'bacaan_salat' ? (
+            materials.some(item => item.kategori === 'bacaan_salat' && item.video_path) ? (
+              <div className="stack">
+                {materials.filter(item => item.kategori === 'bacaan_salat' && item.video_path).map(item => (
+                  <IlsAdditionalVideoCard key={item.id} material={item} />
+                ))}
+              </div>
+            ) : (
+              <section className="card ils-empty"><BookOpen size={28} /><b>Video Belum Tersedia</b><p>Video Bacaan Salat belum tersedia.</p></section>
+            )
           ) : visibleMaterials.length ? (
             <section className="card ils-material-list">
               <div className="ils-list-heading"><b>{categories.find(item => item.id === category)?.label}</b><span>{visibleMaterials.length} materi</span></div>
