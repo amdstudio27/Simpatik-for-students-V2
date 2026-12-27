@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useRef, useState } from 'react';
+import { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { ArrowLeft, Bell, CalendarDays, Camera, House, LoaderCircle, LogOut, MessageSquareText, MoreVertical, Moon, Sun, UserRound } from 'lucide-react';
 import type { ChangeEvent } from 'react';
 import type { LucideIcon } from 'lucide-react';
@@ -66,6 +66,35 @@ async function compressAvatar(file: File): Promise<string> {
     reader.onerror = () => reject(new Error('Foto Belum Dapat Disimpan.'));
     reader.readAsDataURL(blob);
   });
+}
+
+/* Nama selalu satu baris: huruf diperkecil sampai muat. */
+function FitName({ name }: { name: string }) {
+  const ref = useRef<HTMLHeadingElement>(null);
+
+  useLayoutEffect(() => {
+    const element = ref.current;
+    if (!element) return;
+    let active = true;
+    const fit = () => {
+      if (!active) return;
+      element.style.fontSize = '';
+      let size = parseFloat(getComputedStyle(element).fontSize);
+      while (size > 11 && element.scrollWidth > element.clientWidth) {
+        size -= 0.5;
+        element.style.fontSize = `${size}px`;
+      }
+    };
+    fit();
+    void document.fonts?.ready.then(fit);
+    window.addEventListener('resize', fit);
+    return () => {
+      active = false;
+      window.removeEventListener('resize', fit);
+    };
+  }, [name]);
+
+  return <h1 ref={ref} title={name}>{name}</h1>;
 }
 
 export default function App() {
@@ -223,7 +252,7 @@ export default function App() {
                   <span className="student-avatar-camera"><Camera size={12} /></span>
                 </button>
                 <div className="topbar-identity">
-                  <h1 title={student.name}>{student.name}</h1>
+                  <FitName name={student.name} />
                   <span>{student.className}</span>
                   {photoError && <small className="topbar-photo-error">{photoError}</small>}
                 </div>
