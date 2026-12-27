@@ -73,12 +73,16 @@
   transform: translateY(-50%);
 }
 
-/* Nama pengguna pada Top Bar Home diperbesar, maksimal dua baris. */
+/* Nama pengguna pada Top Bar Home: satu baris, ukuran awal besar.
+   Komponen FitName memperkecilnya bila tidak muat. */
 #root .shell:has(.home-page) .student-topbar .home-topbar-main .topbar-identity h1 {
-  display: -webkit-box;
-  -webkit-box-orient: vertical;
-  -webkit-line-clamp: 2;
-  white-space: normal;
+  min-width: 0;
+  white-space: nowrap;
   font-size: clamp(17px, 5.2vw, 22px);
   line-height: 1.2;
+}
+
+/* Kelas pada Top Bar Home diperbesar. */
+#root .shell:has(.home-page) .student-topbar .home-topbar-main .topbar-identity span {
+  font-size: clamp(13px, 3.8vw, 16px);
 }
