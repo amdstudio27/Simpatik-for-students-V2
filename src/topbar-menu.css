@@ -72,3 +72,13 @@
   right: -36px;
   transform: translateY(-50%);
 }
+
+/* Nama pengguna pada Top Bar Home diperbesar, maksimal dua baris. */
+#root .shell:has(.home-page) .student-topbar .home-topbar-main .topbar-identity h1 {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  white-space: normal;
+  font-size: clamp(17px, 5.2vw, 22px);
+  line-height: 1.2;
+}
