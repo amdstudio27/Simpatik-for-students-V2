@@ -12,6 +12,11 @@ const categories: { id: IlsCategory; label: string; description: string }[] = [
   { id: 'doa', label: 'Doa', description: 'Doa dalam kehidupan sehari-hari' },
 ];
 
+function pauseOtherIlsVideos(activeVideo: HTMLVideoElement) {
+  document.querySelectorAll<HTMLVideoElement>('.ils-page video').forEach(video => {
+    if (video !== activeVideo && !video.paused) video.pause();
+  });
+}
 
 function IlsAdditionalVideoCard({ material }: { material: IlsMaterial }) {
   const [mediaUrl, setMediaUrl] = useState('');
@@ -115,7 +120,7 @@ function IlsAdditionalVideoCard({ material }: { material: IlsMaterial }) {
     <section className="card ils-media-card">
       <h3>{material.judul === 'Bacaan Doa Iftitah' ? 'Video Bacaan Doa Iftitah 1' : 'Video Bacaan Doa Iftitah 2'}</h3>
       {loading && <p className="ils-muted"><LoaderCircle className="spin" size={16} /> Menyiapkan media…</p>}
-      {mediaUrl && <div className="ils-media-item ils-video-item"><span className="ils-media-icon"><Video size={19} /></span><div><b>Video</b><video ref={videoRef} controls playsInline preload="none" src={videoUrl || mediaUrl} onPlay={event => { if (!ready) { event.currentTarget.pause(); void prepareVideo(); } }}>Browser tidak mendukung pemutar video.</video>{downloading && <div className="ils-video-download" role="status"><span>Mengunduh konten…</span><div className="ils-video-progress"><span className={progress === null ? 'indeterminate' : ''} style={progress === null ? undefined : { width: `${progress}%` }} /></div>{progress !== null && <small>{progress}%</small>}</div>}{message && !downloading && <small className="ils-video-message" role="status">{message}</small>}</div></div>}
+      {mediaUrl && <div className="ils-media-item ils-video-item"><span className="ils-media-icon"><Video size={19} /></span><div><b>Video</b><video ref={videoRef} controls playsInline preload="none" src={videoUrl || mediaUrl} onPlay={event => { pauseOtherIlsVideos(event.currentTarget); if (!ready) { event.currentTarget.pause(); void prepareVideo(); } }}>Browser tidak mendukung pemutar video.</video>{downloading && <div className="ils-video-download" role="status"><span>Mengunduh konten…</span><div className="ils-video-progress"><span className={progress === null ? 'indeterminate' : ''} style={progress === null ? undefined : { width: `${progress}%` }} /></div>{progress !== null && <small>{progress}%</small>}</div>}{message && !downloading && <small className="ils-video-message" role="status">{message}</small>}</div></div>}
       {error && <p className="msg err" role="alert">{error}</p>}
     </section>
   );
@@ -312,7 +317,7 @@ export default function ILS({ onTitleChange, onBackHandlerChange }: { onTitleCha
               <h3>{selected.judul === 'Bacaan Doa Iftitah' ? 'Video Bacaan Doa Iftitah 1' : 'Media Pembelajaran'}</h3>
               {mediaLoading && <p className="ils-muted"><LoaderCircle className="spin" size={16} /> Menyiapkan media…</p>}
               {selected.audio_path && mediaUrls.audio && <div className="ils-media-item"><span className="ils-media-icon"><Headphones size={19} /></span><div><b>Audio</b><audio controls preload="none" src={mediaUrls.audio}>Browser tidak mendukung pemutar audio.</audio></div></div>}
-              {selected.video_path && mediaUrls.video && <div className="ils-media-item ils-video-item"><span className="ils-media-icon"><Video size={19} /></span><div><b>Video</b><video ref={videoRef} controls playsInline preload="none" src={videoUrl || mediaUrls.video} onPlay={event => { if (!videoReady) { event.currentTarget.pause(); void prepareVideo(); } }}>Browser tidak mendukung pemutar video.</video>{videoDownloading && <div className="ils-video-download" role="status"><span>Mengunduh konten…</span><div className="ils-video-progress"><span className={videoProgress === null ? 'indeterminate' : ''} style={videoProgress === null ? undefined : { width: `${videoProgress}%` }} /></div>{videoProgress !== null && <small>{videoProgress}%</small>}</div>}{videoMessage && !videoDownloading && <small className="ils-video-message" role="status">{videoMessage}</small>}</div></div>}
+              {selected.video_path && mediaUrls.video && <div className="ils-media-item ils-video-item"><span className="ils-media-icon"><Video size={19} /></span><div><b>Video</b><video ref={videoRef} controls playsInline preload="none" src={videoUrl || mediaUrls.video} onPlay={event => { pauseOtherIlsVideos(event.currentTarget); if (!videoReady) { event.currentTarget.pause(); void prepareVideo(); } }}>Browser tidak mendukung pemutar video.</video>{videoDownloading && <div className="ils-video-download" role="status"><span>Mengunduh konten…</span><div className="ils-video-progress"><span className={videoProgress === null ? 'indeterminate' : ''} style={videoProgress === null ? undefined : { width: `${videoProgress}%` }} /></div>{videoProgress !== null && <small>{videoProgress}%</small>}</div>}{videoMessage && !videoDownloading && <small className="ils-video-message" role="status">{videoMessage}</small>}</div></div>}
               {selected.video_url && <a className="ils-external-video" href={selected.video_url} target="_blank" rel="noreferrer"><ExternalLink size={17} /> Tonton video pembelajaran</a>}
             </section>
           )}
