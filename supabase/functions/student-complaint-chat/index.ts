@@ -4,7 +4,7 @@ const json=(body:unknown,status=200)=>new Response(JSON.stringify(body),{status,
 Deno.serve(async req=>{
  if(req.method==='OPTIONS')return new Response('ok',{headers:cors});
  if(req.method!=='POST')return json({error:'Metode tidak didukung.'},405);
- const url=Deno.env.get('SUPABASE_URL'),key=Deno.env.get('SUPABASE_SERVICE_ROLE_KEY'),jwt=(req.headers.get('authorization')||'').replace(/^Bearer\\s+/i,'');
+ const url=Deno.env.get('SUPABASE_URL'),key=Deno.env.get('SUPABASE_SERVICE_ROLE_KEY'),jwt=(req.headers.get('authorization')||'').replace(/^Bearer\s+/i,'');
  if(!url||!key||!jwt)return json({error:'Sesi siswa tidak tersedia.'},401);
  const db=createClient(url,key,{auth:{persistSession:false,autoRefreshToken:false}});
  const {data:auth,error:authError}=await db.auth.getUser(jwt),user=auth.user,id=Number(user?.app_metadata?.siswa_id);
