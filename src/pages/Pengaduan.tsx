@@ -73,7 +73,7 @@ export default function Pengaduan() {
   async function submit(e: FormEvent<HTMLFormElement>) {
     e.preventDefault();
     if (!category || rahasia === null || description.trim().length < 10) {
-      setError('Pilih kategori dan sifat laporan, lalu isi uraian kejadian minimal 10 karakter.');
+      setError('Lengkapi laporan terlebih dahulu: pilih kategori pengaduan, tentukan sifat laporan, dan isi uraian kejadian minimal 10 karakter.');
       return;
     }
     setSending(true);
@@ -116,7 +116,7 @@ export default function Pengaduan() {
             </section>
           </div>
         )}
-        <form className="complaint-form" onSubmit={submit}>
+        <form className="complaint-form" noValidate onSubmit={submit}>
           <label className="profile-field">
             <span>Kategori Pengaduan</span>
             <select value={category} onChange={e => setCategory(e.target.value)} required>
@@ -193,7 +193,7 @@ export default function Pengaduan() {
               <input value={location} onChange={e => setLocation(e.target.value)} maxLength={200} placeholder="Contoh: Ruang Kelas" />
             </label>
           </div>
-          <button className="btn-primary block" type="submit" disabled={sending || !category || rahasia === null || description.trim().length < 10}>
+          <button className="btn-primary block" type="submit" disabled={sending}>
             {sending ? <LoaderCircle className="spin" size={20} /> : <Send size={20} />}
             {sending ? 'Mengirim Laporan…' : 'Kirim Pengaduan'}
           </button>
