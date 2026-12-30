@@ -919,3 +919,32 @@ button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible
 .shell[data-theme="dark"] .complaint-privacy label { color:#dbe7f8; }
 .shell[data-theme="dark"] .shell::after { background:#0b1220 !important; }
 .shell[data-theme="dark"] .bottomnav button.on { color:#a9c8ff !important; background:#1d3558 !important; }
+
+
+/* Kalender khusus pada formulir pengaduan siswa. */
+.complaint-date-wrap{position:relative}
+.complaint-date-trigger{display:flex;align-items:center;gap:10px;width:100%;min-height:46px;padding:11px 13px;border:1px solid #DCE4F0;border-radius:12px;background:#fff;color:#64748b;text-align:left;font-size:13px;font-weight:600}
+.complaint-date-trigger svg{flex:none;color:#2458c6}
+.complaint-date-trigger span{flex:1}
+.complaint-calendar{position:absolute;z-index:20;top:calc(100% + 7px);left:0;width:min(100%,350px);padding:13px;border:1px solid #dce4f0;border-radius:16px;background:#fff;box-shadow:0 16px 40px rgba(20,39,75,.16)}
+.complaint-calendar-head{display:grid;grid-template-columns:38px 1fr 38px;align-items:center;gap:8px;margin-bottom:12px}
+.complaint-calendar-head b{text-align:center;color:#17233b;font-size:13px;font-weight:800}
+.complaint-calendar-head button{display:grid;place-items:center;width:36px;height:36px;border:0;border-radius:10px;background:#eff4ff;color:#2458c6}
+.complaint-calendar-head button:disabled{opacity:.35;cursor:not-allowed}
+.complaint-calendar-grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px}
+.complaint-calendar-weekdays{margin-bottom:5px}
+.complaint-calendar-weekdays span{display:grid;place-items:center;height:29px;color:#8491a6;font-size:10px;font-weight:800}
+.complaint-calendar-day{display:grid;place-items:center;min-width:0;aspect-ratio:1;border:0;border-radius:10px;background:transparent;color:#263650;font-size:12px;font-weight:650}
+.complaint-calendar-day:hover:not(:disabled){background:#edf3ff;color:#2458c6}
+.complaint-calendar-day.today{box-shadow:inset 0 0 0 1px #8aa9e8}
+.complaint-calendar-day.selected{background:#2458c6;color:#fff;box-shadow:none}
+.complaint-calendar-day:disabled{color:#c4ccd8;cursor:not-allowed}
+.complaint-calendar-foot{display:flex;justify-content:space-between;gap:8px;margin-top:11px;padding-top:10px;border-top:1px solid #edf1f7}
+.complaint-calendar-foot button{padding:6px 8px;border:0;border-radius:8px;background:transparent;color:#2458c6;font-size:11px;font-weight:750}
+.shell[data-theme="dark"] .complaint-date-trigger,.shell[data-theme="dark"] .complaint-calendar{border-color:#344761;background:#0f1b2d;color:#dbe7f8}
+.shell[data-theme="dark"] .complaint-calendar-head b,.shell[data-theme="dark"] .complaint-calendar-day{color:#dbe7f8}
+.shell[data-theme="dark"] .complaint-calendar-head button{background:#1b3151;color:#a9c8ff}
+.shell[data-theme="dark"] .complaint-calendar-day:hover:not(:disabled){background:#203b62;color:#fff}
+.shell[data-theme="dark"] .complaint-calendar-day.selected{background:#356dc4;color:#fff}
+.shell[data-theme="dark"] .complaint-calendar-day:disabled{color:#52637b}
+.shell[data-theme="dark"] .complaint-calendar-foot{border-color:#293a52}
