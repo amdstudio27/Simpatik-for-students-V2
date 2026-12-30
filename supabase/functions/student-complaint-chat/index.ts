@@ -9,6 +9,8 @@ Deno.serve(async req=>{
  const db=createClient(url,key,{auth:{persistSession:false,autoRefreshToken:false}});
  const {data:auth,error:authError}=await db.auth.getUser(jwt),user=auth.user,id=Number(user?.app_metadata?.siswa_id);
  if(authError||!user||user.app_metadata?.peran!=='siswa'||!Number.isSafeInteger(id)||id<=0)return json({error:'Akses hanya untuk akun siswa terverifikasi.'},403);
+ const {data:student,error:studentError}=await db.from('siswa').select('id,status').eq('id',id).maybeSingle();
+ if(studentError||!student||student.status!=='disetujui')return json({error:'Akun siswa belum aktif atau tidak disetujui.'},403);
  let body:Record<string,unknown>;try{body=await req.json();}catch{return json({error:'Permintaan tidak valid.'},400);}
  const action=String(body.action||'');
  if(action==='list'){
