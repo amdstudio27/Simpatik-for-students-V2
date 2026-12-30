@@ -106,7 +106,16 @@ export default function Pengaduan() {
           <span>Pilih kategori pengaduan, lalu ceritakan kejadian dengan jelas.</span>
         </div>
         {error && <p className="msg err"><AlertCircle size={18} />{error}</p>}
-        {success && <p className="msg ok"><CheckCircle2 size={18} />{success}</p>}
+        {success && (
+          <div className="complaint-success-overlay" onClick={() => setSuccess('')}>
+            <section className="complaint-success-dialog" role="dialog" aria-modal="true" aria-labelledby="complaint-success-title" onClick={e => e.stopPropagation()}>
+              <div className="complaint-success-icon"><CheckCircle2 size={34} /></div>
+              <h2 id="complaint-success-title">Pengaduan Anda Telah Terkirim</h2>
+              <p>{success}</p>
+              <button className="btn-primary block" type="button" onClick={() => setSuccess('')}>Tutup</button>
+            </section>
+          </div>
+        )}
         <form className="complaint-form" onSubmit={submit}>
           <label className="profile-field">
             <span>Kategori Pengaduan</span>

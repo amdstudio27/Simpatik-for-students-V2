@@ -926,6 +926,15 @@ button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible
 .complaint-date-trigger{display:flex;align-items:center;gap:10px;width:100%;min-height:46px;padding:11px 13px;border:1px solid #DCE4F0;border-radius:12px;background:#fff;color:#64748b;text-align:left;font-size:13px;font-weight:600}
 .complaint-date-trigger svg{flex:none;color:#2458c6}
 .complaint-date-trigger span{flex:1}
+.complaint-success-overlay{position:fixed;inset:0;z-index:110;display:grid;place-items:center;padding:24px 16px max(24px,env(safe-area-inset-bottom));background:rgba(9,20,40,.56);backdrop-filter:blur(3px)}
+.complaint-success-dialog{width:min(100%,360px);display:grid;justify-items:center;gap:14px;padding:26px 22px;border:1px solid #dce4f0;border-radius:22px;background:#fff;text-align:center;box-shadow:0 24px 70px rgba(8,20,44,.3)}
+.complaint-success-icon{width:64px;height:64px;display:grid;place-items:center;border-radius:50%;background:#e8f7ee;color:#16834a}
+.complaint-success-dialog h2{margin:0;color:#17233b;font-size:19px;line-height:1.4;font-weight:800}
+.complaint-success-dialog p{margin:0;color:#52627a;font-size:13px;line-height:1.6}
+.shell[data-theme="dark"] .complaint-success-dialog{border-color:#344761;background:#0f1b2d}
+.shell[data-theme="dark"] .complaint-success-dialog h2{color:#e4edfa}
+.shell[data-theme="dark"] .complaint-success-dialog p{color:#aebed4}
+.shell[data-theme="dark"] .complaint-success-icon{background:#153b30;color:#6ee7a8}
 .complaint-calendar-overlay{position:fixed;inset:0;z-index:100;display:grid;place-items:center;padding:24px 16px max(24px,env(safe-area-inset-bottom));background:rgba(9,20,40,.52);backdrop-filter:blur(3px)}
 .complaint-calendar{position:relative;width:min(100%,360px);max-height:calc(100dvh - 48px);overflow-y:auto;overscroll-behavior:contain;padding:16px;border:1px solid #dce4f0;border-radius:20px;background:#fff;box-shadow:0 24px 70px rgba(8,20,44,.28);}
 .complaint-calendar-head{display:grid;grid-template-columns:38px 1fr 38px;align-items:center;gap:8px;margin-bottom:12px}
