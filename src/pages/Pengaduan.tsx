@@ -1,5 +1,4 @@
 import { useState } from 'react';
-import PengaduanRiwayat from '../components/PengaduanRiwayat';
 import type { FormEvent } from 'react';
 import { AlertCircle, CalendarDays, CheckCircle2, ChevronLeft, ChevronRight, LoaderCircle, Send } from 'lucide-react';
 import { callFn, errMessage } from '../lib/supabase';
@@ -36,7 +35,6 @@ function formatDate(value: string) {
 }
 
 export default function Pengaduan() {
-  const [activeMenu, setActiveMenu] = useState<'buat' | 'riwayat'>('buat');
   const [category, setCategory] = useState('');
   const [description, setDescription] = useState('');
   const [eventDate, setEventDate] = useState('');
@@ -102,11 +100,6 @@ export default function Pengaduan() {
 
   return (
     <div className="stack">
-      <div className="complaint-menu-tabs" role="tablist" aria-label="Menu pengaduan">
-        <button type="button" role="tab" aria-selected={activeMenu === 'buat'} className={activeMenu === 'buat' ? 'active' : ''} onClick={() => setActiveMenu('buat')}>Buat Pengaduan</button>
-        <button type="button" role="tab" aria-selected={activeMenu === 'riwayat'} className={activeMenu === 'riwayat' ? 'active' : ''} onClick={() => setActiveMenu('riwayat')}>Riwayat Pengaduan</button>
-      </div>
-      {activeMenu === 'buat' && (
       <section className="card">
         <div className="profile-section-title">
           <b>Buat Laporan Pengaduan</b>
@@ -206,8 +199,6 @@ export default function Pengaduan() {
           </button>
         </form>
       </section>
-      )}
-      {activeMenu === 'riwayat' && <PengaduanRiwayat />}
     </div>
   );
 }
