@@ -140,38 +140,40 @@ export default function Pengaduan() {
                   <span>{eventDate ? formatDate(eventDate) : 'Pilih Tanggal Kejadian'}</span>
                 </button>
                 {calendarOpen && (
-                  <div className="complaint-calendar" role="dialog" aria-label="Pilih tanggal kejadian">
-                    <div className="complaint-calendar-head">
-                      <button type="button" aria-label="Bulan sebelumnya" onClick={() => setVisibleMonth(new Date(visibleMonth.getFullYear(), visibleMonth.getMonth() - 1, 1))}><ChevronLeft size={19} /></button>
-                      <b>{monthLabel}</b>
-                      <button type="button" aria-label="Bulan berikutnya" disabled={!canGoNextMonth} onClick={() => setVisibleMonth(new Date(visibleMonth.getFullYear(), visibleMonth.getMonth() + 1, 1))}><ChevronRight size={19} /></button>
-                    </div>
-                    <div className="complaint-calendar-grid complaint-calendar-weekdays">
-                      {weekdays.map(day => <span key={day}>{day}</span>)}
-                    </div>
-                    <div className="complaint-calendar-grid complaint-calendar-days">
-                      {calendarCells.map((date, index) => {
-                        if (!date) return <span className="complaint-calendar-blank" key={'blank-' + index} />;
-                        const value = localDateKey(date);
-                        const isSelected = value === eventDate;
-                        const isToday = value === today;
-                        return (
-                          <button
-                            type="button"
-                            key={value}
-                            className={['complaint-calendar-day', isSelected ? 'selected' : '', isToday ? 'today' : ''].filter(Boolean).join(' ')}
-                            disabled={value > today}
-                            aria-pressed={isSelected}
-                            onClick={() => { setEventDate(value); setCalendarOpen(false); }}
-                          >
-                            {date.getDate()}
-                          </button>
-                        );
-                      })}
-                    </div>
-                    <div className="complaint-calendar-foot">
-                      <button type="button" onClick={() => { setEventDate(''); setCalendarOpen(false); }}>Hapus Tanggal</button>
-                      <button type="button" onClick={() => { setVisibleMonth(new Date(now.getFullYear(), now.getMonth(), 1)); setEventDate(today); setCalendarOpen(false); }}>Hari Ini</button>
+                  <div className="complaint-calendar-overlay" onClick={() => setCalendarOpen(false)}>
+                    <div className="complaint-calendar" role="dialog" aria-modal="true" aria-label="Pilih tanggal kejadian" onClick={e => e.stopPropagation()}>
+                      <div className="complaint-calendar-head">
+                        <button type="button" aria-label="Bulan sebelumnya" onClick={() => setVisibleMonth(new Date(visibleMonth.getFullYear(), visibleMonth.getMonth() - 1, 1))}><ChevronLeft size={19} /></button>
+                        <b>{monthLabel}</b>
+                        <button type="button" aria-label="Bulan berikutnya" disabled={!canGoNextMonth} onClick={() => setVisibleMonth(new Date(visibleMonth.getFullYear(), visibleMonth.getMonth() + 1, 1))}><ChevronRight size={19} /></button>
+                      </div>
+                      <div className="complaint-calendar-grid complaint-calendar-weekdays">
+                        {weekdays.map(day => <span key={day}>{day}</span>)}
+                      </div>
+                      <div className="complaint-calendar-grid complaint-calendar-days">
+                        {calendarCells.map((date, index) => {
+                          if (!date) return <span className="complaint-calendar-blank" key={'blank-' + index} />;
+                          const value = localDateKey(date);
+                          const isSelected = value === eventDate;
+                          const isToday = value === today;
+                          return (
+                            <button
+                              type="button"
+                              key={value}
+                              className={['complaint-calendar-day', isSelected ? 'selected' : '', isToday ? 'today' : ''].filter(Boolean).join(' ')}
+                              disabled={value > today}
+                              aria-pressed={isSelected}
+                              onClick={() => { setEventDate(value); setCalendarOpen(false); }}
+                            >
+                              {date.getDate()}
+                            </button>
+                          );
+                        })}
+                      </div>
+                      <div className="complaint-calendar-foot">
+                        <button type="button" onClick={() => { setEventDate(''); setCalendarOpen(false); }}>Hapus Tanggal</button>
+                        <button type="button" onClick={() => { setVisibleMonth(new Date(now.getFullYear(), now.getMonth(), 1)); setEventDate(today); setCalendarOpen(false); }}>Hari Ini</button>
+                      </div>
                     </div>
                   </div>
                 )}
