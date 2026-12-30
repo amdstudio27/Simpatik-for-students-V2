@@ -958,3 +958,41 @@ button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible
 .shell[data-theme="dark"] .complaint-calendar-day.selected{background:#356dc4;color:#fff}
 .shell[data-theme="dark"] .complaint-calendar-day:disabled{color:#52637b}
 .shell[data-theme="dark"] .complaint-calendar-foot{border-color:#293a52}
+
+.complaint-menu-tabs{display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:4px;border:1px solid #dce4f0;border-radius:13px;background:#fff}
+.complaint-menu-tabs button{min-height:42px;padding:9px 8px;border:0;border-radius:9px;background:transparent;color:#66758b;font-size:12px;font-weight:800}
+.complaint-menu-tabs button.active{background:#2458c6;color:#fff}
+.complaint-history{display:grid;gap:12px}
+.complaint-history-empty,.complaint-chat-empty{padding:22px;border:1px dashed #cbd5e1;border-radius:14px;color:#64748b;text-align:center;font-size:13px}
+.complaint-history-list{display:grid;gap:9px}
+.complaint-history-item{display:grid;gap:7px;width:100%;padding:13px;border:1px solid #dce4f0;border-radius:13px;background:#fff;text-align:left;color:#263650}
+.complaint-history-item>span:nth-child(2){overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;color:#64748b;font-size:12px;line-height:1.5}
+.complaint-history-heading{display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:13px}
+.complaint-history-heading small{padding:4px 7px;border-radius:7px;background:#edf3ff;color:#2458c6;font-size:10px;font-weight:800}
+.complaint-history-item time,.complaint-chat-message time{color:#94a3b8;font-size:10px}
+.complaint-chat-card{display:grid;gap:12px;padding:14px;border:1px solid #dce4f0;border-radius:15px;background:#fff}
+.complaint-chat-back{justify-self:start;padding:5px 0;border:0;background:transparent;color:#2458c6;font-size:12px;font-weight:800}
+.complaint-chat-card h2{margin:0;color:#1e293b;font-size:16px;font-weight:850}
+.complaint-chat-summary{margin:0;color:#64748b;font-size:12px;line-height:1.55}
+.complaint-chat-messages{display:grid;gap:9px;max-height:52vh;overflow-y:auto;padding:10px;border-radius:12px;background:#f5f7fb}
+.complaint-chat-message{max-width:88%;padding:10px 12px;border-radius:12px;background:#fff;box-shadow:0 1px 3px #0f172a0d}
+.complaint-chat-message.student{justify-self:end;background:#e8f0ff}
+.complaint-chat-message.admin{justify-self:start}
+.complaint-chat-message b{font-size:10px;color:#2458c6}
+.complaint-chat-message p{margin:4px 0 6px;white-space:pre-wrap;overflow-wrap:anywhere;color:#263650;font-size:13px;line-height:1.5}
+.complaint-chat-message time{display:block;text-align:right}
+.complaint-chat-compose{display:grid;grid-template-columns:1fr auto;align-items:end;gap:8px}
+.complaint-chat-compose textarea{min-width:0;padding:10px;border:1px solid #dce4f0;border-radius:10px;background:#fff;color:#263650;font-size:13px;resize:vertical}
+.complaint-chat-compose button{min-height:40px;padding:0 15px}
+.complaint-reply-notice{display:flex;align-items:center;gap:9px;padding:12px;border:1px solid #b7d1ff;border-radius:12px;background:#edf4ff;color:#1d4ed8;font-size:12px;font-weight:750}
+.complaint-reply-notice span{flex:1}
+.complaint-reply-notice button{border:0;background:transparent;color:inherit;font-weight:850}
+.shell[data-theme="dark"] .complaint-menu-tabs,.shell[data-theme="dark"] .complaint-history-item,.shell[data-theme="dark"] .complaint-chat-card{border-color:#344761;background:#0f1b2d;color:#dbe7f8}
+.shell[data-theme="dark"] .complaint-menu-tabs button.active{background:#356dc4;color:#fff}
+.shell[data-theme="dark"] .complaint-history-item>span:nth-child(2),.shell[data-theme="dark"] .complaint-chat-summary{color:#aebed4}
+.shell[data-theme="dark"] .complaint-chat-card h2,.shell[data-theme="dark"] .complaint-chat-message p{color:#e5edf9}
+.shell[data-theme="dark"] .complaint-chat-messages{background:#0b1627}
+.shell[data-theme="dark"] .complaint-chat-message{background:#1a2b43}
+.shell[data-theme="dark"] .complaint-chat-message.student{background:#203b62}
+.shell[data-theme="dark"] .complaint-chat-compose textarea{border-color:#344761;background:#0b1627;color:#e5edf9}
+.shell[data-theme="dark"] .complaint-history-empty,.shell[data-theme="dark"] .complaint-chat-empty{border-color:#344761;color:#aebed4}
