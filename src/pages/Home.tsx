@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { ArrowRight, Bell, BookOpen, CalendarDays, ChartNoAxesCombined, FileText, GraduationCap, Megaphone } from 'lucide-react';
+import { ArrowRight, BookOpen, CalendarDays, ChartNoAxesCombined, FileText, GraduationCap, Megaphone } from 'lucide-react';
 import type { UIEvent } from 'react';
 import { fetchStudentAnnouncements } from '../lib/supabase';
 import type { Student, StudentAnnouncement } from '../lib/supabase';
