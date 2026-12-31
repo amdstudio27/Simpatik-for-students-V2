@@ -57,11 +57,10 @@ export default function Jadwal() {
       <section className="schedule-intro">
         <div className="schedule-intro-visual">
           <img className="schedule-intro-image" src="/Desain%20tanpa%20judul_20261231_233404_0000.svg" alt="" />
-          <h2 className="schedule-intro-title">Jadwal Pelajaran</h2>
-        </div>
-        <div className="schedule-intro-copy">
-          <b>Semester Genap · {academicYear || 'Tahun Ajaran Aktif'}</b>
-          <p>Atur persiapan belajar dengan melihat mata pelajaran, urutan jam, dan waktu setiap kegiatan sekolah. Jadwal ini menjadi panduan kegiatan belajar dari hari Senin hingga Jumat.</p>
+          <div className="schedule-intro-overlay">
+            <h2 className="schedule-intro-title">Jadwal Pelajaran</h2>
+            <p className="schedule-intro-subtitle">Semester Genap · {academicYear || 'Tahun Ajaran Aktif'}</p>
+          </div>
         </div>
       </section>
       {loading && <section className="card profile-loading"><LoaderCircle className="spin" size={24} /><span>Memuat Jadwal Pelajaran…</span></section>}
