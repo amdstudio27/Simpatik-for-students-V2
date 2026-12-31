@@ -20,14 +20,25 @@ export default function Jadwal() {
   const [rows, setRows] = useState<ScheduleRow[]>([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState('');
+  const [academicYear, setAcademicYear] = useState('');
 
   const load = useCallback(async () => {
     setLoading(true);
     setError('');
     try {
+      const { data: year, error: yearError } = await supabase
+        .from('tahun_ajaran')
+        .select('id,nama')
+        .eq('aktif', true)
+        .maybeSingle();
+      if (yearError) throw yearError;
+      if (!year) throw new Error('Tahun Ajaran Aktif Belum Ditentukan.');
+      setAcademicYear(year.nama);
       const { data, error: queryError } = await supabase
         .from('jadwal_pelajaran')
         .select('id,hari,jam_ke,mulai,selesai,jenis,keterangan,mapel(nama)')
+        .eq('tahun_ajaran_id', year.id)
+        .eq('semester', 'Genap')
         .order('hari', { ascending: true })
         .order('jam_ke', { ascending: true });
       if (queryError) throw queryError;
@@ -44,9 +55,12 @@ export default function Jadwal() {
   return (
     <div className="stack">
       <section className="schedule-intro">
-        <h2 className="schedule-intro-title">Jadwal Pelajaran</h2>
-        <img className="schedule-intro-image" src="/Desain%20tanpa%20judul_20261231_233404_0000.svg" alt="Ilustrasi jadwal pelajaran" />
+        <div className="schedule-intro-visual">
+          <img className="schedule-intro-image" src="/Desain%20tanpa%20judul_20261231_233404_0000.svg" alt="" />
+          <h2 className="schedule-intro-title">Jadwal Pelajaran</h2>
+        </div>
         <div className="schedule-intro-copy">
+          <b>Semester Genap · {academicYear || 'Tahun Ajaran Aktif'}</b>
           <p>Atur persiapan belajar dengan melihat mata pelajaran, urutan jam, dan waktu setiap kegiatan sekolah. Jadwal ini menjadi panduan kegiatan belajar dari hari Senin hingga Jumat.</p>
         </div>
       </section>
@@ -72,7 +86,7 @@ export default function Jadwal() {
       ) : <section className="card schedule-empty">
         <CalendarDays size={30} />
         <b>Jadwal Belum Tersedia</b>
-        <p>Jadwal Pelajaran Kelasmu Akan Ditampilkan Di Sini Setelah Sekolah Menerbitkannya.</p>
+        <p>Jadwal Semester Genap Kelasmu Akan Ditampilkan Di Sini Setelah Sekolah Menerbitkannya.</p>
       </section>)}
     </div>
   );
