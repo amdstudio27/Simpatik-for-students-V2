@@ -1,14 +1,14 @@
-/* Tema premium SIMPATIK Students. Acuan sebagian dari Simpatik utama (hijau, kartu lembut, navigasi melayang).
+/* Tema premium SIMPATIK Students (biru). Acuan sebagian dari Simpatik utama (kartu lembut, navigasi melayang).
    Hapus import di main.tsx untuk kembali ke tampilan lama. */
 :root, #root .shell {
-  --b:#087f49; --b-deep:#05502c; --b-soft:#dff3e8; --b-tint:#eef8f2;
-  --gold:#c8a24a; --bg:#f4f7f5; --s:#ffffff; --line:#e3ebe6; --ink:#10251b; --mut:#5f7268;
-  --lux:linear-gradient(135deg,#05502c,#087f49 58%,#129257);
-  --shadow:0 1px 2px rgb(8 60 36/5%),0 16px 32px -22px rgb(8 60 36/38%);
+  --b:#2458c6; --b-deep:#19499f; --b-soft:#e4edff; --b-tint:#f1f5ff;
+  --gold:#c8a24a; --bg:#f5f7fc; --s:#ffffff; --line:#e3e9f5; --ink:#17233b; --mut:#64748b;
+  --lux:linear-gradient(135deg,#123b82,#2458c6 58%,#3b7ae0);
+  --shadow:0 1px 2px rgb(20 45 95/5%),0 16px 32px -22px rgb(20 45 95/38%);
 }
 #root .shell[data-theme="dark"] {
-  --b:#5fd39a; --b-deep:#9be8c2; --b-soft:#173a2a; --b-tint:#132b21;
-  --bg:#09130e; --s:#101d16; --line:#22372b; --ink:#e7f2ec; --mut:#9db3a7;
+  --b:#9fc0ff; --b-deep:#c5d9ff; --b-soft:#1a3154; --b-tint:#14243d;
+  --bg:#0b1220; --s:#121e30; --line:#293a52; --ink:#e5edf9; --mut:#9aabc3;
   --shadow:0 16px 32px -22px #000;
 }
 body { background:var(--bg); }
@@ -18,11 +18,11 @@ body { background:var(--bg); }
 
 /* Top bar */
 #root .shell .topwrap { background:transparent; }
-#root .shell .student-topbar .topcard { background:var(--lux); border:0; border-bottom:2px solid var(--gold); border-radius:0 0 26px 26px; box-shadow:0 16px 30px -18px rgb(5 60 34/70%); }
-#root .student-avatar { border-color:var(--gold); color:#05502c; background:#eef8f2; }
-#root .student-avatar-camera { border-color:#05502c; color:#05502c; }
-#root .topbar-identity span { color:#d8f0e3; }
-#root .topbar-dropdown { border-radius:16px; overflow:hidden; box-shadow:0 18px 40px -16px rgb(5 40 24/45%); }
+#root .shell .student-topbar .topcard { background:var(--lux); border:0; border-bottom:2px solid var(--gold); border-radius:0 0 26px 26px; box-shadow:0 16px 30px -18px rgb(18 59 130/70%); }
+#root .student-avatar { border-color:var(--gold); color:#19499f; background:#e8efff; }
+#root .student-avatar-camera { border-color:#19499f; color:#19499f; }
+#root .topbar-identity span { color:#dce8ff; }
+#root .topbar-dropdown { border-radius:16px; overflow:hidden; box-shadow:0 18px 40px -16px rgb(12 35 80/45%); }
 
 /* Kartu dan permukaan */
 #root :is(.card,.action,.exam-type-card,.info-grid article,.home-announcement,.home-schedule.card,.ils-intro,.ils-category,.ils-detail,.profile-identity-card,.profile-page .profile-group .profile-detail-grid,.complaint-menu-tabs,.complaint-history-item,.complaint-chat-card,.complaint-success-dialog,.complaint-calendar,.home-info-card,.login-card) {
@@ -39,7 +39,7 @@ body { background:var(--bg); }
 #root .shell .home-welcome-copy h2 strong { color:var(--b); }
 #root .shell .home-welcome-copy .hero-greeting { color:var(--ink); }
 
-/* Aksen: semua biru lama menjadi hijau */
+/* Aksen */
 #root :is(.action,.exam-type-card,.exam-back,.exam-result,.exam-question-meta,.sec-head,.empty-inline,.academic-loading,.profile-loading,.ils-back,.ils-loading,.ils-external-video,.ils-empty,.announcement-empty,.home-announcement-more,.home-announcement-item,.schedule-day h3,.schedule-time,.schedule-empty>svg,.complaint-chat-back,.complaint-chat-message b,.home-info-status,.login-card h1 span,.login-card .eyebrow) { color:var(--b); }
 #root :is(.exam-type-icon,.info-ico,.grade-icon,.empty-icon,.ils-intro-icon,.ils-material-number,.ils-media-icon,.ils-kicker,.home-info-icon,.home-announcement-icon,.announcement-intro-icon,.announcement-detail-top>span,.announcement-refresh,.avatar-lg,.exam-status,.complaint-history-heading small,.complaint-calendar-head button,.complaint-note,.exam-done,.complaint-reply-notice) { background:var(--b-tint); color:var(--b); border-color:var(--line); }
 #root :is(.home-info-panel,.exam-status-tabs,.home-day-tabs button:not(.active),.complaint-chat-message.student,.ils-category.active) { background:var(--b-soft); border-color:var(--line); }
@@ -49,12 +49,12 @@ body { background:var(--bg); }
 #root .ils-category.active { box-shadow:0 0 0 2px var(--b); }
 #root .exam-option { background:var(--s); border-color:var(--line); }
 #root .exam-option.selected { background:var(--b-soft); border-color:var(--b); color:var(--ink); }
-#root .exam-option.selected>span, #root .ils-video-progress span { background:#087f49; color:#fff; }
+#root .exam-option.selected>span, #root .ils-video-progress span { background:#2458c6; color:#fff; }
 
 /* Banner, tombol, tab */
 #root :is(.hero,.academic-banner,.exam-taking-head,.login-screen) { background:var(--lux); }
-#root :is(.hero p,.hero span,.academic-banner p,.exam-taking-head p,.exam-kicker,.exam-clock small) { color:#d8f0e3; }
-#root :is(.btn-primary,.home-learning-button,.home-day-tabs button.active,.complaint-menu-tabs button.active,.complaint-calendar-day.selected) { background:var(--lux); color:#fff; box-shadow:0 10px 20px -12px rgb(5 80 44/80%); }
+#root :is(.hero p,.hero span,.academic-banner p,.exam-taking-head p,.exam-kicker,.exam-clock small) { color:#dce8ff; }
+#root :is(.btn-primary,.home-learning-button,.home-day-tabs button.active,.complaint-menu-tabs button.active,.complaint-calendar-day.selected) { background:var(--lux); color:#fff; box-shadow:0 10px 20px -12px rgb(18 59 130/80%); }
 #root :is(.btn-outline,.home-quiz-button) { background:var(--s); color:var(--b); border-color:var(--b); }
 #root :is(.btn-primary,.btn-outline,.home-learning-button,.home-quiz-button) { border-radius:15px; }
 #root button { transition:transform .15s ease,box-shadow .15s ease,background-color .15s ease; }
@@ -62,7 +62,7 @@ body { background:var(--bg); }
 
 /* Kolom isian dan fokus */
 #root :is(input:not([type=radio],[type=checkbox],[type=file]),select,textarea,.complaint-date-trigger) { background:var(--s); border-color:var(--line); color:var(--ink); border-radius:13px; }
-#root :is(input,select,textarea):focus { border-color:var(--b); box-shadow:0 0 0 3px rgb(8 127 73/16%); }
+#root :is(input,select,textarea):focus { border-color:var(--b); box-shadow:0 0 0 3px rgb(36 88 198/16%); }
 #root :is(button,a,input,select,textarea):focus-visible { outline:3px solid var(--gold); outline-offset:2px; }
 #root .complaint-date-trigger svg { color:var(--b); }
 
@@ -71,7 +71,7 @@ body { background:var(--bg); }
   left:10px !important; right:10px !important; bottom:max(8px,env(safe-area-inset-bottom)) !important;
   width:auto !important; min-width:0 !important; max-width:620px !important; margin:0 auto !important;
   padding:6px !important; border:1px solid var(--line) !important; border-radius:24px !important;
-  background:var(--s) !important; box-shadow:0 16px 36px -14px rgb(5 60 34/42%);
+  background:var(--s) !important; box-shadow:0 16px 36px -14px rgb(18 59 130/42%);
 }
 #root .shell > .bottomnav button, #root .shell > .bottomnav button svg { color:var(--mut) !important; }
 #root .shell > .bottomnav button { background:transparent !important; border-radius:18px; }
