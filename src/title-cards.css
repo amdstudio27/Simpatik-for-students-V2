@@ -166,3 +166,26 @@
 .shell[data-theme="dark"] .student-brand-copy strong { color:#e6eefb; }
 .shell[data-theme="dark"] .student-brand-copy span,
 .shell[data-theme="dark"] .student-brand-date { color:#aebed4; }
+
+
+/* Satu header global; Home tidak membuat header duplikat. */
+#root .student-global-header {
+  position:sticky; top:0; z-index:30; display:flex; align-items:center; justify-content:space-between;
+  gap:10px; min-height:68px; padding:max(10px,env(safe-area-inset-top)) 22px 10px;
+  border-bottom:1px solid var(--line); background:var(--s); box-shadow:0 8px 20px -18px rgba(18,59,130,.45);
+}
+#root .student-global-brand { display:grid; gap:2px; min-width:0; }
+#root .student-global-brand strong { color:var(--ink); font-size:16px; line-height:1.25; font-weight:800; }
+#root .student-global-brand span { color:var(--mut); font-size:12px; font-weight:650; }
+#root .student-global-actions { display:flex; align-items:center; gap:10px; color:var(--b); font-size:12px; font-weight:750; white-space:nowrap; }
+#root .student-global-menu-button { display:grid; place-items:center; width:36px; height:40px; padding:0; border:0; border-radius:10px; background:transparent; color:var(--ink); }
+#root .schedule-intro { display:grid; gap:12px; padding:0; border:0; border-radius:0; background:transparent; box-shadow:none; }
+#root .schedule-intro-visual { position:relative; overflow:hidden; width:100%; border-radius:0; }
+#root .schedule-intro-image { display:block; width:100%; height:auto; min-height:0; max-height:none; aspect-ratio:auto; object-fit:contain; border-radius:0; background:transparent; }
+#root .schedule-intro-visual::after { position:absolute; inset:0; content:""; pointer-events:none; background:linear-gradient(90deg,rgba(10,35,91,.58),rgba(10,35,91,.22) 55%,transparent 85%); }
+#root .schedule-intro-title { position:absolute; z-index:1; left:18px; top:50%; max-width:75%; margin:0; transform:translateY(-50%); color:#fff; font-size:clamp(20px,5.6vw,28px); line-height:1.2; font-weight:850; text-shadow:0 2px 6px rgba(0,0,0,.35); }
+#root .schedule-intro-copy { gap:7px; padding:0 2px; }
+#root .schedule-intro-copy b { color:var(--b); font-size:13px; font-weight:800; }
+#root .schedule-intro-copy p { margin:0; color:var(--mut); font-size:13px; line-height:1.65; }
+.shell[data-theme="dark"] .student-global-header { background:var(--bg); }
+.shell[data-theme="dark"] .schedule-intro-title { color:#fff; }
