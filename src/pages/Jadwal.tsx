@@ -44,10 +44,10 @@ export default function Jadwal() {
   return (
     <div className="stack">
       <section className="schedule-intro">
+        <h2 className="schedule-intro-title">Jadwal Pelajaran</h2>
         <img className="schedule-intro-image" src="/Desain%20tanpa%20judul_20261231_233404_0000.svg" alt="Ilustrasi jadwal pelajaran" />
         <div className="schedule-intro-copy">
-          <h2>Jadwal Pelajaran</h2>
-          <p>Lihat mata pelajaran dan waktu belajar setiap hari. Gunakan jadwal ini untuk mempersiapkan perlengkapan sekolah dan mengikuti kegiatan belajar dengan tertib.</p>
+          <p>Atur persiapan belajar dengan melihat mata pelajaran, urutan jam, dan waktu setiap kegiatan sekolah. Jadwal ini menjadi panduan kegiatan belajar dari hari Senin hingga Jumat.</p>
         </div>
       </section>
       {loading && <section className="card profile-loading"><LoaderCircle className="spin" size={24} /><span>Memuat Jadwal Pelajaran…</span></section>}
