@@ -1,0 +1,4 @@
+/* Seluruh antarmuka memakai Roboto. Teks Arab (.ils-arabic) tetap memakai font aslinya. */
+:root, body, #root, #root :is(button,input,select,textarea,a) {
+  font-family: Roboto, system-ui, sans-serif;
+}
