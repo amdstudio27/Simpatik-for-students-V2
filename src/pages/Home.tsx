@@ -50,14 +50,6 @@ export default function Home({ student, go }: { student: Student; go: (v: View) 
         <div className="hh-greeting" style={{ marginTop: 20 }}>Assalamualaikum,</div>
         <div className="hh-name">{student.name}</div>
         <div className="hh-meta">{student.className} • NISN {student.nisn || '—'}</div>
-        <div className="hh-welcome">
-          <div className="hh-welcome-copy">
-            <div>Selamat Datang ✨</div>
-            <div className="hh-title">Simpatik for Students</div>
-            <div>Sistem Informasi Akademik Dan Asesmen SMP ISLAM AL-WASI’</div>
-          </div>
-          <img src={`${import.meta.env.BASE_URL}Desain%20tanpa%20judul_20261205_144752_0000.png`} alt="" />
-        </div>
         <div className="hh-foot">Simpatik • SMP ISLAM AL-WASI’</div>
       </section>
 
