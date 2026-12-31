@@ -133,3 +133,36 @@
 #root .hh-track { display:flex; gap:14px; overflow-x:auto; scroll-snap-type:x mandatory; padding-bottom:6px; scrollbar-width:none; }
 #root .hh-track .hh-card { flex:0 0 91%; scroll-snap-align:start; }
 #root .hh-pages { margin:6px 0 0; text-align:center; font-size:12px; color:var(--mut); }
+
+/* Header merek siswa: identitas aplikasi, sekolah, tanggal, dan menu global. */
+#root .shell .student-topbar .student-brand-card {
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:12px;
+  min-height:66px;
+  padding:10px 14px;
+  border-radius:0 0 18px 18px;
+}
+#root .shell .student-topbar .student-brand-copy { display:grid; gap:3px; min-width:0; }
+#root .shell .student-topbar .student-brand-copy strong {
+  color:#17233b; font-size:16px; font-weight:800; line-height:1.2;
+  letter-spacing:-.2px; text-transform:none;
+}
+#root .shell .student-topbar .student-brand-copy span {
+  color:#71809a; font-size:12px; font-weight:650; line-height:1.25;
+}
+#root .shell .student-topbar .student-brand-actions {
+  display:flex; align-items:center; justify-content:flex-end; gap:8px; flex:none;
+}
+#root .shell .student-topbar .student-brand-date {
+  color:#52627d; font-size:11px; font-weight:700; white-space:nowrap;
+}
+#root .shell .student-topbar .student-brand-menu-button {
+  display:grid; place-items:center; width:36px; height:38px; padding:0;
+  border:0; border-radius:10px; background:transparent; color:#2458c6;
+}
+.shell[data-theme="dark"] .student-brand-card { background:#111d30; border-color:#293a52; }
+.shell[data-theme="dark"] .student-brand-copy strong { color:#e6eefb; }
+.shell[data-theme="dark"] .student-brand-copy span,
+.shell[data-theme="dark"] .student-brand-date { color:#aebed4; }
