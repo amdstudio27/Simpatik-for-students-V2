@@ -1,24 +1,96 @@
-/* Kartu judul menu selain Home */
-#root .shell .student-topbar:not(:has(.student-avatar)) { padding:0 14px; }
-#root .shell .student-topbar:not(:has(.student-avatar)) .topcard {
-  width:auto; max-width:612px; min-height:96px; margin:calc(env(safe-area-inset-top,0px) + 10px) auto 0;
-  padding:16px 12px; border-radius:24px;
+/* Topbar identitas siswa yang sama pada seluruh halaman. */
+#root .shell .student-topbar.topwrap {
+  position: sticky;
+  top: 0;
+  left: auto;
+  right: auto;
+  z-index: 30;
+  width: 100%;
+  padding: max(10px,env(safe-area-inset-top)) 14px 8px;
+  background: linear-gradient(var(--bg) 78%,rgba(245,247,252,0));
 }
-#root .shell .student-topbar:not(:has(.student-avatar)) .topbar-identity h1 { font-size:21px; white-space:normal; }
-
-/* Home: di top bar lama hanya menu titik tiga yang tampil */
-#root .shell:has(.home-page) { position:relative; }
-#root .shell:has(.home-page) .student-topbar.topwrap {
-  position:absolute; top:calc(env(safe-area-inset-top,0px) + 14px); right:max(6px,calc((100% - 640px)/2 + 6px));
-  left:auto; width:auto; padding:0;
+#root .shell .student-topbar .topcard {
+  display: grid;
+  grid-template-rows: minmax(64px,1fr) auto;
+  gap: 0;
+  width: 100%;
+  max-width: 680px;
+  min-height: 118px;
+  margin: 0 auto;
+  padding: 9px 14px 8px;
+  border: 1px solid rgba(226,232,243,.9);
+  border-radius: 0 0 18px 18px;
+  background: #fff;
+  box-shadow: 0 8px 28px rgba(25,48,91,.055);
 }
-#root .shell:has(.home-page) .student-topbar .topcard:has(.home-topbar-main) {
-  display:block; width:auto; min-height:0; padding:0; border:0; background:none; box-shadow:none;
+#root .shell .student-topbar .home-topbar-main {
+  display: grid;
+  grid-template-columns: 58px minmax(0,1fr) auto;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
 }
-#root .shell:has(.home-page) .student-topbar :is(.student-avatar,.topbar-identity,.home-topbar-meta,.home-topbar-icon-button[aria-label="Pengumuman"]) { display:none; }
-#root .shell:has(.home-page) .home-topbar-main { display:block; }
-#root .shell:has(.home-page) .page { padding:0 14px calc(112px + env(safe-area-inset-bottom)); }
-
+#root .shell .student-topbar .student-avatar {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 58px;
+  height: 58px;
+  padding: 0;
+  overflow: hidden;
+  border: 0;
+  border-radius: 50%;
+  background: #e8efff;
+  color: #2458c6;
+}
+#root .shell .student-topbar .student-avatar img { width:100%; height:100%; object-fit:cover; }
+#root .shell .student-topbar .student-avatar-camera {
+  position:absolute; right:0; bottom:0; display:grid; place-items:center;
+  width:19px; height:19px; border:2px solid #fff; border-radius:50%;
+  background:#2458c6; color:#fff;
+}
+#root .shell .student-topbar .topbar-identity {
+  display:grid;
+  justify-items:start;
+  min-width:0;
+  text-align:left;
+}
+#root .shell .student-topbar .topbar-identity h1 {
+  width:100%; margin:0; color:#17233b; font-size:clamp(16px,4.7vw,21px);
+  font-weight:800; line-height:1.2; text-align:left; white-space:nowrap;
+}
+#root .shell .student-topbar .topbar-identity span { color:#71809a; font-size:13px; font-weight:650; }
+#root .shell .student-topbar .home-topbar-actions { display:flex; align-items:center; gap:8px; }
+#root .shell .student-topbar .home-topbar-icon-button {
+  display:grid; place-items:center; width:34px; height:40px; padding:0;
+  border:0; border-radius:10px; background:transparent; color:#2458c6;
+}
+#root .shell .student-topbar .home-topbar-meta {
+  position:relative; display:flex; align-items:center; justify-content:space-between;
+  gap:12px; min-width:0; padding:8px 4px 0;
+}
+#root .shell .student-topbar .home-topbar-meta::before {
+  position:absolute; top:0; left:4px; right:4px; border-top:1px solid #e7ebf3; content:"";
+}
+#root .shell .student-topbar .home-topbar-nisn,
+#root .shell .student-topbar .home-topbar-date {
+  display:inline-flex; align-items:center; gap:6px; min-width:0;
+  color:#52627d; font-size:11px; line-height:1.2; font-weight:650;
+}
+#root .shell .student-topbar .home-topbar-nisn small { color:#8794aa; font-size:9px; font-weight:750; }
+#root .shell .student-topbar .home-topbar-nisn b { color:#233b68; font-size:11px; font-weight:800; }
+#root .shell .student-topbar .home-topbar-date { justify-content:flex-end; text-align:right; white-space:nowrap; }
+#root .shell .student-topbar .topbar-menu-wrap { position:relative; }
+#root .shell .student-topbar .topbar-menu-wrap > button { color:#2458c6 !important; background:transparent !important; border-color:transparent !important; }
+#root .shell .student-topbar .topbar-photo-error { display:block; color:#b42318; font-size:10px; }
+#root .shell .student-topbar .student-avatar-input { display:none; }
+@media(max-width:380px) {
+  #root .shell .student-topbar .topcard { min-height:110px; padding-right:10px; padding-left:10px; }
+  #root .shell .student-topbar .home-topbar-main { grid-template-columns:50px minmax(0,1fr) auto; gap:7px; }
+  #root .shell .student-topbar .student-avatar { width:50px; height:50px; }
+  #root .shell .student-topbar .home-topbar-date { font-size:10px; }
+  #root .shell .student-topbar .home-topbar-actions { gap:3px; }
+}
 /* Home sesuai rancangan */
 #root .home-page { display:grid; grid-template-columns:minmax(0,1fr); gap:18px; }
 #root .hh-head {
