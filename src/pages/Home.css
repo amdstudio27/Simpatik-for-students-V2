@@ -11,7 +11,7 @@ html #root .hb-bar .hh-bell { display:none; }
 html #root .hb-bar .hh-date { border-color:var(--line); background:var(--b-tint); color:var(--b); }
 html #root .hb-hero {
   position:relative; isolation:isolate; overflow:hidden; display:flex; align-items:center; min-height:174px;
-  padding:20px 16px 20px 20px; color:#fff; border-radius:22px; background:#244d9a;
+  padding:20px 16px 20px 20px; color:#fff; border-radius:22px;
   box-shadow:0 18px 30px -20px rgb(18 59 130/80%);
 }
 html #root .hb-hero::after {
