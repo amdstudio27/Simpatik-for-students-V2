@@ -1,0 +1,15 @@
+/* Top bar 60px dan banner hero di Home. Awalan html #root agar menang atas title-cards.css. */
+html #root .home-page { display:flex; flex-direction:column; }
+html #root .hb-bar {
+  position:sticky; top:0; z-index:20; display:flex; flex:none; align-items:center; gap:8px; box-sizing:border-box;
+  height:calc(60px + env(safe-area-inset-top,0px)); margin:0 -14px;
+  padding:env(safe-area-inset-top,0px) 50px 0 16px; color:#fff; background:#2458c6;
+  box-shadow:0 10px 20px -16px rgb(18 59 130/80%);
+}
+html #root .hb-hero {
+  padding:22px 20px; color:#fff; border-radius:22px;
+  background:linear-gradient(135deg,#2458c6,#2f6bea 55%,#1b3f9e);
+  box-shadow:0 18px 30px -20px rgb(18 59 130/80%);
+}
+/* Menu titik tiga tetap di dalam top bar saat halaman digulir */
+html #root .shell:has(.home-page) .student-topbar.topwrap { position:fixed; top:calc(env(safe-area-inset-top,0px) + 11px); z-index:31; }

@@ -4,6 +4,7 @@ import type { UIEvent } from 'react';
 import { fetchStudentAnnouncements } from '../lib/supabase';
 import type { Student, StudentAnnouncement } from '../lib/supabase';
 import type { View } from '../App';
+import './Home.css';
 
 const info = [
   { label: 'Persentase Kehadiran', detail: 'Belum Ada Catatan Presensi', icon: ChartNoAxesCombined },
@@ -38,19 +39,19 @@ export default function Home({ student, go }: { student: Student; go: (v: View) 
 
   return (
     <div className="home-page">
-      <section className="hh-head">
-        <div className="hh-top">
-          <div style={{ flex: 1, minWidth: 0 }}>
-            <div style={{ fontSize: 16, fontWeight: 700, lineHeight: 1.25, textTransform: 'none' }}>Simpatik for Students</div>
-            <div style={{ marginTop: 2, fontSize: 11, color: '#d5e2ff', textTransform: 'none' }}>SMP Islam Al-Wasi’</div>
-          </div>
-          <button type="button" className="hh-bell" aria-label="Pengumuman" onClick={() => go('pengumuman')}><Bell size={22} /></button>
-          <div className="hh-date">{formatDate(now)}</div>
+      <div className="hb-bar">
+        <div style={{ flex: 1, minWidth: 0 }}>
+          <div style={{ fontSize: 16, fontWeight: 700, lineHeight: 1.25, textTransform: 'none' }}>Simpatik for Students</div>
+          <div style={{ marginTop: 2, fontSize: 11, color: '#d5e2ff', textTransform: 'none' }}>SMP Islam Al-Wasi’</div>
         </div>
-        <div className="hh-greeting" style={{ marginTop: 20 }}>Assalamualaikum,</div>
+        <button type="button" className="hh-bell" aria-label="Pengumuman" onClick={() => go('pengumuman')}><Bell size={22} /></button>
+        <div className="hh-date">{formatDate(now)}</div>
+      </div>
+
+      <section className="hb-hero">
+        <div className="hh-greeting">Assalamualaikum,</div>
         <div className="hh-name">{student.name}</div>
         <div className="hh-meta">{student.className} • NISN {student.nisn || '—'}</div>
-        <div className="hh-foot">Simpatik • SMP ISLAM AL-WASI’</div>
       </section>
 
       <section className="hh-actions" aria-label="Akses cepat">
