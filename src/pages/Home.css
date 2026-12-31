@@ -3,9 +3,13 @@ html #root .home-page { display:flex; flex-direction:column; }
 html #root .hb-bar {
   position:sticky; top:0; z-index:20; display:flex; flex:none; align-items:center; gap:8px; box-sizing:border-box;
   height:calc(60px + env(safe-area-inset-top,0px)); margin:0 -14px;
-  padding:env(safe-area-inset-top,0px) 50px 0 16px; color:#fff; background:#2458c6;
-  box-shadow:0 10px 20px -16px rgb(18 59 130/80%);
+  padding:env(safe-area-inset-top,0px) 50px 0 16px; color:var(--ink); background:var(--s);
+  border-bottom:1px solid var(--line); box-shadow:0 10px 20px -18px rgb(18 59 130/45%);
 }
+/* Teks top bar mengikuti latar putih; lonceng disembunyikan */
+html #root .hb-bar > div:first-child > div + div { color:var(--mut) !important; }
+html #root .hb-bar .hh-bell { display:none; }
+html #root .hb-bar .hh-date { border-color:var(--line); background:var(--b-tint); color:var(--b); }
 html #root .hb-hero {
   padding:22px 20px; color:#fff; border-radius:22px;
   background:linear-gradient(135deg,#2458c6,#2f6bea 55%,#1b3f9e);
@@ -13,3 +17,4 @@ html #root .hb-hero {
 }
 /* Menu titik tiga tetap di dalam top bar saat halaman digulir */
 html #root .shell:has(.home-page) .student-topbar.topwrap { position:fixed; top:calc(env(safe-area-inset-top,0px) + 11px); z-index:31; }
+html #root .shell:has(.home-page) .topbar-menu-wrap > button { color:var(--ink) !important; background:transparent !important; border-color:transparent !important; }
