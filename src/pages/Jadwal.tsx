@@ -34,8 +34,8 @@ export default function Jadwal() {
         <div className="schedule-intro-visual">
           <img className="schedule-intro-image" src="/Desain%20tanpa%20judul_20261231_233404_0000.svg" alt="" />
           <div className="schedule-intro-overlay">
-            <h2 className="schedule-intro-title">Jadwal Pelajaran</h2>
-            <p className="schedule-intro-subtitle">Semester Genap · 2026/2027</p>
+            <h2 className="schedule-intro-title">Lihat Jadwal Belajarmu</h2>
+            <p className="schedule-intro-subtitle">Semangat belajar dan raih<br />cita-citamu</p>
           </div>
         </div>
       </section>
