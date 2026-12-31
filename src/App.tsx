@@ -243,8 +243,8 @@ export default function App() {
     <div className="shell" data-theme={theme}>
       <header className="student-global-header">
         <div className="student-global-brand">
-          <strong>Simpatik for Students</strong>
-          <span>SMP Islam Al-Wasi’</span>
+          <strong>{view === 'pengaduan' ? 'Layanan Pengaduan' : 'Simpatik for Students'}</strong>
+          <span>{view === 'pengaduan' ? 'Aspirasi dan Laporan' : 'SMP Islam Al-Wasi’'}</span>
         </div>
         <div className="student-global-actions">
           <span>{new Intl.DateTimeFormat('id-ID', { day: 'numeric', month: 'short', year: 'numeric' }).format(new Date())}</span>
