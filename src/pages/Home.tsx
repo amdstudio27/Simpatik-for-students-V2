@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { ArrowRight, Bell, BookOpen, CalendarDays, ChartNoAxesCombined, FileText, GraduationCap, Megaphone, Moon, Sun } from 'lucide-react';
+import { ArrowRight, Bell, BookOpen, CalendarDays, ChartNoAxesCombined, FileText, GraduationCap, Megaphone } from 'lucide-react';
 import type { UIEvent } from 'react';
 import { fetchStudentAnnouncements } from '../lib/supabase';
 import type { Student, StudentAnnouncement } from '../lib/supabase';
@@ -29,9 +29,6 @@ export default function Home({ student, go }: { student: Student; go: (v: View) 
   }, []);
 
   const now = new Date();
-  const hour = now.getHours();
-  const greeting = hour >= 4 && hour < 11 ? 'Pagi' : hour >= 11 && hour < 15 ? 'Siang' : hour >= 15 && hour < 18 ? 'Sore' : 'Malam';
-  const GreetingIcon = greeting === 'Malam' ? Moon : Sun;
 
   const handleScroll = (event: UIEvent<HTMLDivElement>) => {
     const track = event.currentTarget;
@@ -43,7 +40,7 @@ export default function Home({ student, go }: { student: Student; go: (v: View) 
     <div className="home-page">
       <section className="hh-head">
         <div className="hh-top">
-          <div className="hh-greeting"><GreetingIcon size={17} aria-hidden="true" />Selamat {greeting},</div>
+          <div className="hh-greeting">Assalamualaikum,</div>
           <button type="button" className="hh-bell" aria-label="Pengumuman" onClick={() => go('pengumuman')}><Bell size={22} /></button>
           <div className="hh-date">{formatDate(now)}</div>
         </div>
