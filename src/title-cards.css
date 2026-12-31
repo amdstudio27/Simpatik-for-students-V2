@@ -184,7 +184,8 @@
 #root .schedule-intro-image { display:block; width:100%; height:auto; min-height:0; max-height:none; aspect-ratio:auto; object-fit:contain; border-radius:22px; background:transparent; }
 #root .schedule-intro-visual::after { position:absolute; inset:0; content:""; pointer-events:none; background:linear-gradient(90deg,rgba(10,35,91,.58),rgba(10,35,91,.22) 55%,transparent 85%); }
 #root .schedule-intro-overlay { position:absolute; z-index:1; inset:0; display:flex; flex-direction:column; justify-content:center; align-items:flex-start; padding:20px; color:#fff; }
-#root .schedule-intro-title { position:static; max-width:85%; margin:0; transform:none; color:#fff; font-size:clamp(20px,5.6vw,28px); line-height:1.2; font-weight:850; text-shadow:0 2px 6px rgba(0,0,0,.35); }
+#root .shell .schedule-intro .schedule-intro-overlay .schedule-intro-title { position:static; max-width:85%; margin:0; transform:none; color:#fff !important; -webkit-text-fill-color:#fff !important; font-size:clamp(20px,5.6vw,28px); line-height:1.2; font-weight:850; text-shadow:0 2px 6px rgba(0,0,0,.35); }
 #root .schedule-intro-subtitle { margin:8px 0 0; color:#fff; font-size:clamp(13px,3.6vw,16px); line-height:1.4; font-weight:650; text-shadow:0 1px 5px rgba(0,0,0,.45); }
 .shell[data-theme="dark"] .student-global-header { background:var(--bg); }
-.shell[data-theme="dark"] .schedule-intro-title { color:#fff; }
+#root .schedule-demo-note { margin-top:-2px; color:var(--mut); font-size:11px; font-weight:700; letter-spacing:.25px; text-align:center; }
+.shell[data-theme="dark"] .schedule-intro-title { color:#fff !important; -webkit-text-fill-color:#fff !important; }
