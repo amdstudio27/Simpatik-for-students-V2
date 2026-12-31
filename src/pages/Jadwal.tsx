@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useState } from 'react';
-import { AlertCircle, CalendarDays, Clock3, LoaderCircle, RefreshCw } from 'lucide-react';
+import { AlertCircle, Clock3, LoaderCircle, RefreshCw } from 'lucide-react';
 import { supabase, errMessage } from '../lib/supabase';
 
 type ScheduleRow = {
@@ -41,16 +41,18 @@ export default function Jadwal() {
 
   useEffect(() => { void load(); }, [load]);
 
-  if (loading) return <section className="card profile-loading"><LoaderCircle className="spin" size={24} /><span>Memuat Jadwal Pelajaran…</span></section>;
-
   return (
     <div className="stack">
-      <section className="academic-banner">
-        <span className="academic-icon"><CalendarDays size={28} /></span>
-        <div><h2>Jadwal Pelajaran</h2><p>Jadwal Kegiatan Belajar Di Kelasmu</p></div>
+      <section className="schedule-intro">
+        <img className="schedule-intro-image" src="/Desain%20tanpa%20judul_20261231_233404_0000.svg" alt="Ilustrasi jadwal pelajaran" />
+        <div className="schedule-intro-copy">
+          <h2>Jadwal Pelajaran</h2>
+          <p>Lihat mata pelajaran dan waktu belajar setiap hari. Gunakan jadwal ini untuk mempersiapkan perlengkapan sekolah dan mengikuti kegiatan belajar dengan tertib.</p>
+        </div>
       </section>
-      {error && <section className="card"><p className="msg err"><AlertCircle size={18} />{error}</p><button className="btn-outline block" onClick={() => void load()}><RefreshCw size={18} /> Coba Lagi</button></section>}
-      {!error && (rows.length ? (
+      {loading && <section className="card profile-loading"><LoaderCircle className="spin" size={24} /><span>Memuat Jadwal Pelajaran…</span></section>}
+      {!loading && error && <section className="card"><p className="msg err"><AlertCircle size={18} />{error}</p><button className="btn-outline block" onClick={() => void load()}><RefreshCw size={18} /> Coba Lagi</button></section>}
+      {!loading && !error && (rows.length ? (
         <section className="card schedule-page-list">
           {days.map((day, index) => {
             const items = rows.filter(row => row.hari === index + 1);
