@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react';
-import { ArrowLeft, Bell, CalendarDays, Camera, House, LoaderCircle, LogOut, MessageSquareText, MoreVertical, Moon, Sun, UserRound } from 'lucide-react';
+import { Bell, CalendarDays, Camera, House, LoaderCircle, LogOut, MessageSquareText, MoreVertical, Moon, Sun, UserRound } from 'lucide-react';
 import type { ChangeEvent } from 'react';
 import type { LucideIcon } from 'lucide-react';
 import { logout, restoreSession } from './lib/supabase';
@@ -243,37 +243,26 @@ export default function App() {
     <div className="shell" data-theme={theme}>
       <header className="topwrap student-topbar">
         <div className="topcard">
-          {view !== 'home' && <button className="round-btn soft" onClick={() => view === 'ils' && ilsBackHandler ? ilsBackHandler() : go('home')} aria-label="Kembali"><ArrowLeft size={21} /></button>}
-          {view === 'home' ? (
-            <>
-              <div className="home-topbar-main">
-                <button className="student-avatar" type="button" onClick={() => avatarInput.current?.click()} aria-label={`Ganti Foto Profil ${student.name}`}>
-                  {avatar ? <img src={avatar} alt="" /> : <UserRound size={25} />}
-                  <span className="student-avatar-camera"><Camera size={12} /></span>
-                </button>
-                <div className="topbar-identity">
-                  <FitName name={student.name} />
-                  <span>{student.className}</span>
-                  {photoError && <small className="topbar-photo-error">{photoError}</small>}
-                </div>
-                <div className="home-topbar-actions">
-                  <button className="home-topbar-icon-button" type="button" aria-label="Pengumuman" onClick={() => go("pengumuman")}><Bell size={21} /></button>
-                  {renderMenu('home-topbar-icon-button', 22)}
-                </div>
-              </div>
-              <input ref={avatarInput} className="student-avatar-input" type="file" accept="image/jpeg,image/png,image/webp" onChange={event => void handleAvatarChange(event)} aria-label="Pilih Foto Profil" />
-              <div className="home-topbar-meta">
-                <span className="home-topbar-nisn"><small>NISN</small><b>{student.nisn || '—'}</b></span>
-                <span className="home-topbar-date">{new Intl.DateTimeFormat('id-ID', { day: 'numeric', month: 'long', year: 'numeric' }).format(new Date())}</span>
-              </div>
-            </>
-          ) : (
-            <>
-              <input ref={avatarInput} className="student-avatar-input" type="file" accept="image/jpeg,image/png,image/webp" onChange={event => void handleAvatarChange(event)} aria-label="Pilih Foto Profil" />
-              <div className="topbar-identity"><h1>{subTitle || titles[view]}</h1></div>
-              {renderMenu('topbar-menu-button', 22)}
-            </>
-          )}
+          <div className="home-topbar-main">
+            <button className="student-avatar" type="button" onClick={() => avatarInput.current?.click()} aria-label={`Ganti Foto Profil ${student.name}`}>
+              {avatar ? <img src={avatar} alt="" /> : <UserRound size={25} />}
+              <span className="student-avatar-camera"><Camera size={12} /></span>
+            </button>
+            <div className="topbar-identity">
+              <FitName name={student.name} />
+              <span>{student.className}</span>
+              {photoError && <small className="topbar-photo-error">{photoError}</small>}
+            </div>
+            <div className="home-topbar-actions">
+              <button className="home-topbar-icon-button" type="button" aria-label="Pengumuman" onClick={() => go("pengumuman")}><Bell size={21} /></button>
+              {renderMenu('home-topbar-icon-button', 22)}
+            </div>
+          </div>
+          <input ref={avatarInput} className="student-avatar-input" type="file" accept="image/jpeg,image/png,image/webp" onChange={event => void handleAvatarChange(event)} aria-label="Pilih Foto Profil" />
+          <div className="home-topbar-meta">
+            <span className="home-topbar-nisn"><small>NISN</small><b>{student.nisn || '—'}</b></span>
+            <span className="home-topbar-date">{new Intl.DateTimeFormat('id-ID', { day: 'numeric', month: 'long', year: 'numeric' }).format(new Date())}</span>
+          </div>
         </div>
       </header>
       <main className="page">{body}</main>
