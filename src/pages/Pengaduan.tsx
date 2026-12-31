@@ -100,11 +100,17 @@ export default function Pengaduan() {
 
   return (
     <div className="stack">
-      <section className="card">
-        <div className="profile-section-title">
-          <b>Buat Laporan Pengaduan</b>
-          <span>Pilih kategori pengaduan, lalu ceritakan kejadian dengan jelas.</span>
+      <section className="complaint-intro">
+        <div className="complaint-intro-visual">
+          <img className="complaint-intro-image" src="/Desain%20tanpa%20judul_20270101_064939_0000.svg" alt="" />
+          <div className="complaint-intro-overlay">
+            <h2 className="complaint-intro-title">Suara &amp; Aspirasi Siswa</h2>
+            <p className="complaint-intro-subtitle">Sampaikan laporan atau saran</p>
+            <p className="complaint-intro-subtitle">dengan aman</p>
+          </div>
         </div>
+      </section>
+      <section className="card">
         {error && <p className="msg err"><AlertCircle size={18} />{error}</p>}
         {success && (
           <div className="complaint-success-overlay" onClick={() => setSuccess('')}>
