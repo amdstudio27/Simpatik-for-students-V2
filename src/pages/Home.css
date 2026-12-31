@@ -30,7 +30,7 @@ html #root .hh-hero-image {
   position:absolute; z-index:0; inset:0; width:100%; height:100%; max-width:none; object-fit:cover; object-position:center;
   pointer-events:none;
 }
-html #root .shell:has(.home-page) .student-topbar.topwrap { position:sticky; top:0; right:auto; z-index:31; width:100%; }
+html #root .shell:has(.home-page) .student-topbar.topwrap { position:absolute; top:calc(env(safe-area-inset-top,0px) + 14px); right:max(6px,calc((100% - 640px)/2 + 6px)); z-index:31; width:auto; }
 html #root .shell:has(.home-page) .topbar-menu-wrap > button { color:var(--ink) !important; background:transparent !important; border-color:transparent !important; }
 @media (max-width:380px) {
   html #root .hb-hero-copy { width:68%; padding-left:14px; }
