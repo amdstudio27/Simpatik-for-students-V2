@@ -150,9 +150,18 @@ export default function Profil() {
 
   return (
     <div className="stack profile-page">
-      <section className="card profile-heading">
-        <span className="avatar-lg"><UserRound size={34} /></span>
-        <div><h2>{student.nama}</h2><p className="muted">Kelas {classInfo?.nama || '—'}</p></div>
+      <section className="profile-hero" aria-label="Profil Siswa">
+        <img
+          className="profile-hero-image"
+          src="/Desain%20tanpa%20judul_20270101_075450_0000.svg"
+          alt=""
+          loading="eager"
+          decoding="async"
+        />
+        <div className="profile-hero-overlay">
+          <h2 className="profile-hero-name">{student.nama}</h2>
+          <p className="profile-hero-class">Kelas {classInfo?.nama || '—'}</p>
+        </div>
       </section>
 
       {notice && <p className="msg ok profile-feedback"><CheckCircle2 size={18} />{notice}</p>}
