@@ -55,7 +55,7 @@ export default function Home({ student, go }: { student: Student; go: (v: View) 
           <div className="hh-name">{student.name}</div>
           <div className="hh-meta"><span>{student.className}</span><i aria-hidden="true">•</i><span>NISN {student.nisn || '—'}</span></div>
         </div>
-        <img className="hh-hero-image" src="/Selamat%20Datang%20di_20261231_225000_0000.svg" alt="" aria-hidden="true" />
+        <img className="hh-hero-image" src="/Desain%20tanpa%20judul_20261231_231722_0000.svg" alt="" aria-hidden="true" />
       </section>
 
       <section className="hh-actions" aria-label="Akses cepat">
