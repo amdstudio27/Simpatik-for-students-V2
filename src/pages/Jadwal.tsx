@@ -1,57 +1,33 @@
-import { useCallback, useEffect, useState } from 'react';
-import { AlertCircle, CalendarDays, Clock3, LoaderCircle, RefreshCw } from 'lucide-react';
-import { supabase, errMessage } from '../lib/supabase';
+import { CalendarDays, Clock3 } from 'lucide-react';
 
-type ScheduleRow = {
+type DemoScheduleRow = {
   id: number;
   hari: number;
   jam_ke: number;
-  mulai: string | null;
-  selesai: string | null;
-  jenis: string | null;
-  keterangan: string | null;
-  mapel: { nama?: string } | Array<{ nama?: string }> | null;
+  mulai: string;
+  selesai: string;
+  mapel: string;
 };
 
-const days = ['Senin', 'Selasa', 'Rabu', 'Kamis', 'Jumat', 'Sabtu', 'Minggu'];
-const clock = (value?: string | null) => value ? value.slice(0, 5) : '—';
-
+const days = ['Senin', 'Selasa', 'Rabu', 'Kamis', 'Jumat'];
+const demoRows: DemoScheduleRow[] = [
+  { id: 1, hari: 1, jam_ke: 1, mulai: '07:30', selesai: '08:10', mapel: 'Pendidikan Agama Islam' },
+  { id: 2, hari: 1, jam_ke: 2, mulai: '08:10', selesai: '08:50', mapel: 'Matematika' },
+  { id: 3, hari: 1, jam_ke: 3, mulai: '09:10', selesai: '09:50', mapel: 'Bahasa Indonesia' },
+  { id: 4, hari: 2, jam_ke: 1, mulai: '07:30', selesai: '08:10', mapel: 'Bahasa Inggris' },
+  { id: 5, hari: 2, jam_ke: 2, mulai: '08:10', selesai: '08:50', mapel: 'Ilmu Pengetahuan Alam' },
+  { id: 6, hari: 2, jam_ke: 3, mulai: '09:10', selesai: '09:50', mapel: 'Pendidikan Pancasila' },
+  { id: 7, hari: 3, jam_ke: 1, mulai: '07:30', selesai: '08:10', mapel: 'Matematika' },
+  { id: 8, hari: 3, jam_ke: 2, mulai: '08:10', selesai: '08:50', mapel: 'Tahfiz Al-Qur’an' },
+  { id: 9, hari: 3, jam_ke: 3, mulai: '09:10', selesai: '09:50', mapel: 'Ilmu Pengetahuan Sosial' },
+  { id: 10, hari: 4, jam_ke: 1, mulai: '07:30', selesai: '08:10', mapel: 'Bahasa Indonesia' },
+  { id: 11, hari: 4, jam_ke: 2, mulai: '08:10', selesai: '08:50', mapel: 'Pendidikan Jasmani' },
+  { id: 12, hari: 4, jam_ke: 3, mulai: '09:10', selesai: '09:50', mapel: 'Bahasa Inggris' },
+  { id: 13, hari: 5, jam_ke: 1, mulai: '07:30', selesai: '08:10', mapel: 'Pendidikan Agama Islam' },
+  { id: 14, hari: 5, jam_ke: 2, mulai: '08:10', selesai: '08:50', mapel: 'Seni Budaya' },
+  { id: 15, hari: 5, jam_ke: 3, mulai: '09:10', selesai: '09:50', mapel: 'Prakarya' },
+];
 export default function Jadwal() {
-  const [rows, setRows] = useState<ScheduleRow[]>([]);
-  const [loading, setLoading] = useState(true);
-  const [error, setError] = useState('');
-  const [academicYear, setAcademicYear] = useState('');
-
-  const load = useCallback(async () => {
-    setLoading(true);
-    setError('');
-    try {
-      const { data: year, error: yearError } = await supabase
-        .from('tahun_ajaran')
-        .select('id,nama')
-        .eq('aktif', true)
-        .maybeSingle();
-      if (yearError) throw yearError;
-      if (!year) throw new Error('Tahun Ajaran Aktif Belum Ditentukan.');
-      setAcademicYear(year.nama);
-      const { data, error: queryError } = await supabase
-        .from('jadwal_pelajaran')
-        .select('id,hari,jam_ke,mulai,selesai,jenis,keterangan,mapel(nama)')
-        .eq('tahun_ajaran_id', year.id)
-        .eq('semester', 'Genap')
-        .order('hari', { ascending: true })
-        .order('jam_ke', { ascending: true });
-      if (queryError) throw queryError;
-      setRows((data || []) as unknown as ScheduleRow[]);
-    } catch (err) {
-      setError(errMessage(err, 'Jadwal Pelajaran Belum Dapat Dimuat.'));
-    } finally {
-      setLoading(false);
-    }
-  }, []);
-
-  useEffect(() => { void load(); }, [load]);
-
   return (
     <div className="stack">
       <section className="schedule-intro">
@@ -59,34 +35,25 @@ export default function Jadwal() {
           <img className="schedule-intro-image" src="/Desain%20tanpa%20judul_20261231_233404_0000.svg" alt="" />
           <div className="schedule-intro-overlay">
             <h2 className="schedule-intro-title">Jadwal Pelajaran</h2>
-            <p className="schedule-intro-subtitle">Semester Genap · {academicYear || 'Tahun Ajaran Aktif'}</p>
+            <p className="schedule-intro-subtitle">Semester Genap · 2026/2027</p>
           </div>
         </div>
       </section>
-      {loading && <section className="card profile-loading"><LoaderCircle className="spin" size={24} /><span>Memuat Jadwal Pelajaran…</span></section>}
-      {!loading && error && <section className="card"><p className="msg err"><AlertCircle size={18} />{error}</p><button className="btn-outline block" onClick={() => void load()}><RefreshCw size={18} /> Coba Lagi</button></section>}
-      {!loading && !error && (rows.length ? (
-        <section className="card schedule-page-list">
-          {days.map((day, index) => {
-            const items = rows.filter(row => row.hari === index + 1);
-            if (!items.length) return null;
-            return <div className="schedule-day" key={day}>
-              <h3>{day}</h3>
-              {items.map(item => {
-                const subject = Array.isArray(item.mapel) ? item.mapel[0]?.nama : item.mapel?.nama;
-                return <article className="schedule-row" key={item.id}>
-                  <span className="schedule-time"><Clock3 size={15} />{clock(item.mulai)}–{clock(item.selesai)}</span>
-                  <div><b>{subject || item.jenis || 'Kegiatan Belajar'}</b><small>Jam Ke-{item.jam_ke}{item.keterangan ? ` · ${item.keterangan}` : ''}</small></div>
-                </article>;
-              })}
-            </div>;
-          })}
-        </section>
-      ) : <section className="card schedule-empty">
-        <CalendarDays size={30} />
-        <b>Jadwal Belum Tersedia</b>
-        <p>Jadwal Semester Genap Kelasmu Akan Ditampilkan Di Sini Setelah Sekolah Menerbitkannya.</p>
-      </section>)}
+      <div className="schedule-demo-note">MODE DEMO · Jadwal contoh, bukan jadwal resmi sekolah</div>
+      <section className="card schedule-page-list">
+        {days.map((day, index) => {
+          const items = demoRows.filter(row => row.hari === index + 1);
+          return <div className="schedule-day" key={day}>
+            <h3>{day}</h3>
+            {items.map(item => (
+              <article className="schedule-row" key={item.id}>
+                <span className="schedule-time"><Clock3 size={15} />{item.mulai}–{item.selesai}</span>
+                <div><b>{item.mapel}</b><small>Jam Ke-{item.jam_ke}</small></div>
+              </article>
+            ))}
+          </div>;
+        })}
+      </section>
     </div>
   );
 }
