@@ -163,3 +163,61 @@
 .profile-school-field input {
   text-transform: uppercase;
 }
+
+
+/* Banner halaman Profil menggunakan artwork yang disediakan. */
+.profile-hero {
+  position: relative;
+  overflow: hidden;
+  width: 100%;
+  border-radius: 22px;
+  isolation: isolate;
+}
+.profile-hero-image {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 22px;
+}
+.profile-hero::after {
+  position: absolute;
+  z-index: 0;
+  inset: 0;
+  content: "";
+  pointer-events: none;
+  background: linear-gradient(90deg, rgba(10,35,91,.64), rgba(10,35,91,.28) 58%, rgba(10,35,91,.04) 90%);
+}
+.profile-hero-overlay {
+  position: absolute;
+  z-index: 1;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: flex-start;
+  padding: clamp(14px, 4vw, 20px);
+  color: #fff;
+}
+.profile-hero-name {
+  max-width: 88%;
+  margin: 0;
+  color: #fff !important;
+  -webkit-text-fill-color: #fff !important;
+  font-size: clamp(18px, 5.2vw, 26px);
+  line-height: 1.2;
+  font-weight: 850;
+  overflow-wrap: anywhere;
+  text-shadow: 0 2px 6px rgba(0,0,0,.35);
+}
+.profile-hero-class {
+  margin: 7px 0 0;
+  color: #fff;
+  font-size: clamp(12px, 3.4vw, 15px);
+  line-height: 1.35;
+  font-weight: 650;
+  text-shadow: 0 1px 5px rgba(0,0,0,.45);
+}
+.shell[data-theme="dark"] .profile-hero-name {
+  color: #fff !important;
+  -webkit-text-fill-color: #fff !important;
+}
