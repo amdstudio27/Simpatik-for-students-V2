@@ -192,7 +192,7 @@
 
 
 /* Banner halaman Pengaduan, mengikuti pola visual halaman Jadwal. */
-#root .complaint-intro { display:grid; gap:12px; padding:0; border:0; border-radius:0; background:transparent; box-shadow:none; }
+#root .complaint-intro { display:grid; grid-template-columns:minmax(0,1fr); gap:12px; padding:0; border:0; border-radius:0; background:transparent; box-shadow:none; }
 #root .complaint-intro-visual { position:relative; overflow:hidden; width:100%; border-radius:22px; }
 #root .complaint-intro-image { display:block; width:100%; height:auto; border-radius:22px; object-fit:contain; }
 #root .complaint-intro-visual::after { position:absolute; inset:0; content:""; pointer-events:none; background:linear-gradient(90deg,rgba(10,35,91,.62),rgba(10,35,91,.24) 58%,transparent 88%); }
