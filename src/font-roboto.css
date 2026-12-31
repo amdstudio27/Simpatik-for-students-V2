@@ -2,3 +2,7 @@
 :root, body, #root, #root :is(button,input,select,textarea,a) {
   font-family: Roboto, system-ui, sans-serif;
 }
+
+/* Ukuran font banner Jadwal disamakan dengan banner Pengaduan. */
+html #root .shell .schedule-intro .schedule-intro-overlay .schedule-intro-title { font-size:clamp(18px,5.2vw,27px); }
+html #root .schedule-intro-subtitle { font-size:clamp(11px,3.3vw,15px); }
