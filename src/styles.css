@@ -1019,21 +1019,22 @@ button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible
   border-radius:16px;
   background:#eef3fb;
 }
-#root .schedule-intro-copy { display:grid; gap:6px; padding:0 5px 5px; }
-#root .schedule-intro-copy h2 {
-  margin:0;
+#root .schedule-intro { gap:12px; padding:16px; }
+#root .schedule-intro-title {
+  margin:0 4px;
   color:#17233b;
   font-size:20px;
   line-height:1.25;
   font-weight:850;
   letter-spacing:-.3px;
 }
+#root .schedule-intro-copy { display:grid; gap:6px; padding:0 5px 4px; }
 #root .schedule-intro-copy p {
   margin:0;
   color:#71809a;
-  font-size:12px;
-  line-height:1.65;
+  font-size:13px;
+  line-height:1.7;
 }
 .shell[data-theme="dark"] .schedule-intro { background:#111d30; border-color:#293a52; }
-.shell[data-theme="dark"] .schedule-intro-copy h2 { color:#e6eefb; }
+.shell[data-theme="dark"] .schedule-intro-title { color:#e6eefb; }
 .shell[data-theme="dark"] .schedule-intro-copy p { color:#9aabc3; }
