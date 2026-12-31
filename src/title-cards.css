@@ -1,26 +1,63 @@
-/* Kartu judul: Home besar, menu lain lebih ringkas. Hapus import di main.tsx untuk membatalkan. */
-
-/* Menu selain Home: top bar menjadi kartu judul */
+/* Kartu judul menu selain Home */
+#root .shell .student-topbar:not(:has(.student-avatar)) { padding:0 14px; }
 #root .shell .student-topbar:not(:has(.student-avatar)) .topcard {
   width:auto; max-width:612px; min-height:96px; margin:calc(env(safe-area-inset-top,0px) + 10px) auto 0;
   padding:16px 12px; border-radius:24px;
 }
-#root .shell .student-topbar:not(:has(.student-avatar)) { padding:0 14px; }
 #root .shell .student-topbar:not(:has(.student-avatar)) .topbar-identity h1 { font-size:21px; white-space:normal; }
 
-/* Home: kartu judul besar */
-#root .home-page .home-welcome {
-  min-height:196px; margin-top:4px; padding:24px 20px; border-radius:26px;
-  background:linear-gradient(135deg,#123b82,#2458c6 58%,#3b7ae0);
-  box-shadow:0 18px 32px -18px rgb(18 59 130/70%);
+/* Home: di top bar lama hanya menu titik tiga yang tampil */
+#root .shell:has(.home-page) { position:relative; }
+#root .shell:has(.home-page) .student-topbar.topwrap {
+  position:absolute; top:calc(env(safe-area-inset-top,0px) + 14px); right:max(6px,calc((100% - 640px)/2 + 6px));
+  left:auto; width:auto; padding:0;
 }
-#root .home-page .home-welcome .home-welcome-copy { padding-right:36%; }
-#root .home-page .home-welcome .home-welcome-copy .hero-greeting { color:#dce8ff; font-size:15px; }
-#root .home-page .home-welcome .home-welcome-copy h2 strong {
-  display:block; margin-top:4px; color:#fff; font-size:26px; line-height:1.15; white-space:normal;
+#root .shell:has(.home-page) .student-topbar .topcard:has(.home-topbar-main) {
+  display:block; width:auto; min-height:0; padding:0; border:0; background:none; box-shadow:none;
 }
-#root .home-page .home-welcome .home-welcome-copy > span { margin-top:10px; color:#dce8ff; font-size:11px; }
-#root .home-page .home-welcome .home-school-logo-clip { border-radius:26px; }
-#root .home-page .home-welcome .home-school-logo { right:-12px; width:42%; max-width:200px; height:160px; }
-#root .home-page .home-learning-section { margin:0 0 8px; }
-#root .home-page .home-learning-section button { top:0; }
+#root .shell:has(.home-page) .student-topbar :is(.student-avatar,.topbar-identity,.home-topbar-meta,.home-topbar-icon-button[aria-label="Pengumuman"]) { display:none; }
+#root .shell:has(.home-page) .home-topbar-main { display:block; }
+#root .shell:has(.home-page) .page { padding:0 14px calc(112px + env(safe-area-inset-bottom)); }
+
+/* Home sesuai rancangan */
+#root .home-page { display:grid; grid-template-columns:minmax(0,1fr); gap:18px; }
+#root .hh-head {
+  margin:0 -14px; padding:calc(env(safe-area-inset-top,0px) + 18px) 22px 18px; color:#fff;
+  border-radius:0 0 30px 30px; background:linear-gradient(150deg,#2458c6,#2f6bea 55%,#1b3f9e);
+  box-shadow:0 18px 30px -20px rgb(18 59 130/80%);
+}
+#root .hh-top { display:flex; align-items:center; gap:8px; padding-right:24px; }
+#root .hh-greeting { display:flex; flex:1; align-items:center; gap:6px; font-size:14px; color:#e2ebff; }
+#root .hh-bell { display:grid; place-items:center; width:36px; height:36px; padding:0; border:0; background:none; color:#fff; }
+#root .hh-date { padding:8px 11px; border:1px solid rgb(255 255 255/30%); border-radius:99px; background:rgb(255 255 255/12%); font-size:12px; white-space:nowrap; }
+#root .hh-name { margin-top:6px; font-size:25px; font-weight:700; line-height:1.25; text-transform:none; overflow-wrap:anywhere; }
+#root .hh-meta { margin-top:8px; font-size:14px; color:#e2ebff; }
+#root .hh-welcome {
+  position:relative; overflow:hidden; display:flex; align-items:center; min-height:190px; margin-top:22px; padding:20px 18px;
+  border:1px solid rgb(255 255 255/32%); border-radius:20px; background:rgb(255 255 255/15%); font-size:13px; line-height:1.55;
+}
+#root .hh-welcome-copy { position:relative; z-index:1; width:66%; }
+#root .hh-title { margin:8px 0; font-size:25px; font-weight:700; line-height:1.2; }
+#root .hh-welcome img { position:absolute; right:-18px; bottom:6px; width:44%; max-width:210px; max-height:165px; object-fit:contain; opacity:.92; }
+#root .hh-foot { margin-top:22px; text-align:center; font-size:12px; color:#bfd0f8; }
+#root .hh-actions { display:grid; grid-template-columns:1fr 1fr; gap:12px; }
+#root .hh-actions button {
+  display:flex; align-items:center; justify-content:center; gap:7px; min-width:0; min-height:52px; padding:0 8px;
+  border:1.5px solid var(--b); border-radius:13px; background:var(--s); color:var(--b); font-size:13px; font-weight:600;
+}
+#root .hh-actions .hh-primary { border-color:#2458c6; background:#2458c6; color:#fff; }
+#root .hh-actions svg { flex:none; }
+#root .hh-card {
+  display:flex; align-items:center; gap:14px; min-width:0; padding:18px 16px; border:1px solid var(--line);
+  border-radius:16px; background:var(--s); box-shadow:var(--shadow);
+}
+#root .hh-icon { display:grid; place-items:center; width:48px; height:48px; flex:none; border-radius:50%; background:var(--b-soft); color:var(--b); }
+#root .hh-body { display:grid; flex:1; min-width:0; gap:5px; }
+#root .hh-body>b { font-size:15px; color:var(--ink); }
+#root .hh-body small { font-size:13px; line-height:1.5; color:var(--mut); }
+#root .hh-item { display:flex; align-items:center; gap:8px; padding:7px 0; border:0; border-top:1px solid var(--line); background:none; color:var(--b); text-align:left; }
+#root .hh-item span { display:grid; flex:1; min-width:0; font-size:13px; color:var(--ink); text-transform:none; }
+#root .hh-heading { margin:0 0 12px; font-size:18px; }
+#root .hh-track { display:flex; gap:14px; overflow-x:auto; scroll-snap-type:x mandatory; padding-bottom:6px; scrollbar-width:none; }
+#root .hh-track .hh-card { flex:0 0 91%; scroll-snap-align:start; }
+#root .hh-pages { margin:6px 0 0; text-align:center; font-size:12px; color:var(--mut); }

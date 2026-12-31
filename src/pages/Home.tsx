@@ -1,9 +1,6 @@
-import { useEffect, useRef, useState } from 'react';
-import {
-  ArrowRight, BookOpen, CalendarDays, ChartNoAxesCombined, ChevronLeft, ChevronRight,
-  GraduationCap
-} from 'lucide-react';
-import type { TouchEvent } from 'react';
+import { useEffect, useState } from 'react';
+import { ArrowRight, Bell, BookOpen, CalendarDays, ChartNoAxesCombined, FileText, GraduationCap, Megaphone, Moon, Sun } from 'lucide-react';
+import type { UIEvent } from 'react';
 import { fetchStudentAnnouncements } from '../lib/supabase';
 import type { Student, StudentAnnouncement } from '../lib/supabase';
 import type { View } from '../App';
@@ -14,6 +11,8 @@ const info = [
   { label: 'Jurnal', detail: 'Belum Ada Catatan Jurnal', icon: BookOpen },
   { label: 'Pembayaran', detail: 'Data Belum Tersedia', icon: CalendarDays },
 ];
+
+const formatDate = (value: Date) => new Intl.DateTimeFormat('id-ID', { day: 'numeric', month: 'short', year: 'numeric' }).format(value);
 
 export default function Home({ student, go }: { student: Student; go: (v: View) => void }) {
   const [infoIndex, setInfoIndex] = useState(0);
@@ -28,75 +27,66 @@ export default function Home({ student, go }: { student: Student; go: (v: View) 
       .finally(() => { if (active) setAnnouncementLoading(false); });
     return () => { active = false; };
   }, []);
-  const touchStart = useRef<number | null>(null);
-  const currentInfo = info[infoIndex];
-  const InfoIcon = currentInfo.icon;
 
-  const changeInfo = (direction: number) => {
-    setInfoIndex(index => (index + direction + info.length) % info.length);
-  };
-  const handleTouchStart = (event: TouchEvent<HTMLElement>) => {
-    touchStart.current = event.touches[0]?.clientX ?? null;
-  };
-  const handleTouchEnd = (event: TouchEvent<HTMLElement>) => {
-    if (touchStart.current === null) return;
-    const distance = event.changedTouches[0].clientX - touchStart.current;
-    if (Math.abs(distance) > 35) changeInfo(distance < 0 ? 1 : -1);
-    touchStart.current = null;
+  const now = new Date();
+  const hour = now.getHours();
+  const greeting = hour >= 4 && hour < 11 ? 'Pagi' : hour >= 11 && hour < 15 ? 'Siang' : hour >= 15 && hour < 18 ? 'Sore' : 'Malam';
+  const GreetingIcon = greeting === 'Malam' ? Moon : Sun;
+
+  const handleScroll = (event: UIEvent<HTMLDivElement>) => {
+    const track = event.currentTarget;
+    const max = track.scrollWidth - track.clientWidth;
+    if (max > 0) setInfoIndex(Math.round((track.scrollLeft / max) * (info.length - 1)));
   };
 
   return (
     <div className="home-page">
-      <section className="home-welcome">
-        <div className="home-welcome-copy">
-          <h2><span className="hero-greeting">Selamat Datang ✨</span><strong>Simpatik for Students</strong></h2>
-          <span>Sistem Informasi Akademik Dan Asesmen <span style={{ display: 'block' }}>SMP ISLAM AL-WASI’</span></span>
+      <section className="hh-head">
+        <div className="hh-top">
+          <div className="hh-greeting"><GreetingIcon size={17} aria-hidden="true" />Selamat {greeting},</div>
+          <button type="button" className="hh-bell" aria-label="Pengumuman" onClick={() => go('pengumuman')}><Bell size={22} /></button>
+          <div className="hh-date">{formatDate(now)}</div>
         </div>
-        <div className="home-school-logo-clip">
-          <img
-            className="home-school-logo"
-            src={`${import.meta.env.BASE_URL}Desain%20tanpa%20judul_20261205_144752_0000.png`}
-            alt="Ilustrasi siswa Simpatik for Students"
-          />
-        </div>
-      </section>
-
-      <section className="home-learning-section" aria-label="Akses cepat">
-        <button className="home-learning-button" onClick={() => go('ujian')}>
-          <span>Kerjakan Ujian</span><ArrowRight size={18} strokeWidth={2.4} aria-hidden="true" />
-        </button>
-        <button className="home-quiz-button" onClick={() => go('ils')}>
-          ILS
-        </button>
-      </section>
-
-      <section className="home-announcement" aria-label="Pengumuman sekolah">
-        <div className="home-announcement-heading">
-          <span className="home-announcement-icon"><BookOpen size={18} /></span>
-          <h3>Pengumuman</h3>
-        </div>
-        {announcementLoading ? <p>Memuat Pengumuman…</p> : announcementError ? <p role="status">{announcementError}</p> : announcements.length ? <div className="home-announcement-list">{announcements.map(item => <button key={item.id} type="button" className="home-announcement-item" onClick={() => go('pengumuman')}><span><b>{item.judul}</b><small>{new Intl.DateTimeFormat('id-ID', { day: 'numeric', month: 'short', year: 'numeric' }).format(new Date(item.diterbitkan_pada))}</small></span><ArrowRight size={17} /></button>)}<button type="button" className="home-announcement-more" onClick={() => go('pengumuman')}>Lihat Semua Pengumuman <ArrowRight size={15} /></button></div> : <p>Belum Ada Pengumuman Dari Sekolah.</p>}
-      </section>
-
-      <section
-        className="home-info-panel"
-        aria-label="Informasi Akademik"
-        onTouchStart={handleTouchStart}
-        onTouchEnd={handleTouchEnd}
-      >
-        <div className="home-info-heading">
-          <h3>Informasi Akademik</h3>
-          <div className="home-info-controls">
-            <button onClick={() => changeInfo(-1)} aria-label="Informasi Sebelumnya"><ChevronLeft size={17} /></button>
-            <button onClick={() => changeInfo(1)} aria-label="Informasi Berikutnya"><ChevronRight size={17} /></button>
+        <div className="hh-name">{student.name}</div>
+        <div className="hh-meta">{student.className} • NISN {student.nisn || '—'}</div>
+        <div className="hh-welcome">
+          <div className="hh-welcome-copy">
+            <div>Selamat Datang ✨</div>
+            <div className="hh-title">Simpatik for Students</div>
+            <div>Sistem Informasi Akademik Dan Asesmen SMP ISLAM AL-WASI’</div>
           </div>
+          <img src={`${import.meta.env.BASE_URL}Desain%20tanpa%20judul_20261205_144752_0000.png`} alt="" />
         </div>
-        <article className="home-info-card">
-          <span className="home-info-icon"><InfoIcon size={19} /></span>
-          <div><b>{currentInfo.label}</b><small>{currentInfo.detail}</small></div>
-          <span className="home-info-status" aria-label="Belum Ada Nilai">—</span>
-        </article>
-        <p className="home-info-pagination">{infoIndex + 1} / {info.length} · Geser untuk melihat lainnya</p>
+        <div className="hh-foot">Simpatik • SMP ISLAM AL-WASI’</div>
+      </section>
+
+      <section className="hh-actions" aria-label="Akses cepat">
+        <button type="button" className="hh-primary" onClick={() => go('ujian')}><FileText size={19} />Kerjakan Ujian<ArrowRight size={18} /></button>
+        <button type="button" onClick={() => go('ils')}><BookOpen size={19} />Materi (ILS)</button>
+      </section>
+
+      <section className="hh-card" aria-label="Pengumuman sekolah">
+        <span className="hh-icon"><Megaphone size={23} /></span>
+        <div className="hh-body">
+          <b>Pengumuman</b>
+          {announcementLoading ? <small>Memuat Pengumuman…</small> : announcementError ? <small role="status">{announcementError}</small> : announcements.length ? <>
+            {announcements.map(item => <button key={item.id} type="button" className="hh-item" onClick={() => go('pengumuman')}><span>{item.judul}<small>{formatDate(new Date(item.diterbitkan_pada))}</small></span><ArrowRight size={16} /></button>)}
+          </> : <small>Belum Ada Pengumuman Dari Sekolah.</small>}
+        </div>
+      </section>
+
+      <section aria-label="Informasi Akademik">
+        <h3 className="hh-heading">Informasi Akademik</h3>
+        <div className="hh-track" onScroll={handleScroll}>
+          {info.map(({ label, detail, icon: Icon }) => (
+            <article className="hh-card" key={label}>
+              <span className="hh-icon"><Icon size={23} /></span>
+              <div className="hh-body"><b>{label}</b><small>{detail}</small></div>
+              <span aria-label="Belum Ada Nilai">—</span>
+            </article>
+          ))}
+        </div>
+        <p className="hh-pages">{infoIndex + 1} / {info.length} • Geser Untuk Melihat Lainnya</p>
       </section>
     </div>
   );
