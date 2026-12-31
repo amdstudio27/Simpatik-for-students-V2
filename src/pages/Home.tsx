@@ -40,10 +40,14 @@ export default function Home({ student, go }: { student: Student; go: (v: View) 
     <div className="home-page">
       <section className="hh-head">
         <div className="hh-top">
-          <div className="hh-greeting">Assalamualaikum,</div>
+          <div style={{ flex: 1, minWidth: 0 }}>
+            <div style={{ fontSize: 16, fontWeight: 700, lineHeight: 1.25, textTransform: 'none' }}>Simpatik for Students</div>
+            <div style={{ marginTop: 2, fontSize: 11, color: '#d5e2ff', textTransform: 'none' }}>SMP Islam Al-Wasi’</div>
+          </div>
           <button type="button" className="hh-bell" aria-label="Pengumuman" onClick={() => go('pengumuman')}><Bell size={22} /></button>
           <div className="hh-date">{formatDate(now)}</div>
         </div>
+        <div className="hh-greeting" style={{ marginTop: 20 }}>Assalamualaikum,</div>
         <div className="hh-name">{student.name}</div>
         <div className="hh-meta">{student.className} • NISN {student.nisn || '—'}</div>
         <div className="hh-welcome">
