@@ -241,16 +241,14 @@ export default function App() {
 
   return (
     <div className="shell" data-theme={theme}>
-      <header className="topwrap student-topbar">
-        <div className="topcard student-brand-card">
-          <div className="student-brand-copy">
-            <strong>Simpatik for Students</strong>
-            <span>SMP Islam Al-Wasi’</span>
-          </div>
-          <div className="student-brand-actions">
-            <span className="student-brand-date">{new Intl.DateTimeFormat('id-ID', { day: 'numeric', month: 'short', year: 'numeric' }).format(new Date())}</span>
-            {renderMenu('student-brand-menu-button', 22)}
-          </div>
+      <header className="student-global-header">
+        <div className="student-global-brand">
+          <strong>Simpatik for Students</strong>
+          <span>SMP Islam Al-Wasi’</span>
+        </div>
+        <div className="student-global-actions">
+          <span>{new Intl.DateTimeFormat('id-ID', { day: 'numeric', month: 'short', year: 'numeric' }).format(new Date())}</span>
+          {renderMenu('student-global-menu-button', 22)}
         </div>
       </header>
       <main className="page">{body}</main>
