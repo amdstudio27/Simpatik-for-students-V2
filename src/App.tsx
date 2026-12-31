@@ -242,26 +242,14 @@ export default function App() {
   return (
     <div className="shell" data-theme={theme}>
       <header className="topwrap student-topbar">
-        <div className="topcard">
-          <div className="home-topbar-main">
-            <button className="student-avatar" type="button" onClick={() => avatarInput.current?.click()} aria-label={`Ganti Foto Profil ${student.name}`}>
-              {avatar ? <img src={avatar} alt="" /> : <UserRound size={25} />}
-              <span className="student-avatar-camera"><Camera size={12} /></span>
-            </button>
-            <div className="topbar-identity">
-              <FitName name={student.name} />
-              <span>{student.className}</span>
-              {photoError && <small className="topbar-photo-error">{photoError}</small>}
-            </div>
-            <div className="home-topbar-actions">
-              <button className="home-topbar-icon-button" type="button" aria-label="Pengumuman" onClick={() => go("pengumuman")}><Bell size={21} /></button>
-              {renderMenu('home-topbar-icon-button', 22)}
-            </div>
+        <div className="topcard student-brand-card">
+          <div className="student-brand-copy">
+            <strong>Simpatik for Students</strong>
+            <span>SMP Islam Al-Wasi’</span>
           </div>
-          <input ref={avatarInput} className="student-avatar-input" type="file" accept="image/jpeg,image/png,image/webp" onChange={event => void handleAvatarChange(event)} aria-label="Pilih Foto Profil" />
-          <div className="home-topbar-meta">
-            <span className="home-topbar-nisn"><small>NISN</small><b>{student.nisn || '—'}</b></span>
-            <span className="home-topbar-date">{new Intl.DateTimeFormat('id-ID', { day: 'numeric', month: 'long', year: 'numeric' }).format(new Date())}</span>
+          <div className="student-brand-actions">
+            <span className="student-brand-date">{new Intl.DateTimeFormat('id-ID', { day: 'numeric', month: 'short', year: 'numeric' }).format(new Date())}</span>
+            {renderMenu('student-brand-menu-button', 22)}
           </div>
         </div>
       </header>
