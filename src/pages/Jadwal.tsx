@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useState } from 'react';
-import { AlertCircle, Clock3, LoaderCircle, RefreshCw } from 'lucide-react';
+import { AlertCircle, CalendarDays, Clock3, LoaderCircle, RefreshCw } from 'lucide-react';
 import { supabase, errMessage } from '../lib/supabase';
 
 type ScheduleRow = {
