@@ -64,6 +64,8 @@
 
 /* Presensi dan informasi akademik siswa */
 .academic-banner{display:flex;align-items:center;gap:14px;padding:20px;border-radius:26px;background:linear-gradient(135deg,#2563eb,#123f9e);color:#fff}
+.academic-banner h2,.academic-banner p,.academic-banner .academic-icon{color:#fff !important;-webkit-text-fill-color:#fff !important}
+.academic-banner p{opacity:1}
 .academic-banner h2{margin:0 0 4px;font-size:19px;font-weight:800}.academic-banner p{margin:0;color:#dbeafe;font-size:12px;line-height:1.5}
 .academic-icon{width:52px;height:52px;display:grid;place-items:center;flex:none;border-radius:17px;background:#ffffff24}
 .academic-loading{min-height:120px;display:flex;align-items:center;justify-content:center;gap:12px;color:var(--b)}
