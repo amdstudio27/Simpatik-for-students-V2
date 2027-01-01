@@ -87,7 +87,7 @@ function ComingSoon({ title, text }: { title: string; text: string }) {
   return <section className="card empty-state"><h3>{title}</h3><p>{text}</p></section>;
 }
 
-export default function Profil() {
+export default function Profil({ onSectionChange }: { onSectionChange?: (title: string | null) => void }) {
   const [tab, setTab] = useState<(typeof mainMenu)[number]['id'] | null>(null);
   const [academicTab, setAcademicTab] = useState<(typeof academicTabs)[number]>('Presensi');
   const [student, setStudent] = useState<ProfileData | null>(() => getCachedProfile<ProfileData>());
@@ -188,14 +188,14 @@ export default function Profil() {
       </section>
 
       {tab === null && mainMenu.map(({ id, desc, icon: Icon }) => (
-        <button key={id} type="button" className="action" onClick={() => setTab(id)}>
+        <button key={id} type="button" className="action" onClick={() => { setTab(id); onSectionChange?.(id); }}>
           <Icon size={23} />
           <span><b>{id}</b><small>{desc}</small></span>
           <ChevronRight size={19} />
         </button>
       ))}
 
-      {tab !== null && <button type="button" className="exam-back" disabled={editing} onClick={() => setTab(null)}><ChevronLeft size={18} />Kembali</button>}
+      {tab !== null && <button type="button" className="exam-back" disabled={editing} onClick={() => { setTab(null); onSectionChange?.(null); }}><ChevronLeft size={18} />Kembali</button>}
 
       {tab === 'Akademik' && <>
         <div className="complaint-menu-tabs" style={{ gridTemplateColumns: 'repeat(4, minmax(0, 1fr))' }}>
@@ -203,8 +203,8 @@ export default function Profil() {
         </div>
         {academicTab === 'Presensi' && <Presensi />}
         {academicTab === 'Nilai' && <Akademik student={{ id: String(student.id), name: student.nama, className: classInfo?.nama || '—', nis: student.nis || '', nisn: student.nisn || '', gender: student.jenis_kelamin || '' }} />}
-        {academicTab === 'Jurnal' && <ComingSoon title="Jurnal Siswa" text="Catatan Jurnal Belum Tersedia." />}
-        {academicTab === 'Rapor Siswa' && <ComingSoon title="Rapor Siswa" text="Rapor Belum Diterbitkan." />}
+        {academicTab === 'Jurnal' && <div className="stack"><section className="academic-banner"><span className="academic-icon"><BookOpenCheck size={28} /></span><div><h2>Jurnal Siswa</h2><p>Catatan Kegiatan Dan Pembelajaran Siswa</p></div></section><ComingSoon title="Jurnal Siswa" text="Catatan Jurnal Belum Tersedia." /></div>}
+        {academicTab === 'Rapor Siswa' && <div className="stack"><section className="academic-banner"><span className="academic-icon"><GraduationCap size={28} /></span><div><h2>Rapor Siswa</h2><p>Hasil Belajar Dan Perkembangan Siswa</p></div></section><ComingSoon title="Rapor Siswa" text="Rapor Belum Diterbitkan." /></div>}
       </>}
 
       {tab === 'Kesiswaan' && <ComingSoon title="Kesiswaan" text="Informasi Kesiswaan Sedang Disiapkan." />}
