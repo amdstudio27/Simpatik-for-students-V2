@@ -2,6 +2,8 @@ import { useEffect, useRef, useState } from 'react';
 import { AlertCircle, CheckCircle2, LoaderCircle, Pencil, Save, X } from 'lucide-react';
 import { callFn, errMessage } from '../lib/supabase';
 import { fetchProfile, getCachedProfile, setCachedProfile } from '../lib/profileCache';
+import Presensi from './Presensi';
+import Akademik from './Akademik';
 import './Profil.css';
 
 type ProfileData = {
@@ -56,6 +58,9 @@ const fields: { key: EditableKey; label: string; type?: 'date' | 'number' | 'sel
   { key: 'alamat_wali', label: 'Alamat Wali' },
 ];
 
+const mainTabs = ['Biodata', 'Akademik', 'Kesiswaan'] as const;
+const academicTabs = ['Presensi', 'Nilai', 'Jurnal', 'Rapor Siswa'] as const;
+
 const editableKeys = fields.map(field => field.key);
 const emptyForm = (): FormData => Object.fromEntries(editableKeys.map(key => [key, ''])) as FormData;
 const toForm = (student: ProfileData): FormData => Object.fromEntries(
@@ -74,7 +79,13 @@ function displayValue(value: string | number | null | undefined, key?: EditableK
   return String(value);
 }
 
+function ComingSoon({ title, text }: { title: string; text: string }) {
+  return <section className="card empty-state"><h3>{title}</h3><p>{text}</p></section>;
+}
+
 export default function Profil() {
+  const [tab, setTab] = useState<(typeof mainTabs)[number]>('Biodata');
+  const [academicTab, setAcademicTab] = useState<(typeof academicTabs)[number]>('Presensi');
   const [student, setStudent] = useState<ProfileData | null>(() => getCachedProfile<ProfileData>());
   const [form, setForm] = useState<FormData>(() => {
     const cached = getCachedProfile<ProfileData>();
@@ -172,80 +183,98 @@ export default function Profil() {
         </div>
       </section>
 
-      {notice && <p className="msg ok profile-feedback"><CheckCircle2 size={18} />{notice}</p>}
-      {error && <p className="msg err profile-feedback"><AlertCircle size={18} />{error}</p>}
-
-      <section className="profile-group">
-        <div className="profile-section-title"><b>Identitas Siswa</b><span>Data Resmi Dari Sekolah</span></div>
-        <article className="profile-identity-card">
-          <div className="profile-identity-row"><span>NISN</span><b>{student.nisn || '—'}</b></div>
-          <div className="profile-identity-row"><span>NIS</span><b>{student.nis || '—'}</b></div>
-          <div className="profile-identity-row"><span>Kelas</span><b>{classInfo?.nama || '—'}</b></div>
-        </article>
-      </section>
-
-      <section className="profile-group">
-        <div className="profile-section-title"><b>Biodata Dan Keluarga</b><span>{editing ? 'Ubah Informasi Yang Diperlukan' : 'Informasi Pribadi Dan Keluarga Siswa'}</span></div>
-        <div className="profile-detail-grid">
-          {fields.map(field => (
-            <article className={`profile-detail-card${field.key === 'asal_sekolah' ? ' profile-school-field' : ''}`} key={field.key}>
-              <label htmlFor={`profile-${field.key}`}><span className="profile-detail-label-text">{field.label}</span><span className="profile-detail-colon" aria-hidden="true">:</span></label>
-              {editing ? (
-                field.type === 'select' ? (
-                  <select
-                    id={`profile-${field.key}`}
-                    value={form[field.key]}
-                    onChange={e => setForm(current => ({ ...current, [field.key]: e.target.value }))}
-                  >
-                    <option value="">Pilih</option>
-                    {field.options?.map(option => <option key={option} value={option}>{option === 'L' ? 'Laki-laki' : 'Perempuan'}</option>)}
-                  </select>
-                ) : (
-                  <input
-                    id={`profile-${field.key}`}
-                    type={field.type || 'text'}
-                    inputMode={field.type === 'number' ? 'numeric' : undefined}
-                    min={field.type === 'number' ? 1 : undefined}
-                    max={field.type === 'number' ? 99 : undefined}
-                    value={form[field.key]}
-                    onChange={e => setForm(current => ({ ...current, [field.key]: e.target.value }))}
-                    placeholder={field.type === 'date' ? 'Pilih Tanggal' : 'Belum Diisi'}
-                  />
-                )
-              ) : (
-                <b className={form[field.key] ? '' : 'profile-empty-value'}>{displayValue(student[field.key], field.key)}</b>
-              )}
-            </article>
-          ))}
-        </div>
-      </section>
-
-      <div className="profile-actions">
-        {editing ? (
-          <>
-            <button className="btn-outline" type="button" onClick={cancelEditing} disabled={saving}><X size={18} />Batal</button>
-            <button className="btn-primary" type="button" onClick={() => setConfirming(true)} disabled={saving}>
-              {saving ? <LoaderCircle className="spin" size={19} /> : <Save size={19} />}
-              {saving ? 'Menyimpan…' : 'Simpan Perubahan'}
-            </button>
-          </>
-        ) : (
-          <button className="btn-primary block" type="button" onClick={startEditing}><Pencil size={18} />Edit Profil</button>
-        )}
+      <div className="complaint-menu-tabs" style={{ gridTemplateColumns: 'repeat(3, minmax(0, 1fr))' }}>
+        {mainTabs.map(item => <button key={item} type="button" className={tab === item ? 'active' : ''} aria-pressed={tab === item} onClick={() => setTab(item)}>{item}</button>)}
       </div>
-      {confirming && (
-        <div className="exam-confirm-overlay">
-          <section className="card exam-confirm" role="dialog" aria-modal="true" aria-labelledby="profile-save-confirm-title">
-            <h2 id="profile-save-confirm-title">Apakah Data Anda Sudah Benar?</h2>
-            <p>Pastikan Seluruh Biodata Yang Anda Ubah Sudah Sesuai. Jika Sudah Benar, Lanjutkan Penyimpanan.</p>
-            <div>
-              <button className="btn-outline" type="button" onClick={() => setConfirming(false)} disabled={saving}>Periksa Kembali</button>
-              <button className="btn-primary" type="button" onClick={() => { setConfirming(false); void saveProfile(); }} disabled={saving}>Ya, Lanjut Simpan</button>
-            </div>
-          </section>
+
+      {tab === 'Akademik' && <>
+        <div className="complaint-menu-tabs" style={{ gridTemplateColumns: 'repeat(4, minmax(0, 1fr))' }}>
+          {academicTabs.map(item => <button key={item} type="button" className={academicTab === item ? 'active' : ''} aria-pressed={academicTab === item} onClick={() => setAcademicTab(item)}>{item}</button>)}
         </div>
-      )}
-      <p className="muted profile-note">Nama, NIS, NISN, Dan Kelas Mengikuti Data Resmi Sekolah. Jika Ada Yang Keliru, Hubungi Admin Sekolah.</p>
+        {academicTab === 'Presensi' && <Presensi />}
+        {academicTab === 'Nilai' && <Akademik student={{ id: String(student.id), name: student.nama, className: classInfo?.nama || '—', nis: student.nis || '', nisn: student.nisn || '', gender: student.jenis_kelamin || '' }} />}
+        {academicTab === 'Jurnal' && <ComingSoon title="Jurnal Siswa" text="Catatan Jurnal Belum Tersedia." />}
+        {academicTab === 'Rapor Siswa' && <ComingSoon title="Rapor Siswa" text="Rapor Belum Diterbitkan." />}
+      </>}
+
+      {tab === 'Kesiswaan' && <ComingSoon title="Kesiswaan" text="Informasi Kesiswaan Sedang Disiapkan." />}
+
+      {tab === 'Biodata' && <>
+        {notice && <p className="msg ok profile-feedback"><CheckCircle2 size={18} />{notice}</p>}
+        {error && <p className="msg err profile-feedback"><AlertCircle size={18} />{error}</p>}
+
+        <section className="profile-group">
+          <div className="profile-section-title"><b>Identitas Siswa</b><span>Data Resmi Dari Sekolah</span></div>
+          <article className="profile-identity-card">
+            <div className="profile-identity-row"><span>NISN</span><b>{student.nisn || '—'}</b></div>
+            <div className="profile-identity-row"><span>NIS</span><b>{student.nis || '—'}</b></div>
+            <div className="profile-identity-row"><span>Kelas</span><b>{classInfo?.nama || '—'}</b></div>
+          </article>
+        </section>
+
+        <section className="profile-group">
+          <div className="profile-section-title"><b>Biodata Dan Keluarga</b><span>{editing ? 'Ubah Informasi Yang Diperlukan' : 'Informasi Pribadi Dan Keluarga Siswa'}</span></div>
+          <div className="profile-detail-grid">
+            {fields.map(field => (
+              <article className={`profile-detail-card${field.key === 'asal_sekolah' ? ' profile-school-field' : ''}`} key={field.key}>
+                <label htmlFor={`profile-${field.key}`}><span className="profile-detail-label-text">{field.label}</span><span className="profile-detail-colon" aria-hidden="true">:</span></label>
+                {editing ? (
+                  field.type === 'select' ? (
+                    <select
+                      id={`profile-${field.key}`}
+                      value={form[field.key]}
+                      onChange={e => setForm(current => ({ ...current, [field.key]: e.target.value }))}
+                    >
+                      <option value="">Pilih</option>
+                      {field.options?.map(option => <option key={option} value={option}>{option === 'L' ? 'Laki-laki' : 'Perempuan'}</option>)}
+                    </select>
+                  ) : (
+                    <input
+                      id={`profile-${field.key}`}
+                      type={field.type || 'text'}
+                      inputMode={field.type === 'number' ? 'numeric' : undefined}
+                      min={field.type === 'number' ? 1 : undefined}
+                      max={field.type === 'number' ? 99 : undefined}
+                      value={form[field.key]}
+                      onChange={e => setForm(current => ({ ...current, [field.key]: e.target.value }))}
+                      placeholder={field.type === 'date' ? 'Pilih Tanggal' : 'Belum Diisi'}
+                    />
+                  )
+                ) : (
+                  <b className={form[field.key] ? '' : 'profile-empty-value'}>{displayValue(student[field.key], field.key)}</b>
+                )}
+              </article>
+            ))}
+          </div>
+        </section>
+
+        <div className="profile-actions">
+          {editing ? (
+            <>
+              <button className="btn-outline" type="button" onClick={cancelEditing} disabled={saving}><X size={18} />Batal</button>
+              <button className="btn-primary" type="button" onClick={() => setConfirming(true)} disabled={saving}>
+                {saving ? <LoaderCircle className="spin" size={19} /> : <Save size={19} />}
+                {saving ? 'Menyimpan…' : 'Simpan Perubahan'}
+              </button>
+            </>
+          ) : (
+            <button className="btn-primary block" type="button" onClick={startEditing}><Pencil size={18} />Edit Profil</button>
+          )}
+        </div>
+        {confirming && (
+          <div className="exam-confirm-overlay">
+            <section className="card exam-confirm" role="dialog" aria-modal="true" aria-labelledby="profile-save-confirm-title">
+              <h2 id="profile-save-confirm-title">Apakah Data Anda Sudah Benar?</h2>
+              <p>Pastikan Seluruh Biodata Yang Anda Ubah Sudah Sesuai. Jika Sudah Benar, Lanjutkan Penyimpanan.</p>
+              <div>
+                <button className="btn-outline" type="button" onClick={() => setConfirming(false)} disabled={saving}>Periksa Kembali</button>
+                <button className="btn-primary" type="button" onClick={() => { setConfirming(false); void saveProfile(); }} disabled={saving}>Ya, Lanjut Simpan</button>
+              </div>
+            </section>
+          </div>
+        )}
+        <p className="muted profile-note">Nama, NIS, NISN, Dan Kelas Mengikuti Data Resmi Sekolah. Jika Ada Yang Keliru, Hubungi Admin Sekolah.</p>
+      </>}
     </div>
   );
 }
