@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
-import { AlertCircle, CheckCircle2, ChevronLeft, ChevronRight, GraduationCap, LoaderCircle, Pencil, Save, UserRound, Users, X } from 'lucide-react';
+import { AlertCircle, BookOpenCheck, CheckCircle2, ChevronLeft, ChevronRight, GraduationCap, LoaderCircle, Pencil, Save, UserRound, Users, X } from 'lucide-react';
 import { callFn, errMessage } from '../lib/supabase';
 import { fetchProfile, getCachedProfile, setCachedProfile } from '../lib/profileCache';
 import Presensi from './Presensi';
