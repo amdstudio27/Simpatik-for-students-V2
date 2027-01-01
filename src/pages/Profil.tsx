@@ -1,6 +1,7 @@
-import { useEffect, useState } from 'react';
-import { AlertCircle, CheckCircle2, LoaderCircle, Pencil, Save, UserRound, X } from 'lucide-react';
+import { useEffect, useRef, useState } from 'react';
+import { AlertCircle, CheckCircle2, LoaderCircle, Pencil, Save, X } from 'lucide-react';
 import { callFn, errMessage } from '../lib/supabase';
+import { fetchProfile, getCachedProfile, setCachedProfile } from '../lib/profileCache';
 import './Profil.css';
 
 type ProfileData = {
@@ -74,22 +75,28 @@ function displayValue(value: string | number | null | undefined, key?: EditableK
 }
 
 export default function Profil() {
-  const [student, setStudent] = useState<ProfileData | null>(null);
-  const [form, setForm] = useState<FormData>(emptyForm);
-  const [loading, setLoading] = useState(true);
+  const [student, setStudent] = useState<ProfileData | null>(() => getCachedProfile<ProfileData>());
+  const [form, setForm] = useState<FormData>(() => {
+    const cached = getCachedProfile<ProfileData>();
+    return cached ? toForm(cached) : emptyForm();
+  });
+  const [loading, setLoading] = useState(() => !getCachedProfile<ProfileData>());
   const [saving, setSaving] = useState(false);
   const [editing, setEditing] = useState(false);
   const [confirming, setConfirming] = useState(false);
   const [error, setError] = useState('');
   const [notice, setNotice] = useState('');
+  const editingRef = useRef(false);
+  editingRef.current = editing;
 
+  // Data tersimpan langsung tampil; pembaruan dari server berjalan di belakang layar.
   async function loadProfile() {
-    setLoading(true);
+    setLoading(!getCachedProfile<ProfileData>());
     setError('');
     try {
-      const result = await callFn<{ student: ProfileData }>('student-profile', { action: 'get' });
-      setStudent(result.student);
-      setForm(toForm(result.student));
+      const result = await fetchProfile<ProfileData>();
+      setStudent(result);
+      if (!editingRef.current) setForm(toForm(result));
     } catch (err) {
       setError(errMessage(err, 'Biodata Belum Dapat Ditampilkan. Silakan Coba Kembali.'));
     } finally {
@@ -126,6 +133,7 @@ export default function Profil() {
       const result = await callFn<{ student: ProfileData; success: boolean }>(
         'student-profile', { action: 'save', biodata },
       );
+      setCachedProfile(result.student);
       setStudent(result.student);
       setForm(toForm(result.student));
       setEditing(false);
@@ -156,7 +164,7 @@ export default function Profil() {
           src="/Desain%20tanpa%20judul_20270101_075450_0000.svg"
           alt=""
           loading="eager"
-          decoding="async"
+          decoding="sync"
         />
         <div className="profile-hero-overlay">
           <h2 className="profile-hero-name">{student.nama}</h2>
