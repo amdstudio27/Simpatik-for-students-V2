@@ -105,6 +105,7 @@ export default function App() {
   const handleIlsBackHandlerChange = useCallback((handler: (() => void) | null) => {
     setIlsBackHandler(() => handler);
   }, []);
+  const [profileSectionTitle, setProfileSectionTitle] = useState<string | null>(null);
   const [subTitle, setSubTitle] = useState(() => {
     try { return sessionStorage.getItem(subtitleStorageKey) || ''; }
     catch { return ''; }
@@ -160,7 +161,7 @@ export default function App() {
     };
   }, [menuOpen]);
 
-  const go = (v: View) => { setMenuOpen(false); setView(v); setSubTitle(''); window.scrollTo({ top: 0 }); };
+  const go = (v: View) => { setMenuOpen(false); setView(v); setProfileSectionTitle(null); setSubTitle(''); window.scrollTo({ top: 0 }); };
   const exit = async () => {
     setMenuOpen(false);
     await logout();
@@ -202,7 +203,7 @@ export default function App() {
   if (view === 'home') body = <Home student={student} go={go} />;
   else if (view === 'ujian') body = <Ujian student={student} onTitleChange={setSubTitle} />;
   else if (view === 'jadwal') body = <Jadwal />;
-  else if (view === 'profil') body = <Profil />;
+  else if (view === 'profil') body = <Profil onSectionChange={setProfileSectionTitle} />;
   else if (view === 'pengaduan') body = <Pengaduan />;
   else if (view === 'presensi') body = <Presensi />;
   else if (view === 'akademik') body = <Akademik student={student} />;
@@ -243,7 +244,7 @@ export default function App() {
     <div className="shell" data-theme={theme}>
       <header className="student-global-header">
         <div className="student-global-brand">
-          <strong>{view === 'pengaduan' ? 'Layanan Pengaduan' : view === 'jadwal' ? 'Jadwal Pelajaran' : view === 'profil' ? 'Profil' : 'Simpatik for Students'}</strong>
+          <strong>{view === 'pengaduan' ? 'Layanan Pengaduan' : view === 'jadwal' ? 'Jadwal Pelajaran' : view === 'profil' ? (profileSectionTitle || 'Profil Siswa') : 'Simpatik for Students'}</strong>
           <span>{view === 'pengaduan' ? 'Aspirasi dan Laporan' : view === 'jadwal' ? 'Semester Genap - 2026/2027' : view === 'profil' ? 'Biodata dan Perkembangan Akademik' : 'SMP Islam Al-Wasi’'}</span>
         </div>
         <div className="student-global-actions">
