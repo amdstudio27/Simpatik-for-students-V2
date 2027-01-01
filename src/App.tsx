@@ -244,7 +244,7 @@ export default function App() {
       <header className="student-global-header">
         <div className="student-global-brand">
           <strong>{view === 'pengaduan' ? 'Layanan Pengaduan' : view === 'jadwal' ? 'Jadwal Pelajaran' : view === 'profil' ? 'Profil' : 'Simpatik for Students'}</strong>
-          <span>{view === 'pengaduan' ? 'Aspirasi dan Laporan' : view === 'jadwal' ? 'Semester Genap - 2026/2027' : view === 'profil' ? 'Biodata dan Data Keluarga' : 'SMP Islam Al-Wasi’'}</span>
+          <span>{view === 'pengaduan' ? 'Aspirasi dan Laporan' : view === 'jadwal' ? 'Semester Genap - 2026/2027' : view === 'profil' ? 'Biodata dan Perkembangan Akademik' : 'SMP Islam Al-Wasi’'}</span>
         </div>
         <div className="student-global-actions">
           <span>{new Intl.DateTimeFormat('id-ID', { day: 'numeric', month: 'short', year: 'numeric' }).format(new Date())}</span>
