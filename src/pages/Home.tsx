@@ -15,17 +15,19 @@ const info = [
 
 const formatDate = (value: Date) => new Intl.DateTimeFormat('id-ID', { day: 'numeric', month: 'short', year: 'numeric' }).format(value);
 
+// Pengumuman terakhir disimpan di memori agar Home langsung tampil saat dibuka kembali.
+let cachedAnnouncements: StudentAnnouncement[] | null = null;
 
 export default function Home({ student, go }: { student: Student; go: (v: View) => void }) {
   const [infoIndex, setInfoIndex] = useState(0);
-  const [announcements, setAnnouncements] = useState<StudentAnnouncement[]>([]);
-  const [announcementLoading, setAnnouncementLoading] = useState(true);
+  const [announcements, setAnnouncements] = useState<StudentAnnouncement[]>(() => cachedAnnouncements ?? []);
+  const [announcementLoading, setAnnouncementLoading] = useState(() => cachedAnnouncements === null);
   const [announcementError, setAnnouncementError] = useState('');
 
   useEffect(() => {
     let active = true;
-    fetchStudentAnnouncements(3).then(items => { if (active) setAnnouncements(items); })
-      .catch(error => { if (active) setAnnouncementError(error instanceof Error ? error.message : 'Pengumuman belum dapat dimuat.'); })
+    fetchStudentAnnouncements(3).then(items => { cachedAnnouncements = items; if (active) setAnnouncements(items); })
+      .catch(error => { if (active && cachedAnnouncements === null) setAnnouncementError(error instanceof Error ? error.message : 'Pengumuman belum dapat dimuat.'); })
       .finally(() => { if (active) setAnnouncementLoading(false); });
     return () => { active = false; };
   }, []);
@@ -46,7 +48,7 @@ export default function Home({ student, go }: { student: Student; go: (v: View) 
           <div className="hh-name">{student.name}</div>
           <div className="hh-meta"><span>{student.className}</span><i aria-hidden="true">•</i><span>NISN {student.nisn || '—'}</span></div>
         </div>
-        <img className="hh-hero-image" src="/Desain%20tanpa%20judul_20261231_231722_0000.svg" alt="" aria-hidden="true" />
+        <img className="hh-hero-image" src="/Desain%20tanpa%20judul_20261231_231722_0000.svg" alt="" aria-hidden="true" decoding="sync" />
       </section>
 
       <section className="hh-actions" aria-label="Akses cepat">
