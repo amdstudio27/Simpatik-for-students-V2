@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
-import { AlertCircle, CheckCircle2, LoaderCircle, Pencil, Save, X } from 'lucide-react';
+import { AlertCircle, CheckCircle2, ChevronLeft, ChevronRight, GraduationCap, LoaderCircle, Pencil, Save, UserRound, Users, X } from 'lucide-react';
 import { callFn, errMessage } from '../lib/supabase';
 import { fetchProfile, getCachedProfile, setCachedProfile } from '../lib/profileCache';
 import Presensi from './Presensi';
@@ -58,7 +58,11 @@ const fields: { key: EditableKey; label: string; type?: 'date' | 'number' | 'sel
   { key: 'alamat_wali', label: 'Alamat Wali' },
 ];
 
-const mainTabs = ['Biodata', 'Akademik', 'Kesiswaan'] as const;
+const mainMenu = [
+  { id: 'Biodata', desc: 'Data Diri Dan Keluarga', icon: UserRound },
+  { id: 'Akademik', desc: 'Presensi, Nilai, Jurnal, Dan Rapor', icon: GraduationCap },
+  { id: 'Kesiswaan', desc: 'Informasi Kesiswaan', icon: Users },
+] as const;
 const academicTabs = ['Presensi', 'Nilai', 'Jurnal', 'Rapor Siswa'] as const;
 
 const editableKeys = fields.map(field => field.key);
@@ -84,7 +88,7 @@ function ComingSoon({ title, text }: { title: string; text: string }) {
 }
 
 export default function Profil() {
-  const [tab, setTab] = useState<(typeof mainTabs)[number]>('Biodata');
+  const [tab, setTab] = useState<(typeof mainMenu)[number]['id'] | null>(null);
   const [academicTab, setAcademicTab] = useState<(typeof academicTabs)[number]>('Presensi');
   const [student, setStudent] = useState<ProfileData | null>(() => getCachedProfile<ProfileData>());
   const [form, setForm] = useState<FormData>(() => {
@@ -183,9 +187,15 @@ export default function Profil() {
         </div>
       </section>
 
-      <div className="complaint-menu-tabs" style={{ gridTemplateColumns: 'repeat(3, minmax(0, 1fr))' }}>
-        {mainTabs.map(item => <button key={item} type="button" className={tab === item ? 'active' : ''} aria-pressed={tab === item} onClick={() => setTab(item)}>{item}</button>)}
-      </div>
+      {tab === null && mainMenu.map(({ id, desc, icon: Icon }) => (
+        <button key={id} type="button" className="action" onClick={() => setTab(id)}>
+          <Icon size={23} />
+          <span><b>{id}</b><small>{desc}</small></span>
+          <ChevronRight size={19} />
+        </button>
+      ))}
+
+      {tab !== null && <button type="button" className="exam-back" disabled={editing} onClick={() => setTab(null)}><ChevronLeft size={18} />Kembali</button>}
 
       {tab === 'Akademik' && <>
         <div className="complaint-menu-tabs" style={{ gridTemplateColumns: 'repeat(4, minmax(0, 1fr))' }}>

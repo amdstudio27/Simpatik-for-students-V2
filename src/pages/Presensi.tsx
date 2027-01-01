@@ -16,10 +16,33 @@ function dateLabel(value: string) {
   return Number.isNaN(date.getTime()) ? '—' : new Intl.DateTimeFormat('id-ID', { dateStyle: 'long' }).format(date);
 }
 
+// Juli–Desember = Ganjil, Januari–Juni = Genap.
+function periodOfDate(date: Date) {
+  const year = date.getFullYear();
+  const odd = date.getMonth() >= 6;
+  return { year: odd ? `${year}/${year + 1}` : `${year - 1}/${year}`, semester: odd ? 'Ganjil' : 'Genap' };
+}
+
+// Label periode memakai data catatan; jika kosong, dihitung dari tanggalnya.
+function periodKey(row: AttendanceRow) {
+  const fallback = periodOfDate(new Date(row.tanggal + 'T00:00:00'));
+  const raw = String(row.semester || '').toLowerCase();
+  const semester = raw === '1' || raw.includes('ganjil') ? 'Ganjil' : raw === '2' || raw.includes('genap') ? 'Genap' : fallback.semester;
+  const year = row.tahun_ajaran?.match(/\d{4}\/\d{4}/)?.[0] || fallback.year;
+  return `${year} ${semester}`;
+}
+function periodLabel(key: string) {
+  const [year, semester] = key.split(' ');
+  return `Semester ${semester} ${year}`;
+}
+
 export default function Presensi() {
-  const [rows, setRows] = useState<AttendanceRow[]>([]);
+  const [allRows, setRows] = useState<AttendanceRow[]>([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState('');
+  const today = periodOfDate(new Date());
+  const currentPeriod = `${today.year} ${today.semester}`;
+  const [period, setPeriod] = useState(currentPeriod);
 
   const load = useCallback(async () => {
     setLoading(true); setError('');
@@ -33,6 +56,8 @@ export default function Presensi() {
 
   useEffect(() => { void load(); }, [load]);
 
+  const periods = useMemo(() => [...new Set([currentPeriod, ...allRows.map(periodKey)])].sort().reverse(), [allRows, currentPeriod]);
+  const rows = useMemo(() => allRows.filter(row => periodKey(row) === period), [allRows, period]);
   const counts = useMemo(() => rows.reduce<Record<string, number>>((result, row) => {
     const key = row.status.toLowerCase();
     result[key] = (result[key] || 0) + 1;
@@ -46,8 +71,14 @@ export default function Presensi() {
     <div className="stack">
       <section className="academic-banner">
         <span className="academic-icon"><CalendarCheck2 size={28} /></span>
-        <div><h2>Riwayat Presensi</h2><p>Catatan Kehadiran Yang Tercatat Oleh Sekolah</p></div>
+        <div><h2>Riwayat Presensi</h2><p>{periodLabel(period)}{period === currentPeriod ? ' · Sedang Berjalan' : ' · Sudah Berakhir'}</p></div>
       </section>
+      {!error && <label className="profile-field">
+        <span>Pilih Semester</span>
+        <select value={period} onChange={e => setPeriod(e.target.value)}>
+          {periods.map(key => <option key={key} value={key}>{periodLabel(key)}</option>)}
+        </select>
+      </label>}
       {error && <section className="card"><p className="msg err"><AlertCircle size={18} />{error}</p><button className="btn-outline block" onClick={() => void load()}><RefreshCw size={18} /> Coba Lagi</button></section>}
       {!error && rows.length > 0 && <>
         <section className="attendance-summary">
@@ -61,19 +92,18 @@ export default function Presensi() {
           ))}
         </section>
         <section className="card">
-          <div className="academic-section-head"><b>Catatan Kehadiran</b><span>{rows.length} Data Terbaru</span></div>
+          <div className="academic-section-head"><b>Catatan Kehadiran</b><span>{rows.length} Data</span></div>
           <div className="attendance-list">
             {rows.map(row => (
               <article className="attendance-row" key={row.id}>
                 <span className={'attendance-status ' + (statusClass[row.status.toLowerCase()] || '')}>{statusLabels[row.status.toLowerCase()] || row.status}</span>
-                <div><b>{dateLabel(row.tanggal)}</b><small>{subjectName(row.mapel)}{row.semester ? ' · Semester ' + row.semester : ''}</small></div>
-                <small className="attendance-year">{row.tahun_ajaran || ''}</small>
+                <div><b>{dateLabel(row.tanggal)}</b><small>{subjectName(row.mapel)}</small></div>
               </article>
             ))}
           </div>
         </section>
       </>}
-      {!error && rows.length === 0 && <section className="card empty-state"><span className="empty-icon"><Clock3 size={28} /></span><h3>Belum Ada Catatan Presensi</h3><p>Riwayat Kehadiran Akan Tampil Di Sini Setelah Guru Mencatat Presensimu Di SIMPATIK.</p><small><CheckCircle2 size={14} /> Akunmu Terhubung Ke Layanan Presensi Siswa</small></section>}
+      {!error && rows.length === 0 && <section className="card empty-state"><span className="empty-icon"><Clock3 size={28} /></span><h3>Belum Ada Catatan Presensi</h3><p>Belum Ada Kehadiran Yang Tercatat Pada {periodLabel(period)}.</p><small><CheckCircle2 size={14} /> Akunmu Terhubung Ke Layanan Presensi Siswa</small></section>}
     </div>
   );
 }
